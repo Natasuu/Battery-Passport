@@ -1,9 +1,8 @@
-// Client for the passport API (api/main.py), reached through the /api rewrite in next.config.ts.
+// Document reading through the passport API (api/main.py), reached through the /api rewrite in next.config.ts.
 // The API reads a PDF and returns values keyed by BatteryPass-Ready technical names;
 // this file maps them onto the editor's form keys (see fields.ts).
 
-import { CHEMISTRIES, CRMS, STEPS, STEP_OF_FIELD, type Value } from "./fields";
-import type { Passport } from "./store";
+import { CHEMISTRIES, CRMS, STEP_OF_FIELD, type Value } from "./fields";
 
 type ApiField = { value: unknown; unit: string; status: string; file: string; page: number | null };
 type ExtractResponse = { document: string; type: string; method: "rules" | "llm"; fields: Record<string, ApiField> };
@@ -89,54 +88,4 @@ export async function extractDocuments(files: File[]): Promise<Prefill> {
     }
   }
   return out;
-}
-
-// ---------- passports on the server ----------
-// The browser keeps a local copy (store.ts) and mirrors every change to /web/passports.
-// Demo keys stand in for real sign-in: the workspace acts as the owner, and the passport
-// page's "View as" switcher picks the key of the role it shows.
-
-export type Viewer = "public" | "legitimate" | "authority" | "owner";
-
-const KEYS: Record<Viewer, string | null> = {
-  public: null,
-  legitimate: "demo-recycler",
-  authority: "demo-authority",
-  owner: "demo-owner",
-};
-
-const headers = (viewer: Viewer): Record<string, string> => (KEYS[viewer] ? { "X-API-Key": KEYS[viewer] as string } : {});
-
-/** A passport as the API returns it: values the role may not see are left out and listed in withheld. */
-export type ServerPassport = Passport & { withheld: string[]; role: string };
-
-const VISIBILITY = Object.fromEntries(STEPS.flatMap((s) => s.fields.map((f) => [f.key, f.visibility])));
-
-export async function savePassport(p: Passport): Promise<"saved" | "conflict"> {
-  const res = await fetch(`/api/web/passports/${encodeURIComponent(p.id)}`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json", ...headers("owner") },
-    body: JSON.stringify({ passport: p, visibility: VISIBILITY }),
-  });
-  if (res.status === 409) return "conflict";
-  if (!res.ok) throw new Error(`Save failed: ${res.status}`);
-  return "saved";
-}
-
-export async function loadPassports(viewer: Viewer = "owner"): Promise<ServerPassport[]> {
-  const res = await fetch("/api/web/passports", { headers: headers(viewer), cache: "no-store" });
-  if (!res.ok) throw new Error(`Load failed: ${res.status}`);
-  return res.json();
-}
-
-/** null when there is no published passport with this ID (or a draft, for anyone but the owner). */
-export async function loadPassport(id: string, viewer: Viewer): Promise<ServerPassport | null> {
-  const res = await fetch(`/api/web/passports/${encodeURIComponent(id)}`, { headers: headers(viewer), cache: "no-store" });
-  if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`Load failed: ${res.status}`);
-  return res.json();
-}
-
-export async function clearPassports(): Promise<void> {
-  await fetch("/api/web/passports", { method: "DELETE", headers: headers("owner") });
 }

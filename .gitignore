@@ -49,3 +49,5 @@ uploads/
 passport.db.bak
 *.db-wal
 *.db-shm
+# downloaded datasets (scripts/import_batterypass12k.py)
+/data/

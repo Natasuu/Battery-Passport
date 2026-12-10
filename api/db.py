@@ -57,6 +57,20 @@ CREATE TABLE IF NOT EXISTS web_passports (     -- passports made in the Next.js 
     status      TEXT NOT NULL,              -- draft | published
     updated_at  TEXT NOT NULL               -- the editor's updatedAt, used to resolve sync conflicts
 );
+CREATE TABLE IF NOT EXISTS bp12k (            -- BatteryPass-12K, anonymised (scripts/import_batterypass12k.py)
+    id                  TEXT PRIMARY KEY,       -- file name without .json (the battery serial)
+    split               TEXT NOT NULL,          -- training | validation
+    conformant          INTEGER NOT NULL,       -- the dataset's label
+    conformant_group    TEXT,                   -- how a conformant sample differs from its pilot
+    planted_types       TEXT,                   -- comma-separated error types put in by the authors
+    num_inconsistencies INTEGER NOT NULL DEFAULT 0,
+    pilot               TEXT, chemistry TEXT, model TEXT, producer TEXT,
+    weight_kg REAL, energy_kwh REAL, capacity_ah REAL,
+    errors              INTEGER NOT NULL,       -- what api/consistency.py found
+    warnings            INTEGER NOT NULL,
+    issues              TEXT NOT NULL,          -- JSON list
+    doc                 TEXT NOT NULL           -- JSON, the passport (GBA pilot format)
+);
 CREATE TABLE IF NOT EXISTS catalogue (
     id              TEXT PRIMARY KEY,       -- B01 ... B15
     name            TEXT NOT NULL,
@@ -297,3 +311,23 @@ def get_web_passport(conn, pid):
 def clear_web_passports(conn):
     with conn:
         conn.execute("DELETE FROM web_passports")
+
+
+BP12K_COLUMNS = ("id", "split", "conformant", "conformant_group", "planted_types", "num_inconsistencies", "pilot",
+                 "chemistry", "model", "producer", "weight_kg", "energy_kwh", "capacity_ah", "errors", "warnings",
+                 "issues", "doc")
+
+
+def replace_bp12k(conn, rows):
+    with conn:
+        conn.execute("DELETE FROM bp12k")
+        conn.executemany(f"INSERT INTO bp12k({', '.join(BP12K_COLUMNS)}) VALUES ({', '.join('?' * len(BP12K_COLUMNS))})",
+                         [tuple(r[c] for c in BP12K_COLUMNS) for r in rows])
+
+
+def bp12k_rows(conn, where="", args=(), limit=None, offset=0, columns="*"):
+    sql = f"SELECT {columns} FROM bp12k" + (f" WHERE {where}" if where else "") + " ORDER BY split, id"
+    if limit is not None:
+        sql, args = sql + " LIMIT ? OFFSET ?", (*args, limit, offset)
+    return conn.execute(sql, args).fetchall()
+

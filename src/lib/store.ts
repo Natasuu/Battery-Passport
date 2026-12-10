@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import type { Scope, Value } from "./fields";
-import { clearPassports, loadPassports, savePassport } from "./api";
+import { clearPassports, databaseConfigured, loadPassports, savePassport } from "./passportDb";
 
 export type PassportStatus = "draft" | "published";
 
@@ -124,7 +124,7 @@ function subscribe(l: () => void) {
 
 // ---------- server sync ----------
 // The local copy keeps the editor instant and working offline. Every change is pushed to the
-// passport API (debounced), and on first use the two are merged: the newer updatedAt wins.
+// passport API (SQLite, debounced), and on first use the two are merged: the newer updatedAt wins.
 
 export type SyncState = "idle" | "syncing" | "saved" | "offline";
 let syncState: SyncState = "idle";
@@ -136,17 +136,11 @@ function setSync(s: SyncState) {
 
 let pulled = false;
 async function pull() {
-  if (pulled || typeof window === "undefined") return;
+  if (pulled || typeof window === "undefined" || !databaseConfigured) return;
   pulled = true;
   setSync("syncing");
   try {
-    const remote = new Map<string, Passport>();
-    for (const r of await loadPassports("owner")) {
-      const p: Partial<typeof r> = { ...r };
-      delete p.withheld;
-      delete p.role;
-      remote.set(r.id, p as Passport);
-    }
+    const remote = new Map((await loadPassports("owner")).map((p) => [p.id, p]));
     const local = read();
     const merged = local.map((p) => {
       const r = remote.get(p.id);
@@ -165,6 +159,7 @@ async function pull() {
 
 const timers = new Map<string, ReturnType<typeof setTimeout>>();
 function push(id: string) {
+  if (!databaseConfigured) return;
   clearTimeout(timers.get(id));
   setSync("syncing");
   timers.set(
@@ -181,7 +176,7 @@ function push(id: string) {
   );
 }
 
-/** "saved" when the server has the latest changes, "offline" when the passport API can't be reached. */
+/** "saved" when the database has the latest changes, "offline" when it can't be reached. */
 export function useSyncState(): SyncState {
   return useSyncExternalStore(
     (l) => {
@@ -229,8 +224,8 @@ export function resetDemo() {
     /* ignore */
   }
   cache = null;
-  // Clear the server first, so the reseeded passports are not older than what it holds.
-  clearPassports()
+  // Clear the database first, so the reseeded passports are not older than what it holds.
+  (databaseConfigured ? clearPassports() : Promise.resolve())
     .catch(() => setSync("offline"))
     .finally(() => write(SEED.map((p) => ({ ...p }))));
 }

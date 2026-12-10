@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { loadPassports, type ServerPassport } from "@/lib/api";
+import { loadPassports } from "@/lib/passportDb";
+import type { Passport } from "@/lib/store";
 import { Star, MessageSquarePlus } from "lucide-react";
 import { SAMPLE_BATTERIES } from "@/lib/samples";
 import { CATEGORY_INFO } from "@/lib/scope";
@@ -14,8 +15,8 @@ const FILTERS: (Category | "All")[] = ["All", "EV", "LMT", "Industrial"];
 export default function FindPage() {
   const [f, setF] = useState<Category | "All">("All");
   const rows = SAMPLE_BATTERIES.filter((b) => b.needsPassport && (f === "All" || b.category === f));
-  // Published passports from the passport server, as the public sees them.
-  const [live, setLive] = useState<ServerPassport[]>([]);
+  // Published passports from the database, as the public sees them.
+  const [live, setLive] = useState<Passport[]>([]);
   useEffect(() => {
     loadPassports("public").then(setLive, () => setLive([]));
   }, []);

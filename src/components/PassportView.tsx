@@ -9,7 +9,8 @@ import { ArrowLeft, Lock, ShieldCheck, Pencil, FileText, CheckCircle2, Server, H
 import { STEPS, isFilled, isRequired, VISIBILITY_HELP, type Field, type Value, type Visibility } from "@/lib/fields";
 import { CATEGORY_INFO } from "@/lib/scope";
 import { usePassport, useSyncState } from "@/lib/store";
-import { loadPassport, type ServerPassport, type Viewer } from "@/lib/api";
+import { loadPassport, type Viewer } from "@/lib/passportDb";
+import type { Passport } from "@/lib/store";
 import { Badge, Card, Soon, StatusPill, cx } from "./ui";
 import { Logo } from "./AppShell";
 
@@ -40,10 +41,10 @@ export function PassportView({ id }: { id: string }) {
   const [viewer, setViewer] = useState<Viewer>("public");
   const url = useClientValue(() => `${window.location.origin}/passport/${encodeURIComponent(id)}`, "");
 
-  // The server filters values by role, so a viewer only receives what it may see.
+  // The server filters fields by role, so a viewer only receives what it may see.
   // Refetch when the local copy finishes saving, so a just-published passport shows up.
   const key = `${id}:${viewer}`;
-  const [result, setResult] = useState<{ key: string; data: ServerPassport | null; offline: boolean } | null>(null);
+  const [result, setResult] = useState<{ key: string; data: Passport | null; offline: boolean } | null>(null);
   useEffect(() => {
     let live = true;
     loadPassport(id, viewer).then(
@@ -110,12 +111,14 @@ export function PassportView({ id }: { id: string }) {
           <p className="mb-3 flex items-center gap-1.5 text-[12px] text-am-500">
             {server ? (
               <>
-                <Server className="size-3.5" strokeWidth={1.75} /> From the passport server, as {VIEWERS.find((v) => v.id === viewer)?.label.toLowerCase()}
+                <Server className="size-3.5" strokeWidth={1.75} /> From the passport database, as {VIEWERS.find((v) => v.id === viewer)?.label.toLowerCase()}
               </>
             ) : (
               <>
                 <HardDrive className="size-3.5" strokeWidth={1.75} />
-                {offline ? "Passport server offline. Showing the copy in this browser." : "Preview from this browser. Not on the passport server for this view yet."}
+                {offline
+                    ? "Passport database not reachable. Showing the copy in this browser."
+                    : "Preview from this browser. Not in the passport database for this view yet."}
               </>
             )}
           </p>

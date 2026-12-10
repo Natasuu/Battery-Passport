@@ -199,7 +199,7 @@ function EditorInner({ p }: { p: Passport }) {
 
 /* ---------------------------------------------------------------- Source */
 
-const SYNC_TEXT = { idle: "Saved in this browser", syncing: "Saving…", saved: "Saved to the passport server", offline: "Server offline, saved in this browser" };
+const SYNC_TEXT = { idle: "Saved in this browser", syncing: "Saving…", saved: "Saved to the database", offline: "Database offline, saved in this browser" };
 
 function SyncLabel() {
   const s = useSyncState();

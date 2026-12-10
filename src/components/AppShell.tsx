@@ -17,6 +17,7 @@ import {
   CalendarClock,
   RotateCcw,
   Store,
+  ScanSearch,
 } from "lucide-react";
 import { cx, Soon } from "./ui";
 import { daysUntilDeadline } from "@/lib/scope";
@@ -32,6 +33,7 @@ const PRIMARY: NavItem[] = [
   { href: "/", label: "Home", icon: Home },
   { href: "/passports", label: "Passports", icon: Layers },
   { href: "/check", label: "Do I need a passport?", icon: ListChecks },
+  { href: "/consistency", label: "Consistency checks", icon: ScanSearch },
 ];
 const BUYING: NavItem[] = [
   { href: "/find", label: "Find batteries", icon: Store },

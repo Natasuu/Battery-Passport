@@ -23,7 +23,7 @@ from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import db, rules
+from . import consistency, db, rules
 from .catalogue import SAMPLES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -324,12 +324,94 @@ def create_app(db_path=None, seed_from=DEFAULT_PASSPORT, roles_file=None, seed_c
         db.clear_web_passports(conn)
         return {"deleted": True}
 
+    # ---------- BatteryPass-12K and consistency checks ----------
+    BP12K_ABOUT = ("BatteryPass-12K (Adewumi et al. 2026, arXiv:2604.26986, CC-BY-4.0), training and validation "
+                   "splits. Synthetic passports built from GBA pilots; company and model names replaced with "
+                   "fictional ones. Load with: python scripts/import_batterypass12k.py")
+    BP12K_LIST = ("id, split, conformant, conformant_group, planted_types, num_inconsistencies, pilot, chemistry, "
+                  "model, producer, weight_kg, energy_kwh, capacity_ah, errors, warnings, issues")
+
+    def bp12k_entry(row):
+        out = {k: row[k] for k in row.keys() if k not in ("issues", "doc")}
+        out["conformant"] = bool(row["conformant"])
+        out["planted_types"] = row["planted_types"].split(",") if row["planted_types"] else []
+        out["issues"] = json.loads(row["issues"])
+        out["checker_says_conformant"] = row["errors"] == 0
+        out["agrees_with_label"] = out["checker_says_conformant"] == out["conformant"]
+        if "doc" in row.keys():
+            out["passport"] = json.loads(row["doc"])
+        return out
+
+    @app.get("/bp12k/summary", tags=["consistency"])
+    def bp12k_summary():
+        """How well the rule-based consistency checks match the dataset's labels, per split and error type."""
+        rows = db.bp12k_rows(conn, columns="split, conformant, planted_types, errors, warnings, issues")
+        if not rows:
+            raise HTTPException(404, "BatteryPass-12K is not loaded. Run: python scripts/import_batterypass12k.py")
+        out = {"about": BP12K_ABOUT, "splits": {}}
+        for split in sorted({r["split"] for r in rows}):
+            part = [r for r in rows if r["split"] == split]
+            planted, caught = {}, {}
+            for r in part:
+                found = {i["type"] for i in json.loads(r["issues"]) if i["severity"] == "error"}
+                for t in (r["planted_types"] or "").split(","):
+                    if t:
+                        planted[t] = planted.get(t, 0) + 1
+                        caught[t] = caught.get(t, 0) + (t in found)
+            out["splits"][split] = {
+                "score": consistency.score(part),
+                "caught_per_type": {t: {"caught": caught[t], "planted": planted[t]} for t in sorted(planted)},
+                "conformant_with_physics_warnings": sum(1 for r in part if r["conformant"] and r["warnings"])}
+        return out
+
+    @app.get("/bp12k/passports", tags=["consistency"])
+    def bp12k_list(split: Optional[Literal["training", "validation"]] = None,
+                   label: Optional[Literal["conformant", "nonconformant"]] = None,
+                   result: Optional[Literal["agree", "false_alarm", "missed"]] = Query(
+                       None, description="false_alarm: labelled conformant, checker found errors; "
+                                         "missed: labelled nonconformant, checker found none"),
+                   error_type: Optional[str] = Query(None, description="a planted type, e.g. linked_values"),
+                   pilot: Optional[str] = Query(None, description="e.g. Pilot 01"),
+                   limit: int = Query(50, ge=1, le=500), offset: int = Query(0, ge=0)):
+        where, args = [], []
+        if split:
+            where.append("split = ?"); args.append(split)                       # noqa: E702
+        if label:
+            where.append("conformant = ?"); args.append(int(label == "conformant"))  # noqa: E702
+        if result == "agree":
+            where.append("(conformant = 1) = (errors = 0)")
+        elif result == "false_alarm":
+            where.append("conformant = 1 AND errors > 0")
+        elif result == "missed":
+            where.append("conformant = 0 AND errors = 0")
+        if error_type:
+            where.append("(',' || planted_types || ',') LIKE ?"); args.append(f"%,{error_type},%")  # noqa: E702
+        if pilot:
+            where.append("pilot = ?"); args.append(pilot)                       # noqa: E702
+        clause = " AND ".join(where)
+        total = conn.execute("SELECT count(*) FROM bp12k" + (f" WHERE {clause}" if clause else ""), args).fetchone()[0]
+        rows = db.bp12k_rows(conn, clause, tuple(args), limit, offset, columns=BP12K_LIST)
+        return {"total": total, "limit": limit, "offset": offset, "items": [bp12k_entry(r) for r in rows]}
+
+    @app.get("/bp12k/passports/{pid}", tags=["consistency"])
+    def bp12k_one(pid: str):
+        rows = db.bp12k_rows(conn, "id = ?", (pid,))
+        if not rows:
+            raise HTTPException(404, f"No BatteryPass-12K passport {pid}")
+        return bp12k_entry(rows[0])
+
+    @app.post("/check", tags=["consistency"])
+    def check_passport(passport: dict[str, Any]):
+        """Check one passport in the GBA pilot format (as in BatteryPass-12K) for internal contradictions."""
+        issues = consistency.check(passport)
+        return {"conformant": not any(i["severity"] == "error" for i in issues), "issues": issues}
+
     @app.post("/extract", tags=["provider"])
     async def extract(file: UploadFile = File(..., description="PDF: datasheet, safety data sheet, declaration "
                                                                "of conformity, ..."),
                       method: Literal["auto", "rules", "llm"] = "auto"):
         """Read one PDF and return the values found, keyed by technical name. Stores nothing.
-        Used by the web app's editor, which keeps its passports in the browser.
+        Used by the web app's editor, which keeps its passports in the browser and in a database.
         method=auto uses Claude when ANTHROPIC_API_KEY is set, the rule extractor otherwise."""
         import tempfile
         from poc.step2_documents import parse

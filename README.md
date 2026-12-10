@@ -23,10 +23,11 @@ Open http://localhost:3000. What's in it:
 
 Start the passport API in a second terminal: `.venv/bin/uvicorn api.main:app --port 8000` (see [Passport API](#passport-api-sqlite)). Next forwards `/api/*` to it; set `PASSPORT_API_URL` to use another address.
 
-- **Passports** are kept in the browser (localStorage) and every change is saved to the API (`/web/passports`); on load the two are merged, newer wins. The editor header shows whether the server has the latest changes. Without the API the app still works in one browser.
+- **Passports** are kept in the browser (localStorage) and every change is saved to the passport API (SQLite, `/web/passports`); on load the two are merged, newer wins. The editor header shows whether the server has the latest changes.
 - **The passport page** (what the QR opens) loads from the API. The API filters values by role, so the public view never receives restricted values; "View as" switches the demo key (recycler, authority, owner). Drafts are visible only to the owner and in the editor's preview.
 - **Reading documents:** "Choose files" sends PDFs to the API (`/extract`), which returns the values with file and page; nothing is stored. "Use sample datasheet" is still a mock. Without an `ANTHROPIC_API_KEY` the API uses the rule extractor, which only knows the layout of the sample PDFs in `docs/`.
-- **To open the QR on a phone**, run `npm run dev -- -H 0.0.0.0` and open the app through your computer's network address, not `localhost`.
+- **Consistency checks:** see [below](#consistency-checks-batterypass-12k).
+- **To open the QR on a phone**, open the app through your computer's network address (e.g. `http://192.168.x.x:3000`), not `localhost`, on the same Wi-Fi.
 
 Demo keys are in the client code; this is a prototype, not real sign-in. Context for contributors and AI coding agents is in [CLAUDE.md](CLAUDE.md).
 
@@ -122,6 +123,25 @@ is still pending. Send a demo key in the `X-API-Key` header:
 
 Limits: the demo keys are hard-coded examples; there is one owner for all passports; the rules extractor only
 knows the sample documents' layout (use `method=llm` for other PDFs); SQLite is a single local file.
+
+## Consistency checks (BatteryPass-12K)
+
+[api/consistency.py](api/consistency.py) looks for contradictions inside a passport with plain rules, no AI: voltages out of order, wrong number of values, unknown codes, tracing dates that conflict, more material traced than the battery contains, supplier shares that don't add up. Physics links (energy vs mass × energy density, energy vs capacity × voltage) are reported as warnings.
+
+They are scored on [BatteryPass-12K](https://huggingface.co/datasets/RECAT-LTU/batterypass12K) (Adewumi et al. 2026, [arXiv:2604.26986](https://arxiv.org/abs/2604.26986), CC-BY-4.0): 10,800 synthetic passports in the GBA pilot format, labelled conformant or nonconformant (the test split is not published).
+
+```bash
+python scripts/import_batterypass12k.py   # downloads 25 MB to data/, loads table bp12k into passport.db
+```
+
+The passports name real companies, so the import replaces every company, model name and pilot link with fictional ones and stops if any is left. Rules were tuned on the training split only.
+
+| Split | Passports | Macro F1 | False alarms | Missed |
+|---|---|---|---|---|
+| Training | 9,600 | 0.998 | 14 | 7 |
+| Validation | 1,200 | 0.998 | 3 | 0 |
+
+For comparison, the best model in the paper reached F1 0.98 on validation and 0.71 on the test set. The web app shows the results under **Consistency checks**; the API has `GET /bp12k/summary`, `GET /bp12k/passports` (filters: split, label, result, error_type, pilot) and `POST /check` for any passport in this format.
 
 ## LLM mode
 
