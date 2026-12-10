@@ -84,19 +84,19 @@ export function PassportView({ id }: { id: string }) {
   return (
     <div className="min-h-screen bg-am-50">
       <header className="border-b border-am-200 bg-white">
-        <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-6">
-          <Link href="/" className="flex items-center gap-2 text-[13px] text-am-600 hover:text-am-950">
+        <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-2 sm:h-14 sm:flex-row sm:items-center sm:gap-3 sm:px-6 sm:py-0">
+          <Link href="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap text-[13px] text-am-600 hover:text-am-950">
             <ArrowLeft className="size-3.5" /> <Logo className="size-6" /> Battery Passport
           </Link>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="flex min-w-0 items-center gap-2 sm:ml-auto">
             <span className="hidden text-[12px] text-am-500 sm:inline">View as</span>
-            <div className="flex rounded-lg border border-am-200 bg-am-50 p-0.5">
+            <div className="flex min-w-0 flex-1 overflow-x-auto rounded-lg border border-am-200 bg-am-50 p-0.5 sm:flex-none">
               {VIEWERS.map((v) => (
                 <button
                   key={v.id}
                   onClick={() => setViewer(v.id)}
                   className={cx(
-                    "h-7 rounded-md px-2.5 text-[12.5px] transition-all",
+                    "h-8 shrink-0 whitespace-nowrap rounded-md px-2.5 text-[12.5px] transition-all sm:h-7",
                     viewer === v.id ? "bg-white font-medium text-am-950 shadow-sm ring-1 ring-am-200" : "text-am-500 hover:text-am-800"
                   )}
                 >
@@ -108,7 +108,7 @@ export function PassportView({ id }: { id: string }) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-6 py-10">
+      <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
         {!loading && (
           <p className="mb-3 flex items-center gap-1.5 text-[12px] text-am-500">
             {server ? (
@@ -131,7 +131,7 @@ export function PassportView({ id }: { id: string }) {
           </div>
         )}
 
-        <Card className="flex flex-col gap-8 p-8 md:flex-row md:items-start">
+        <Card className="flex flex-col gap-6 p-5 sm:gap-8 sm:p-8 md:flex-row md:items-start">
           <div className="flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <StatusPill status={p.status} />
@@ -148,13 +148,13 @@ export function PassportView({ id }: { id: string }) {
               <Kpi k="Nominal voltage" v={p.values.nominalVoltage ? `${p.values.nominalVoltage} V` : "—"} />
               <Kpi k="Made in" v={String(p.values.manufacturingPlace ?? "—")} />
             </dl>
-            <p className="mt-4 text-[12px] text-am-400">
+            <p className="mt-4 text-[12px] text-am-500">
               Passport ID <span className="font-mono text-am-600">{p.id}</span> · Placed on the EU market by {String(p.values.operatorName ?? "—")}
             </p>
           </div>
           <div className="flex shrink-0 flex-col items-center gap-2">
             <div className="rounded-xl border border-am-200 bg-white p-3">{url && <QRCodeSVG value={url} size={132} fgColor="#1a161d" />}</div>
-            <span className="text-[11.5px] text-am-400">Scan to open this passport</span>
+            <span className="text-[11.5px] text-am-500">Scan to open this passport</span>
           </div>
         </Card>
 
@@ -210,7 +210,7 @@ export function PassportView({ id }: { id: string }) {
                             {group.length} restricted {group.length === 1 ? "field" : "fields"}
                           </span>
                           <span className="text-am-500">: {group.map((f) => f.label.toLowerCase()).join(", ")}</span>
-                          <div className="text-[12px] text-am-400">Visible to {VISIBILITY_HELP[vis].replace(/^./, (c) => c.toLowerCase())}</div>
+                          <div className="text-[12px] text-am-500">Visible to {VISIBILITY_HELP[vis].replace(/^./, (c) => c.toLowerCase())}</div>
                         </div>
                         {vis === "legitimate" && (
                           <span className="inline-flex items-center gap-1.5 text-[12.5px] text-am-500">
@@ -226,7 +226,7 @@ export function PassportView({ id }: { id: string }) {
           })}
         </div>
 
-        <p className="mt-8 text-center text-[12px] text-am-400">Prototype. Sample data, not a real product passport.</p>
+        <p className="mt-8 text-center text-[12px] text-am-500">Prototype. Sample data, not a real product passport.</p>
       </main>
     </div>
   );

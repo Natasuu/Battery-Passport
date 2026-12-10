@@ -17,7 +17,7 @@ const btn: Record<Variant, string> = {
   ghost: "text-am-600 hover:text-am-900 hover:bg-am-100",
 };
 const btnBase =
-  "inline-flex items-center justify-center gap-1.5 rounded-lg px-3 h-8 text-[13px] font-medium transition-colors active:translate-y-px disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-500";
+  "inline-flex items-center justify-center gap-1.5 rounded-lg px-3 h-9 sm:h-8 text-[13px] font-medium transition-colors active:translate-y-px disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-500";
 
 export function Button({ variant = "primary", className, ...p }: ComponentProps<"button"> & { variant?: Variant }) {
   return <button className={cx(btnBase, btn[variant], className)} {...p} />;
