@@ -29,7 +29,7 @@ export function useDaysLeft(): number | null {
 type NavItem = { href: string; label: string; icon: typeof Home; soon?: boolean; count?: number };
 
 const PRIMARY: NavItem[] = [
-  { href: "/", label: "Home", icon: Home },
+  { href: "/seller", label: "Home", icon: Home },
   { href: "/passports", label: "Passports", icon: Layers },
   { href: "/check", label: "Do I need a passport?", icon: ListChecks },
 ];
@@ -79,7 +79,7 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
 
 function SideNav() {
   const path = usePathname();
-  const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+  const isActive = (href: string) => (href === "/seller" ? path === "/seller" : path.startsWith(href));
   return (
     <>
       <nav className="space-y-0.5">
@@ -116,7 +116,7 @@ function StaticNav() {
 }
 
 const MOBILE: { href: string; label: string }[] = [
-  { href: "/", label: "Home" },
+  { href: "/seller", label: "Home" },
   { href: "/passports", label: "Passports" },
   { href: "/check", label: "Do I need one?" },
   { href: "/find", label: "Find batteries" },
@@ -128,7 +128,7 @@ function MobileNav() {
   return (
     <nav aria-label="Main" className="flex gap-1 overflow-x-auto border-b border-am-200/70 bg-white px-3 py-1.5 md:hidden">
       {MOBILE.map((i) => {
-        const active = i.href === "/" ? path === "/" : path.startsWith(i.href);
+        const active = path.startsWith(i.href);
         return (
           <Link
             key={i.href}
@@ -150,14 +150,14 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen">
       <aside className="sticky top-0 hidden h-screen w-[240px] shrink-0 flex-col border-r border-am-200 bg-white px-3 py-3 md:flex">
-        <button className="mb-4 flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-am-100" title="Switch organisation (planned)">
+        <Link href="/" className="mb-4 flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-am-100" title="Switch profile">
           <Logo className="size-7" />
           <span className="flex-1 leading-tight">
             <span className="block text-[13.5px] font-medium text-am-950">Helio Haus GmbH</span>
             <span className="block text-[11.5px] text-am-500">EU importer · Munich</span>
           </span>
           <ChevronsUpDown className="size-3.5 text-am-400" />
-        </button>
+        </Link>
 
         <Suspense fallback={<StaticNav />}>
           <SideNav />
@@ -179,7 +179,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-am-200/70 bg-am-50/85 px-4 backdrop-blur sm:px-6">
-          <Link href="/" className="md:hidden" aria-label="Home">
+          <Link href="/seller" className="md:hidden" aria-label="Home">
             <Logo className="size-7" />
           </Link>
           <label className="flex h-8 w-full min-w-0 max-w-md items-center gap-2 rounded-lg border border-am-200 bg-white px-2.5 text-[13px] text-am-400 focus-within:border-am-400 focus-within:ring-2 focus-within:ring-am-200">

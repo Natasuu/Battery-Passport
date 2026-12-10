@@ -37,7 +37,8 @@ function show(f: Field, v: Value) {
 export function PassportView({ id }: { id: string }) {
   const local = usePassport(id);
   const sync = useSyncState();
-  const [viewer, setViewer] = useState<Viewer>("public");
+  const asParam = useSearchParams().get("as");
+  const [viewer, setViewer] = useState<Viewer>(VIEWERS.some((v) => v.id === asParam) ? (asParam as Viewer) : "public");
   const url = useClientValue(() => `${window.location.origin}/passport/${encodeURIComponent(id)}`, "");
 
   // The server filters values by role, so a viewer only receives what it may see.
