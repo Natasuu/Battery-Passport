@@ -9,7 +9,7 @@ type Msg = { role: "user" | "assistant"; content: string };
 const SUGGESTIONS = ["What is still missing from this passport?", "What is this battery made of?", "How should it be handled and stored safely?", "What happens to it at end of life?"];
 
 /** Button plus a side sheet where anyone can ask about this one battery. Answers come from the values passed in `context`. */
-export function AskBattery({ name, viewerLabel, context }: { name: string; viewerLabel: string; context: string }) {
+export function AskBattery({ name, viewerLabel, context, className }: { name: string; viewerLabel: string; context: string; className?: string }) {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [q, setQ] = useState("");
@@ -51,7 +51,7 @@ export function AskBattery({ name, viewerLabel, context }: { name: string; viewe
     <>
       <button
         onClick={() => setOpen(true)}
-        className="inline-flex h-10 items-center gap-2 rounded-lg bg-am-900 px-4 text-[13.5px] font-medium text-white shadow-[0_1px_2px_rgba(10,8,12,0.2)] transition-colors hover:bg-am-700 active:translate-y-px"
+        className={cx("inline-flex h-10 items-center gap-2 rounded-lg bg-am-900 px-4 text-[13.5px] font-medium text-white shadow-[0_1px_2px_rgba(10,8,12,0.2)] transition-colors hover:bg-am-700 active:translate-y-px", className)}
       >
         <Sparkles className="size-4" strokeWidth={1.75} /> Ask about this battery
       </button>

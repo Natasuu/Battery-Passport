@@ -151,8 +151,9 @@ export function PassportView({ id }: { id: string }) {
           </div>
         )}
 
-        <Card className="flex flex-col gap-6 p-5 sm:gap-8 sm:p-8 md:flex-row md:items-start">
-          <div className="flex-1">
+        <Card className="overflow-hidden">
+          <div className="flex flex-col gap-6 p-5 sm:gap-8 sm:p-8 md:flex-row md:items-start">
+          <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <StatusPill status={p.status} />
               {cat && <Badge>{cat.label}</Badge>}
@@ -168,16 +169,19 @@ export function PassportView({ id }: { id: string }) {
               <Kpi k="Nominal voltage" v={p.values.nominalVoltage ? `${p.values.nominalVoltage} V` : "—"} />
               <Kpi k="Made in" v={String(p.values.manufacturingPlace ?? "—")} />
             </dl>
-            <div className="mt-5">
-              <AskBattery name={p.name} viewerLabel={VIEWERS.find((v) => v.id === viewer)?.label ?? "Public"} context={buildContext(p, viewer)} />
-            </div>
-            <p className="mt-4 text-[12px] text-am-500">
-              Passport ID <span className="font-mono text-am-600">{p.id}</span> · Placed on the EU market by {String(p.values.operatorName ?? "—")}
-            </p>
           </div>
-          <div className="flex shrink-0 flex-col items-center gap-2">
+          <div className="flex shrink-0 flex-col items-center gap-2 self-center md:self-start">
             <div className="rounded-xl border border-am-200 bg-white p-3">{url && <QRCodeSVG value={url} size={132} fgColor="#1a161d" />}</div>
             <span className="text-[11.5px] text-am-500">Scan to open this passport</span>
+          </div>
+          </div>
+          <div className="flex flex-col gap-3 border-t border-am-100 bg-am-50/70 px-5 py-3.5 sm:px-8 md:flex-row md:items-center md:justify-between md:gap-6">
+            <p className="order-2 text-[12px] leading-relaxed text-am-500 md:order-1">
+              Passport ID <span className="font-mono text-am-600">{p.id}</span> · Placed on the EU market by {String(p.values.operatorName ?? "—")}
+            </p>
+            <div className="order-1 md:order-2">
+              <AskBattery name={p.name} viewerLabel={VIEWERS.find((v) => v.id === viewer)?.label ?? "Public"} context={buildContext(p, viewer)} className="w-full justify-center md:w-auto" />
+            </div>
           </div>
         </Card>
 
