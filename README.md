@@ -17,11 +17,18 @@ Open http://localhost:3000. What's in it:
 
 - **Home** with three entry points: check a passport, find passport-ready batteries, create a passport.
 - **Do I need a passport?** A short scope check based on Article 77 of Regulation (EU) 2023/1542.
-- **Create a passport**: scope check, document upload with a mocked AI prefill, a guided form, a gap list, and publish.
+- **Create a passport**: scope check, document upload with AI prefill, a guided form, a gap list, and publish. "Use sample datasheet" is a mock; "Choose files" sends your PDFs to the passport API (below), which reads them and returns the values.
 - **Passport page** with a QR code and different views for the public, recyclers and repairers, authorities and the owner.
 - **Buyer preview** with 15 fictional sample batteries.
 
-Data is stored in the browser (localStorage); there is no backend yet. Context for contributors and AI coding agents is in [CLAUDE.md](CLAUDE.md).
+Start the passport API in a second terminal: `.venv/bin/uvicorn api.main:app --port 8000` (see [Passport API](#passport-api-sqlite)). Next forwards `/api/*` to it; set `PASSPORT_API_URL` to use another address.
+
+- **Passports** are kept in the browser (localStorage) and every change is saved to the API (`/web/passports`); on load the two are merged, newer wins. The editor header shows whether the server has the latest changes. Without the API the app still works in one browser.
+- **The passport page** (what the QR opens) loads from the API. The API filters values by role, so the public view never receives restricted values; "View as" switches the demo key (recycler, authority, owner). Drafts are visible only to the owner and in the editor's preview.
+- **Reading documents:** "Choose files" sends PDFs to the API (`/extract`), which returns the values with file and page; nothing is stored. "Use sample datasheet" is still a mock. Without an `ANTHROPIC_API_KEY` the API uses the rule extractor, which only knows the layout of the sample PDFs in `docs/`.
+- **To open the QR on a phone**, run `npm run dev -- -H 0.0.0.0` and open the app through your computer's network address, not `localhost`.
+
+Demo keys are in the client code; this is a prototype, not real sign-in. Context for contributors and AI coding agents is in [CLAUDE.md](CLAUDE.md).
 
 ## Mobile pitch app (`/m`, branch `mobile-pitch`)
 
@@ -102,6 +109,53 @@ Open `out/readiness-report.html` when the run finishes.
 
 This proof of concept is not a certification. To check the output against the official model,
 upload it to the BatteryPass-Ready test environment (batterypass-ready.gefeg.com) by hand.
+
+## Passport API (SQLite)
+
+`api/` is the backend for the hackathon MVP (board: "Battery Passport MVP – JTBD, batteries, form fields").
+It stores passports in SQLite (`passport.db`). On first start it loads the pipeline's passport from
+`out/passport.json` and the board's 15 sample batteries (B01 is the pipeline's battery; B02–B13 get draft
+passports with their basic specs; B14 and B15 need no passport).
+
+```bash
+python run.py                          # produce out/ first
+uvicorn api.main:app --reload          # then open http://127.0.0.1:8000/docs
+python scripts/simulate_bms.py         # second terminal: 30 simulated BMS readings for B01
+python -m pytest -q                    # tests
+```
+
+Delete `passport.db` to start from a clean demo.
+
+### Who sees what
+
+Roles are configuration in [api/roles.json](api/roles.json), because the act naming who has legitimate interest
+is still pending. Send a demo key in the `X-API-Key` header:
+
+| Key | Role | Sees | Can |
+|---|---|---|---|
+| none | public | Public fields, with source document and checked yes/no | Read, request missing data |
+| `demo-recycler` | legitimate interest | + dismantling, composition, live battery data | + read telemetry |
+| `demo-authority` | authorities | + test reports | + read change history |
+| `demo-owner` | owner (EU importer/OEM or authorised supplier) | Everything | + create, upload, edit, publish, answer requests, post BMS data |
+
+### Endpoints
+
+| Board item | Endpoint |
+|---|---|
+| Scope check (MUST) | `POST /scope-check`: battery type, kWh, mass, sealed, BMS, stationary → passport needed? category, field count |
+| Add a battery model | `POST /passports/draft` (owner): runs the scope check and creates a draft |
+| Datasheet upload + AI prefill (MUST) | `POST /passports/{serial}/documents` (owner, PDF; `method=llm` uses Claude and needs `ANTHROPIC_API_KEY`). Approved values are never overwritten |
+| Completeness check (MUST) | `GET /passports/{serial}/readiness`: Feb 2027 fields, ready %, gap list with owners and open requests |
+| Review prefilled values | `GET /passports/{serial}/review-queue`, `PATCH /passports/{serial}/fields/{name}` (owner); every change is versioned, see `GET .../history` |
+| Publish (MUST) | `POST /passports/{serial}/publish` (owner): refuses while gaps remain, `force=true` for a demo |
+| Passport page + QR (MUST) | `GET /p/{serial}` (HTML public view), `GET /passports/{serial}/qr` (opens that page; set `PUBLIC_BASE_URL` for a public host), `GET /passports/{serial}` (JSON, per role) |
+| Catalogue (MUST) | `GET /catalogue?category=LMT&chemistry=LFP&min_kwh=&max_kwh=&passport_ready=&min_ready_percent=` |
+| Compare up to 3 (SHOULD) | `GET /catalogue/compare?ids=B01,B02,B05` |
+| Request missing data (MUST) | `POST /passports/{serial}/requests` (anyone) → `GET /passports/{serial}/requests` and `POST /requests/{id}/answer` (owner); the answer goes into review |
+| Live battery data (LATER on the board) | `POST`/`GET /passports/{serial}/telemetry` |
+
+Limits: the demo keys are hard-coded examples; there is one owner for all passports; the rules extractor only
+knows the sample documents' layout (use `method=llm` for other PDFs); SQLite is a single local file.
 
 ## LLM mode
 

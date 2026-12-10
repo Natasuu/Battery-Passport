@@ -19,7 +19,8 @@ from basyx.aas.adapter import aasx
 
 from .common import OUT, load, save
 
-PREFERRED_NAME = {51: "ratedCapacity", 61: "originalPowerCapability", 70: "internalPackResistance"}
+PREFERRED_NAME = {51: "ratedCapacity", 54: "certifiedUsableBatteryEnergy", 61: "originalPowerCapability",
+                  70: "internalPackResistance"}
 
 
 def tech_name(rule):

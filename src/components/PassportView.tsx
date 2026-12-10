@@ -1,17 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useClientValue } from "@/lib/useClient";
 import { QRCodeSVG } from "qrcode.react";
-import { ArrowLeft, Lock, ShieldCheck, Pencil, FileText, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, Lock, ShieldCheck, Pencil, FileText, CheckCircle2, Server, HardDrive } from "lucide-react";
 import { STEPS, isFilled, isRequired, VISIBILITY_HELP, type Field, type Value, type Visibility } from "@/lib/fields";
 import { CATEGORY_INFO } from "@/lib/scope";
-import { usePassport } from "@/lib/store";
+import { usePassport, useSyncState } from "@/lib/store";
+import { loadPassport, type ServerPassport, type Viewer } from "@/lib/api";
 import { Badge, Card, Soon, StatusPill, cx } from "./ui";
 import { Logo } from "./AppShell";
 
-type Viewer = "public" | "legitimate" | "authority" | "owner";
 
 const VIEWERS: { id: Viewer; label: string }[] = [
   { id: "public", label: "Public" },
@@ -34,15 +35,40 @@ function show(f: Field, v: Value) {
 }
 
 export function PassportView({ id }: { id: string }) {
-  const p = usePassport(id);
+  const local = usePassport(id);
+  const sync = useSyncState();
   const [viewer, setViewer] = useState<Viewer>("public");
-  const url = useClientValue(() => window.location.href, "");
+  const url = useClientValue(() => `${window.location.origin}/passport/${encodeURIComponent(id)}`, "");
+
+  // The server filters values by role, so a viewer only receives what it may see.
+  // Refetch when the local copy finishes saving, so a just-published passport shows up.
+  const key = `${id}:${viewer}`;
+  const [result, setResult] = useState<{ key: string; data: ServerPassport | null; offline: boolean } | null>(null);
+  useEffect(() => {
+    let live = true;
+    loadPassport(id, viewer).then(
+      (data) => live && setResult({ key, data, offline: false }),
+      () => live && setResult({ key, data: null, offline: true }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [id, viewer, key, sync]);
+  const loading = result?.key !== key;
+  const server = loading ? null : result?.data ?? null;
+  // Without a server copy, this browser's own copy is shown only to the owner, in the editor's
+  // preview (?preview=1), or when the server can't be reached. Everyone else gets "not found".
+  const preview = useSearchParams().has("preview");
+  const offline = !loading && !!result?.offline;
+  const p = server ?? (preview || viewer === "owner" || offline ? local : undefined);
+
+  if (!p && loading) return <div className="min-h-screen bg-am-50" />;
 
   if (!p)
     return (
       <div className="grid min-h-screen place-items-center text-center">
         <div>
-          <p className="text-[15px] font-medium text-am-900">No passport with this ID</p>
+          <p className="text-[15px] font-medium text-am-900">{local ? "This passport isn't published yet" : "No passport with this ID"}</p>
           <Link href="/" className="mt-2 inline-block text-[13px] text-am-600 underline">
             Go home
           </Link>
@@ -80,6 +106,20 @@ export function PassportView({ id }: { id: string }) {
       </header>
 
       <main className="mx-auto max-w-5xl px-6 py-10">
+        {!loading && (
+          <p className="mb-3 flex items-center gap-1.5 text-[12px] text-am-500">
+            {server ? (
+              <>
+                <Server className="size-3.5" strokeWidth={1.75} /> From the passport server, as {VIEWERS.find((v) => v.id === viewer)?.label.toLowerCase()}
+              </>
+            ) : (
+              <>
+                <HardDrive className="size-3.5" strokeWidth={1.75} />
+                {offline ? "Passport server offline. Showing the copy in this browser." : "Preview from this browser. Not on the passport server for this view yet."}
+              </>
+            )}
+          </p>
+        )}
         {p.status === "draft" && (
           <div className="mb-6 rounded-lg border border-warn/30 bg-warn-soft px-4 py-3 text-[13px] text-warn">
             Preview of a draft. This passport isn&apos;t public yet.

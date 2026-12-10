@@ -7,7 +7,8 @@ import { ArrowLeft, ArrowRight, Check, FileUp, Paperclip, Sparkles, X, Eye, Send
 import { STEPS, isFilled, isRequired, readiness, STEP_OF_FIELD, VISIBILITY_HELP, VISIBILITY_LABEL, type Field, type Value, type Visibility } from "@/lib/fields";
 import { CATEGORY_INFO } from "@/lib/scope";
 import { SAMPLE_PREFILL } from "@/lib/samples";
-import { updatePassport, usePassport, type Passport } from "@/lib/store";
+import { extractDocuments, type Prefill } from "@/lib/api";
+import { updatePassport, usePassport, useSyncState, type Passport } from "@/lib/store";
 import { AiTag, Badge, Button, Card, Ring, Soon, VisibilityTag, cx } from "./ui";
 import { Logo } from "./AppShell";
 
@@ -63,7 +64,7 @@ function EditorInner({ p }: { p: Passport }) {
 
   function publish() {
     updatePassport(p.id, { status: "published" });
-    router.push(`/passport/${p.id}`);
+    router.push(`/passport/${p.id}?preview=1`); // shows the local copy until the server has it
   }
 
   return (
@@ -78,7 +79,7 @@ function EditorInner({ p }: { p: Passport }) {
         <div className="min-w-0 leading-tight">
           <div className="truncate text-[13.5px] font-medium text-am-950">{p.name}</div>
           <div className="text-[11.5px] text-am-500">
-            {p.scope.category ? CATEGORY_INFO[p.scope.category].label : "Battery"} · {p.status === "published" ? "Published" : "Draft, saved automatically"}
+            {p.scope.category ? CATEGORY_INFO[p.scope.category].label : "Battery"} · {p.status === "published" ? "Published" : "Draft"} · <SyncLabel />
           </div>
         </div>
         <div className="ml-auto flex items-center gap-3">
@@ -88,7 +89,7 @@ function EditorInner({ p }: { p: Passport }) {
               {r.done}/{r.total} required
             </span>
           </div>
-          <Link href={`/passport/${p.id}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-am-200 px-3 text-[13px] text-am-800 hover:bg-am-50">
+          <Link href={`/passport/${p.id}?preview=1`} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-am-200 px-3 text-[13px] text-am-800 hover:bg-am-50">
             <Eye className="size-3.5" /> Preview
           </Link>
           <Button onClick={publish} disabled={r.missing.length > 0} title={r.missing.length ? `${r.missing.length} required fields left` : "Publish passport"}>
@@ -198,38 +199,73 @@ function EditorInner({ p }: { p: Passport }) {
 
 /* ---------------------------------------------------------------- Source */
 
+const SYNC_TEXT = { idle: "Saved in this browser", syncing: "Saving…", saved: "Saved to the passport server", offline: "Server offline, saved in this browser" };
+
+function SyncLabel() {
+  const s = useSyncState();
+  return <span className={s === "offline" ? "text-warn" : undefined}>{SYNC_TEXT[s]}</span>;
+}
+
 const EXTRACT_LINES = ["Reading manufacturer details", "Finding voltages and capacity", "Matching chemistry and materials", "Checking safety data sheet", "Mapping values to passport fields"];
 
 function SourceStep({ p, onDone }: { p: Passport; onDone: () => void }) {
   const [phase, setPhase] = useState<"idle" | "reading" | "done">(Object.keys(p.sources).length ? "done" : "idle");
   const [files, setFiles] = useState<string[]>([]);
   const [line, setLine] = useState(0);
+  const [error, setError] = useState<string | null>(null);
+  const [method, setMethod] = useState<string | null>(null);
+  const [added, setAdded] = useState<number | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const filled = Object.keys(p.sources).length;
 
-  function run(names: string[]) {
+  /** Fill only empty fields, so values the user typed are never overwritten. */
+  function apply(found: Prefill) {
+    const values = { ...p.values };
+    const sources = { ...p.sources };
+    let added = 0;
+    for (const [k, v] of Object.entries(found.values)) {
+      if (!isFilled(values[k])) {
+        values[k] = v;
+        sources[k] = found.sources[k] ?? "Datasheet";
+        added += 1;
+      }
+    }
+    updatePassport(p.id, { values, sources });
+    return added;
+  }
+
+  /** Real files go to the passport API; the sample button uses the mock prefill. */
+  function run(names: string[], real?: File[]) {
     setFiles(names);
     setPhase("reading");
     setLine(0);
+    setError(null);
+    const found: Promise<Prefill> = real
+      ? extractDocuments(real)
+      : Promise.resolve({ values: SAMPLE_PREFILL.values, sources: SAMPLE_PREFILL.sources, method: "sample" });
     let i = 0;
-    const t = setInterval(() => {
-      i += 1;
-      setLine(i);
-      if (i >= EXTRACT_LINES.length) {
-        clearInterval(t);
-        // Mock extraction: fill only empty fields with the sample datasheet values.
-        const values = { ...p.values };
-        const sources = { ...p.sources };
-        for (const [k, v] of Object.entries(SAMPLE_PREFILL.values)) {
-          if (!isFilled(values[k])) {
-            values[k] = v;
-            sources[k] = SAMPLE_PREFILL.sources[k] ?? "Datasheet";
-          }
+    const shown = new Promise<void>((resolve) => {
+      const t = setInterval(() => {
+        i += 1;
+        setLine(Math.min(i, EXTRACT_LINES.length - 1));
+        if (i >= EXTRACT_LINES.length) {
+          clearInterval(t);
+          resolve();
         }
-        updatePassport(p.id, { values, sources });
+      }, 420);
+    });
+    Promise.all([found, shown]).then(
+      ([f]) => {
+        setLine(EXTRACT_LINES.length);
+        setMethod(f.method);
+        setAdded(apply(f));
         setPhase("done");
-      }
-    }, 420);
+      },
+      (e: Error) => {
+        setError(e.message.includes("Failed to fetch") || e.message.includes("Internal") ? "The passport API is not running. Start it on port 8000 and try again." : e.message);
+        setPhase("idle");
+      },
+    );
   }
 
   return (
@@ -248,8 +284,8 @@ function SourceStep({ p, onDone }: { p: Passport; onDone: () => void }) {
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
               e.preventDefault();
-              const names = Array.from(e.dataTransfer.files).map((f) => f.name);
-              if (names.length) run(names);
+              const real = Array.from(e.dataTransfer.files);
+              if (real.length) run(real.map((f) => f.name), real);
             }}
             className="grid place-items-center rounded-lg border border-dashed border-am-300 bg-am-50 px-6 py-14 text-center"
           >
@@ -257,7 +293,8 @@ function SourceStep({ p, onDone }: { p: Passport; onDone: () => void }) {
               <FileUp className="size-[18px]" strokeWidth={1.75} />
             </span>
             <p className="mt-4 text-[14.5px] font-medium text-am-900">Drop PDFs here</p>
-            <p className="mt-1 text-[12.5px] text-am-500">Datasheet, safety data sheet, declaration of conformity, label photo</p>
+            <p className="mt-1 text-[12.5px] text-am-500">Datasheet, safety data sheet, declaration of conformity</p>
+            {error && <p className="mt-3 rounded-md bg-bad-soft px-3 py-1.5 text-[12.5px] text-bad">{error}</p>}
             <div className="mt-5 flex gap-2">
               <Button variant="secondary" onClick={() => input.current?.click()}>
                 <Upload className="size-3.5" /> Choose files
@@ -270,16 +307,17 @@ function SourceStep({ p, onDone }: { p: Passport; onDone: () => void }) {
               ref={input}
               type="file"
               multiple
-              accept=".pdf,image/*"
+              accept=".pdf"
               className="hidden"
               onChange={(e) => {
-                const names = Array.from(e.target.files ?? []).map((f) => f.name);
-                if (names.length) run(names);
+                const real = Array.from(e.target.files ?? []);
+                e.target.value = "";
+                if (real.length) run(real.map((f) => f.name), real);
               }}
             />
           </div>
           <div className="flex items-center justify-between px-3 py-3 text-[12.5px] text-am-500">
-            <span>Files stay in this browser in the prototype. No data leaves your device.</span>
+            <span>Your files are read by the passport API and not stored. The sample datasheet stays in this browser.</span>
             <button onClick={onDone} className="text-am-700 underline-offset-2 hover:underline">
               Skip and fill manually
             </button>
@@ -317,7 +355,12 @@ function SourceStep({ p, onDone }: { p: Passport; onDone: () => void }) {
               <Sparkles className="size-[18px]" strokeWidth={1.75} />
             </span>
             <div className="flex-1">
-              <h2 className="text-[17px] font-semibold text-am-950">{filled} fields prefilled from your documents</h2>
+              <h2 className="text-[17px] font-semibold text-am-950">
+                {added ?? filled} fields prefilled from your documents
+              </h2>
+              {method && method !== "sample" && (
+                <p className="mt-0.5 text-[12px] text-am-500">{method === "llm" ? "Read with Claude" : "Read with the rule extractor (no AI key set)"}</p>
+              )}
               <p className="mt-1 text-[13.5px] leading-relaxed text-am-600">
                 Each value shows where it came from. Check them in the next steps; anything you edit becomes your own value. Documents like test reports and the dismantling
                 manual can&apos;t be read from a datasheet, so they stay open.
