@@ -2,6 +2,10 @@
 @import "@fontsource/inclusive-sans/400.css";
 @import "@fontsource/inclusive-sans/400-italic.css";
 @import "@fontsource-variable/geologica/index.css";
+@import "@fontsource-variable/inter-tight/index.css";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
+@import "./mobile.css";
 
 /* Amethyst Smoke palette (primary) */
 @theme {
@@ -26,6 +30,27 @@
 
   --font-sans: "Inclusive Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Geologica Variable", "Inclusive Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Mobile pitch app (/m): Charge Battery design sheet + a Claude-like AI layer */
+  --color-ink: #0b0d10;
+  --color-ink-1: #14171c;
+  --color-ink-2: #1c2027;
+  --color-ink-3: #252a33;
+  --color-edge: #2a2f38;
+  --color-edge-2: #3a414d;
+  --color-fg: #f2f4f7;
+  --color-fg-2: #a3abb8;
+  --color-fg-3: #7d8592;
+  --color-charge: #34e39a;
+  --color-volt: #4c7dff;
+  --color-spark: #d97757;
+  --color-review: #ffb547;
+  --color-gap: #ff3d7f;
+  --color-clash: #a57bff;
+  --color-ember: #ff5a1f;
+  --font-tight: "Inter Tight Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-ui: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-data: "JetBrains Mono Variable", ui-monospace, monospace;
 }
 
 :root {

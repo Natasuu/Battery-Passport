@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:phone": "scripts/start_demo.sh",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
@@ -11,6 +12,9 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.19.0",
     "@fontsource-variable/geologica": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource/inclusive-sans": "^5.3.1",
     "jsqr": "^1.4.0",
     "lucide-react": "^1.89.0",

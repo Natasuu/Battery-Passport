@@ -36,9 +36,9 @@ export function AskBattery({ name, viewerLabel, context, className }: { name: st
     setError("");
     setBusy(true);
     try {
-      const res = await fetch("/api/ai/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ context, messages: next }) });
+      const res = await fetch("/api/ai/passport", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ context, messages: next }) });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.message ?? "The assistant couldn't answer right now.");
+      if (!res.ok) throw new Error(data.error ?? "The assistant couldn't answer right now.");
       setMsgs([...next, { role: "assistant", content: data.answer }]);
     } catch (e) {
       setError(e instanceof Error ? e.message : "The assistant couldn't answer right now.");

@@ -15,6 +15,9 @@ import anthropic
 from .step3_extract import FIELDS, normalise, to_number
 
 MODEL = os.environ.get("POC_MODEL", "claude-opus-5-5")
+EFFORT = os.environ.get("POC_EFFORT", "medium")
+# Haiku has no server-side refusal fallback, so only send that option to models that support it.
+FALLBACK = {} if "haiku" in MODEL else {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
 
 SCHEMA = {
     "type": "object",
@@ -83,9 +86,8 @@ def llm_extract(docs, rules, field_ids=None, product=None, per_doc=None):
         with client.beta.messages.stream(
             model=MODEL,
             max_tokens=32000,
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
-            output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
+            **FALLBACK,
+            output_config={"effort": EFFORT, "format": {"type": "json_schema", "schema": SCHEMA}},
             system=system,
             messages=[{"role": "user", "content":
                        f"Attributes:\n{field_list}\n\nDocument {doc['file']}:\n{pages}"}],
