@@ -1,0 +1,74 @@
+[
+  {
+    "file": "dismantling-manual-excerpt.pdf",
+    "type": "dismantling_manual",
+    "version": "2.0",
+    "date": "2026-08-30",
+    "pages": [
+      "Removal and dismantling manual (excerpt) -\nEBW-P77\nDocument version: 2.0 Date: 2026-08-30\nRemoval from the vehicle: disconnect the 12 V system, open the service disconnect, wait 10\nminutes, verify absence of voltage, remove the 24 underbody bolts and lower the pack with a lifting\ntable.\nDisassembly: remove the cover (32 Torx screws), the battery management system and the 12\nmodules.\nSafety measures: only qualified high-voltage technicians; insulated tools rated 1000 V; personal\nprotective equipment; thermal monitoring during disassembly.\nSpare parts: modules (part no. EBW-M12), battery management system (EBW-BMS3) and cover\ngasket (EBW-G77) are available from service@example.com for 15 years."
+    ],
+    "ocr_needed": false
+  },
+  {
+    "file": "end-user-information.pdf",
+    "type": "end_user_information",
+    "version": "1.0",
+    "date": "2026-10-01",
+    "pages": [
+      "End-user information - EBW-P77\nDocument version: 1.0 Date: 2026-10-01\nMeaning of labels and symbols: the crossed-out wheeled bin is the separate collection symbol; the\nbattery must not be disposed of with household waste. The label also shows capacity, chemistry\nand the QR code that opens the battery passport.\nSeparate collection symbol: present on the battery housing.\nRole of end-users in waste prevention: operate the battery within the specified temperature range\nand use authorised service partners to extend its life.\nRole of end-users in separate collection: return the waste battery to an authorised dealer or\ncollection point; collection points are listed at example.com/takeback.\nCollection, second life and treatment: waste batteries are taken back free of charge, checked for\nrepurposing as stationary storage, and otherwise recycled by a certified treatment facility.\nWaste battery safety: damaged waste batteries must be stored separately, insulated and\ntransported as dangerous goods (UN 3480)."
+    ],
+    "ocr_needed": false
+  },
+  {
+    "file": "eu-declaration-of-conformity.pdf",
+    "type": "declaration_of_conformity",
+    "version": null,
+    "date": "2026-10-15",
+    "pages": [
+      "EU Declaration of Conformity\nDocument number: DoC-EBW-P77-2026-01 Date: 2026-10-15\nWe, Example Battery Works GmbH (fictional company), Musterstrasse 12, 86150 Augsburg,\nGermany, declare under our sole responsibility that the battery model EBW-P77 is in conformity\nwith Regulation (EU) 2023/1542 concerning batteries and waste batteries.\nSigned for and on behalf of the manufacturer: Head of Product Compliance (signature on file)."
+    ],
+    "ocr_needed": false
+  },
+  {
+    "file": "pack-datasheet-v2.pdf",
+    "type": "datasheet",
+    "version": "2.1",
+    "date": "2025-06-15",
+    "pages": [
+      "Product datasheet EBW-P77 traction battery pack\nDocument version: 2.1 Date: 2025-06-15\nManufacturer: Example Battery Works GmbH (fictional company), Musterstrasse 12, 86150\nAugsburg, Germany. Contact: dpp@example.com\n1. General information\nProperty Value\nModel EBW-P77\nBattery category Electric vehicle (EV) battery\nManufacturing place Plant 2, Augsburg, Germany\nBattery chemistry NMC811 cathode / graphite anode (lithium-ion)\nBattery mass 418 kg\nCommercial warranty 8 years or 160,000 km",
+      "2. Electrical and lifetime data\nParameter Value\nRated capacity 205 Ah\nNominal voltage 370 V\nMinimum voltage 300 V\nMaximum voltage 420 V\nCertified usable energy 75.8 kWh\nOriginal power capability (10 s, 50 % SoC) 250 kW\nMaximum permitted power (power limit) 270 kW\nInitial round trip energy efficiency 95.0 %\nRound trip energy efficiency at 50 % of cycle life 93.0 %\nInitial internal resistance, pack 72 mOhm\nInitial internal resistance, cell 0.9 mOhm\nExpected lifetime 10 years\nExpected lifetime, cycles 3000 cycles\nCycle-life reference test IEC 62660-1\nC-rate of cycle-life test 0.33 C\nCapacity threshold for exhaustion 70 %\nTemperature range, idle state -20 to 45 °C\nCapacity fade, power fade and internal resistance increase are documented in the type test report\n(not part of this datasheet)."
+    ],
+    "ocr_needed": false
+  },
+  {
+    "file": "pack-datasheet-v3.pdf",
+    "type": "datasheet",
+    "version": "3.0",
+    "date": "2026-10-01",
+    "pages": [
+      "Product datasheet EBW-P77 traction battery pack\nDocument version: 3.0 Date: 2026-10-01\nManufacturer: Example Battery Works GmbH (fictional company), Musterstrasse 12, 86150\nAugsburg, Germany. Contact: dpp@example.com\n1. General information\nProperty Value\nModel EBW-P77\nBattery category Electric vehicle (EV) battery\nManufacturing place Plant 2, Augsburg, Germany\nBattery chemistry NMC811 cathode / graphite anode (lithium-ion)\nBattery mass 412 kg\nCommercial warranty 8 years or 160,000 km",
+      "2. Electrical and lifetime data\nParameter Value\nRated capacity 210 Ah\nNominal voltage 370 V\nMinimum voltage 300 V\nMaximum voltage 420 V\nCertified usable energy 77.7 kWh\nOriginal power capability (10 s, 50 % SoC) 250 kW\nMaximum permitted power (power limit) 270 kW\nInitial round trip energy efficiency 95.5 %\nRound trip energy efficiency at 50 % of cycle life 93.0 %\nInitial internal resistance, pack 72 mOhm\nInitial internal resistance, cell 0.9 mOhm\nExpected lifetime 10 years\nExpected lifetime, cycles 3000 cycles\nCycle-life reference test IEC 62660-1\nC-rate of cycle-life test 0.33 C\nCapacity threshold for exhaustion 70 %\nTemperature range, idle state -20 to 45 °C\nCapacity fade, power fade and internal resistance increase are documented in the type test report\n(not part of this datasheet)."
+    ],
+    "ocr_needed": false
+  },
+  {
+    "file": "production-record-batch-2611.pdf",
+    "type": "production_record",
+    "version": null,
+    "date": null,
+    "pages": [
+      "Production record\nBattery serial number: EBW-P77-26110042 Batch: 2611\nManufacturing date: 2026-11\nFinal test: passed (end-of-line test, 2026-11-18)."
+    ],
+    "ocr_needed": false
+  },
+  {
+    "file": "safety-data-sheet.pdf",
+    "type": "safety_data_sheet",
+    "version": "1.4",
+    "date": "2026-09-20",
+    "pages": [
+      "Safety data sheet - EBW-P77 lithium-ion battery\npack\nDocument version: 1.4 Date: 2026-09-20\nSection 3: Composition / information on ingredients\nSubstance (CAS number) Share of cell mass\nLithium nickel manganese cobalt oxide (CAS 346417-97-8) 38 %\nGraphite (CAS 7782-42-5) 18 %\nLithium hexafluorophosphate (CAS 21324-40-3) 2 %\nEthylene carbonate (CAS 96-49-1) 6 %\nDimethyl carbonate (CAS 616-38-6) 5 %\nAluminium (CAS 7429-90-5) 12 %\nCopper (CAS 7440-50-8) 11 %\nLead and cadmium content: below the thresholds of Article 13(4) of Regulation (EU) 2023/1542; no\nchemical symbols for Pb or Cd are required.\nSection 2: Hazards\nHazardous substances: lithium hexafluorophosphate (H302, H314, H372); lithium nickel\nmanganese cobalt oxide (H317, H350i, H372). In case of damage the electrolyte may release\nhydrogen fluoride. Impact: risk to human health on skin contact or inhalation of vapours; harmful to\naquatic life if released to the environment.\nSection 5: Fire-fighting measures\nExtinguishing agent: large amounts of water for cooling; for small fires CO2 or ABC dry powder."
+    ],
+    "ocr_needed": false
+  }
+]

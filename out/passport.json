@@ -1,0 +1,638 @@
+{
+  "header": {
+    "dppSchemaVersion": "BatteryPass-Ready Data Attribute Longlist v3.0 (simplified PoC structure)",
+    "dppStatus": "draft",
+    "granularity": "item",
+    "lastUpdate": "2026-12-10T11:11:01+00:00",
+    "digitalProductPassportId": "urn:uuid:32cc2f52-9755-5e9e-8774-9cd361971ece",
+    "uniqueProductIdentifier": "EBW-P77-26110042",
+    "batteryStatus": "original"
+  },
+  "fields": {
+    "uniqueProductIdentifier": {
+      "value": "EBW-P77-26110042",
+      "unit": "",
+      "access": "public",
+      "status": "extracted",
+      "source": {
+        "file": "production-record-batch-2611.pdf",
+        "page": 1,
+        "doc_version": null,
+        "doc_date": null,
+        "quote": "Battery serial number: EBW-P77-26110042 Batch: 2611"
+      },
+      "confidence": 0.9
+    },
+    "modelIdentifier": {
+      "value": "EBW-P77",
+      "unit": "",
+      "access": "public",
+      "status": "extracted",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 1,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Model EBW-P77"
+      },
+      "confidence": 0.9
+    },
+    "manufacturerPostalAddress": {
+      "value": "Example Battery Works GmbH (fictional company), Musterstrasse 12, 86150 Augsburg, Germany",
+      "unit": "",
+      "access": "public",
+      "status": "needs_review",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 1,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Manufacturer: Example Battery Works GmbH (fictional company), Musterstrasse 12, 86150 Augsburg, Germany. Contact"
+      },
+      "confidence": 0.85
+    },
+    "manufacturingPlace": {
+      "value": "Plant 2, Augsburg, Germany",
+      "unit": "",
+      "access": "public",
+      "status": "extracted",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 1,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Manufacturing place Plant 2, Augsburg, Germany"
+      },
+      "confidence": 0.9
+    },
+    "manufacturingDate": {
+      "value": "2026-11",
+      "unit": "",
+      "access": "public",
+      "status": "extracted",
+      "source": {
+        "file": "production-record-batch-2611.pdf",
+        "page": 1,
+        "doc_version": null,
+        "doc_date": null,
+        "quote": "Manufacturing date: 2026-11"
+      },
+      "confidence": 0.9
+    },
+    "commercialWarrantyPeriod": {
+      "value": 96.0,
+      "unit": "months",
+      "access": "public",
+      "status": "extracted",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 1,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Commercial warranty 8 years or 160,000 km"
+      },
+      "confidence": 0.95
+    },
+    "batteryCategory": {
+      "value": "Electric vehicle (EV) battery",
+      "unit": "",
+      "access": "public",
+      "status": "extracted",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 1,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Battery category Electric vehicle (EV) battery"
+      },
+      "confidence": 0.9
+    },
+    "batteryWeight": {
+      "value": 412.0,
+      "unit": "kg",
+      "access": "public",
+      "status": "needs_review",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 1,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Battery mass 412 kg"
+      },
+      "confidence": 0.76
+    },
+    "separateCollectionSymbol": {
+      "value": true,
+      "unit": "",
+      "access": "public",
+      "status": "needs_review",
+      "source": {
+        "file": "end-user-information.pdf",
+        "page": 1,
+        "doc_version": "1.0",
+        "doc_date": "2026-10-01",
+        "quote": "Separate collection symbol: present"
+      },
+      "confidence": 0.85
+    },
+    "chemicalSymbol": {
+      "value": "no chemical symbols for Pb or Cd are required",
+      "unit": "",
+      "access": "public",
+      "status": "needs_review",
+      "source": {
+        "file": "safety-data-sheet.pdf",
+        "page": 1,
+        "doc_version": "1.4",
+        "doc_date": "2026-09-20",
+        "quote": "no chemical symbols for Pb or Cd are required"
+      },
+      "confidence": 0.85
+    },
+    "extinguishingAgent": {
+      "value": "large amounts of water for cooling; for small fires CO2 or ABC dry powder.",
+      "unit": "",
+      "access": "public",
+      "status": "needs_review",
+      "source": {
+        "file": "safety-data-sheet.pdf",
+        "page": 1,
+        "doc_version": "1.4",
+        "doc_date": "2026-09-20",
+        "quote": "Extinguishing agent: large amounts of water for cooling; for small fires CO2 or ABC dry powder."
+      },
+      "confidence": 0.85
+    },
+    "batteryLabelSymbolMeaning": {
+      "value": "the crossed-out wheeled bin is the separate collection symbol; the battery must not be disposed of with household waste. The label also shows capacity, chemistry and the QR code that opens the battery passport.",
+      "unit": "",
+      "access": "public",
+      "status": "needs_review",
+      "source": {
+        "file": "end-user-information.pdf",
+        "page": 1,
+        "doc_version": "1.0",
+        "doc_date": "2026-10-01",
+        "quote": "Meaning of labels and symbols: the crossed-out wheeled bin is the separate collection symbol; the battery must not be disposed of with household waste. The label also shows capacity, chemistry and the QR code that opens the battery passport."
+      },
+      "confidence": 0.85
+    },
+    "euDeclarationOfConformity": {
+      "value": {
+        "document": "eu-declaration-of-conformity.pdf",
+        "version": null,
+        "date": "2026-10-15"
+      },
+      "unit": "",
+      "access": "public",
+      "status": "needs_review",
+      "source": {
+        "file": "eu-declaration-of-conformity.pdf",
+        "page": 1,
+        "doc_version": null,
+        "doc_date": "2026-10-15",
+        "quote": "EU Declaration of Conformity"
+      },
+      "confidence": 0.9
+    },
+    "batteryChemistry": {
+      "value": "NMC811 cathode / graphite anode (lithium-ion)",
+      "unit": "",
+      "access": "public",
+      "status": "extracted",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 1,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Battery chemistry NMC811 cathode / graphite anode (lithium-ion)"
+      },
+      "confidence": 0.9
+    },
+    "detailedComposition": {
+      "value": [
+        {
+          "substance": "Lithium nickel manganese cobalt oxide",
+          "cas": "346417-97-8",
+          "share_of_cell_mass_percent": 38.0
+        },
+        {
+          "substance": "Graphite",
+          "cas": "7782-42-5",
+          "share_of_cell_mass_percent": 18.0
+        },
+        {
+          "substance": "Lithium hexafluorophosphate",
+          "cas": "21324-40-3",
+          "share_of_cell_mass_percent": 2.0
+        },
+        {
+          "substance": "Ethylene carbonate",
+          "cas": "96-49-1",
+          "share_of_cell_mass_percent": 6.0
+        },
+        {
+          "substance": "Dimethyl carbonate",
+          "cas": "616-38-6",
+          "share_of_cell_mass_percent": 5.0
+        },
+        {
+          "substance": "Aluminium",
+          "cas": "7429-90-5",
+          "share_of_cell_mass_percent": 12.0
+        },
+        {
+          "substance": "Copper",
+          "cas": "7440-50-8",
+          "share_of_cell_mass_percent": 11.0
+        }
+      ],
+      "unit": "",
+      "access": "legitimate_interest",
+      "status": "needs_review",
+      "source": {
+        "file": "safety-data-sheet.pdf",
+        "page": 1,
+        "doc_version": "1.4",
+        "doc_date": "2026-09-20",
+        "quote": "7 ingredients in section 3"
+      },
+      "confidence": 0.9
+    },
+    "hazardousSubstances": {
+      "value": "lithium hexafluorophosphate (H302, H314, H372); lithium nickel manganese cobalt oxide (H317, H350i, H372).",
+      "unit": "",
+      "access": "public",
+      "status": "needs_review",
+      "source": {
+        "file": "safety-data-sheet.pdf",
+        "page": 1,
+        "doc_version": "1.4",
+        "doc_date": "2026-09-20",
+        "quote": "Hazardous substances: lithium hexafluorophosphate (H302, H314, H372); lithium nickel manganese cobalt oxide (H317, H350i, H372). In case"
+      },
+      "confidence": 0.85
+    },
+    "dismantlingInformation": {
+      "value": {
+        "document": "dismantling-manual-excerpt.pdf",
+        "version": "2.0",
+        "date": "2026-08-30"
+      },
+      "unit": "",
+      "access": "legitimate_interest",
+      "status": "needs_review",
+      "source": {
+        "file": "dismantling-manual-excerpt.pdf",
+        "page": 1,
+        "doc_version": "2.0",
+        "doc_date": "2026-08-30",
+        "quote": "Removal and dismantling manual (excerpt) -"
+      },
+      "confidence": 0.9
+    },
+    "sparePartReplacementDetails": {
+      "value": "modules (part no.",
+      "unit": "",
+      "access": "legitimate_interest",
+      "status": "needs_review",
+      "source": {
+        "file": "dismantling-manual-excerpt.pdf",
+        "page": 1,
+        "doc_version": "2.0",
+        "doc_date": "2026-08-30",
+        "quote": "Spare parts: modules (part no. "
+      },
+      "confidence": 0.85
+    },
+    "wasteBatterySafetyInstructions": {
+      "value": "damaged waste batteries must be stored separately, insulated and transported as dangerous goods (UN 3480).",
+      "unit": "",
+      "access": "public",
+      "status": "needs_review",
+      "source": {
+        "file": "end-user-information.pdf",
+        "page": 1,
+        "doc_version": "1.0",
+        "doc_date": "2026-10-01",
+        "quote": "Waste battery safety: damaged waste batteries must be stored separately, insulated and transported as dangerous goods (UN 3480)."
+      },
+      "confidence": 0.85
+    },
+    "safetyMeasures": {
+      "value": "only qualified high-voltage technicians; insulated tools rated 1000 V; personal protective equipment; thermal monitoring during disassembly.",
+      "unit": "",
+      "access": "legitimate_interest",
+      "status": "needs_review",
+      "source": {
+        "file": "dismantling-manual-excerpt.pdf",
+        "page": 1,
+        "doc_version": "2.0",
+        "doc_date": "2026-08-30",
+        "quote": "Safety measures: only qualified high-voltage technicians; insulated tools rated 1000 V; personal protective equipment; thermal monitoring during disassembly. "
+      },
+      "confidence": 0.85
+    },
+    "endUserRoleinWastePrevention": {
+      "value": "operate the battery within the specified temperature range and use authorised service partners to extend its life.",
+      "unit": "",
+      "access": "public",
+      "status": "needs_review",
+      "source": {
+        "file": "end-user-information.pdf",
+        "page": 1,
+        "doc_version": "1.0",
+        "doc_date": "2026-10-01",
+        "quote": "Role of end-users in waste prevention: operate the battery within the specified temperature range and use authorised service partners to extend its life."
+      },
+      "confidence": 0.85
+    },
+    "endUserRoleInSeparateCollection": {
+      "value": "return the waste battery to an authorised dealer or collection point; collection points are listed at example.com/takeback.",
+      "unit": "",
+      "access": "public",
+      "status": "needs_review",
+      "source": {
+        "file": "end-user-information.pdf",
+        "page": 1,
+        "doc_version": "1.0",
+        "doc_date": "2026-10-01",
+        "quote": "Role of end-users in separate collection: return the waste battery to an authorised dealer or collection point; collection points are listed at example.com/takeback."
+      },
+      "confidence": 0.85
+    },
+    "takeBackCollectionPoints": {
+      "value": "waste batteries are taken back free of charge, checked for repurposing as stationary storage, and otherwise recycled by a certified treatment facility.",
+      "unit": "",
+      "access": "public",
+      "status": "needs_review",
+      "source": {
+        "file": "end-user-information.pdf",
+        "page": 1,
+        "doc_version": "1.0",
+        "doc_date": "2026-10-01",
+        "quote": "Collection, second life and treatment: waste batteries are taken back free of charge, checked for repurposing as stationary storage, and otherwise recycled by a certified treatment facility."
+      },
+      "confidence": 0.85
+    },
+    "ratedCapacity": {
+      "value": 210.0,
+      "unit": "Ah",
+      "access": "public",
+      "status": "needs_review",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 2,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Rated capacity 210 Ah"
+      },
+      "confidence": 0.76
+    },
+    "attribute54": {
+      "value": 77.7,
+      "unit": "kWh",
+      "access": "public",
+      "status": "needs_review",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 2,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Certified usable energy 77.7 kWh"
+      },
+      "confidence": 0.76
+    },
+    "minimalVoltage": {
+      "value": 300.0,
+      "unit": "V",
+      "access": "public",
+      "status": "extracted",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 2,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Minimum voltage 300 V"
+      },
+      "confidence": 0.95
+    },
+    "maximumVoltage": {
+      "value": 420.0,
+      "unit": "V",
+      "access": "public",
+      "status": "extracted",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 2,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Maximum voltage 420 V"
+      },
+      "confidence": 0.95
+    },
+    "nominalVoltage": {
+      "value": 370.0,
+      "unit": "V",
+      "access": "public",
+      "status": "extracted",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 2,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Nominal voltage 370 V"
+      },
+      "confidence": 0.95
+    },
+    "originalPowerCapability": {
+      "value": 250000.0,
+      "unit": "W",
+      "access": "public",
+      "status": "extracted",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 2,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Original power capability (10 s, 50 % SoC) 250 kW"
+      },
+      "confidence": 0.95
+    },
+    "powerLimit": {
+      "value": 270000.0,
+      "unit": "W",
+      "access": "public",
+      "status": "extracted",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 2,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Maximum permitted power (power limit) 270 kW"
+      },
+      "confidence": 0.95
+    },
+    "initialRoundTripEnergyEfficiency": {
+      "value": 95.5,
+      "unit": "%",
+      "access": "public",
+      "status": "needs_review",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 2,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Initial round trip energy efficiency 95.5 %"
+      },
+      "confidence": 0.76
+    },
+    "roundTripEfficiencyAtHalfCycleLife": {
+      "value": 93.0,
+      "unit": "%",
+      "access": "public",
+      "status": "extracted",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 2,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Round trip energy efficiency at 50 % of cycle life 93.0 %"
+      },
+      "confidence": 0.95
+    },
+    "internalPackResistance": {
+      "value": 0.072,
+      "unit": "Ohm",
+      "access": "public",
+      "status": "extracted",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 2,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Initial internal resistance, pack 72 mOhm"
+      },
+      "confidence": 0.95
+    },
+    "internalResistance": {
+      "value": 0.072,
+      "unit": "Ohm",
+      "access": "legitimate_interest",
+      "status": "extracted",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 2,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Initial internal resistance, pack 72 mOhm"
+      },
+      "confidence": 0.95
+    },
+    "expectedLifetimeYears": {
+      "value": 10.0,
+      "unit": "years",
+      "access": "legitimate_interest",
+      "status": "extracted",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 2,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Expected lifetime 10 years"
+      },
+      "confidence": 0.95
+    },
+    "expectedLifetimeCycles": {
+      "value": 3000.0,
+      "unit": "cycles",
+      "access": "public",
+      "status": "extracted",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 2,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Expected lifetime, cycles 3000 cycles"
+      },
+      "confidence": 0.95
+    },
+    "cycleLifeReferenceTest": {
+      "value": "IEC 62660-1",
+      "unit": "",
+      "access": "public",
+      "status": "extracted",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 2,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Cycle-life reference test IEC 62660-1"
+      },
+      "confidence": 0.9
+    },
+    "cycleLifeChargeCRate": {
+      "value": 0.33,
+      "unit": "1/h",
+      "access": "public",
+      "status": "extracted",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 2,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "C-rate of cycle-life test 0.33 C"
+      },
+      "confidence": 0.95
+    },
+    "capacityExhaustionThreshold": {
+      "value": 70.0,
+      "unit": "%",
+      "access": "public",
+      "status": "extracted",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 2,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Capacity threshold for exhaustion 70 %"
+      },
+      "confidence": 0.95
+    },
+    "notInUseTemperatureRange": {
+      "value": {
+        "min": -20.0,
+        "max": 45.0
+      },
+      "unit": "°C",
+      "access": "public",
+      "status": "extracted",
+      "source": {
+        "file": "pack-datasheet-v3.pdf",
+        "page": 2,
+        "doc_version": "3.0",
+        "doc_date": "2026-10-01",
+        "quote": "Temperature range, idle state -20 to 45 °C"
+      },
+      "confidence": 0.95
+    },
+    "criticalRawMaterials": {
+      "value": [
+        "bauxite, alumina and aluminium",
+        "cobalt",
+        "copper",
+        "lithium",
+        "manganese",
+        "natural graphite",
+        "nickel (battery grade)"
+      ],
+      "unit": "",
+      "access": "public",
+      "status": "needs_review",
+      "source": {
+        "file": "step5 substance check"
+      },
+      "confidence": 0.8
+    }
+  }
+}

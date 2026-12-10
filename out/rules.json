@@ -1,0 +1,2088 @@
+[
+  {
+    "id": 1,
+    "attribute": "DPP Schema version",
+    "definition": "The reference standard the DPP instance schema refers to",
+    "category": "DPP header",
+    "subcategory": "DPP Information",
+    "din_dke_spec_99100": "-",
+    "requirement": {
+      "EV": "(M)",
+      "LMT": "(M)",
+      "OTHER_INDUSTRIAL": "(M)",
+      "SBESS": "(M)",
+      "INDUSTRIAL_NO_BMS": "(M)"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": false,
+    "unit": "n.a.",
+    "format": "String",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "-",
+    "technical_names": [
+      "dppSchemaVersion"
+    ]
+  },
+  {
+    "id": 2,
+    "attribute": "DPP Status",
+    "definition": "The current status of the DPP as a digital resource",
+    "category": "DPP header",
+    "subcategory": "DPP Information",
+    "din_dke_spec_99100": "-",
+    "requirement": {
+      "EV": "(M)",
+      "LMT": "(M)",
+      "OTHER_INDUSTRIAL": "(M)",
+      "SBESS": "(M)",
+      "INDUSTRIAL_NO_BMS": "(M)"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "String",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "dppStatus",
+    "technical_names": [
+      "dppStatus"
+    ]
+  },
+  {
+    "id": 3,
+    "attribute": "DPP Granularity",
+    "definition": "The required level of information with regard to product item, batch or model",
+    "category": "DPP header",
+    "subcategory": "DPP Information",
+    "din_dke_spec_99100": "-",
+    "requirement": {
+      "EV": "(M)",
+      "LMT": "(M)",
+      "OTHER_INDUSTRIAL": "(M)",
+      "SBESS": "(M)",
+      "INDUSTRIAL_NO_BMS": "(M)"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "String",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "granularity",
+    "technical_names": [
+      "granularity"
+    ]
+  },
+  {
+    "id": 4,
+    "attribute": "Date-time of latest update of DPP",
+    "definition": "Date and time of the latest update of the battery passport",
+    "category": "DPP header",
+    "subcategory": "DPP Information",
+    "din_dke_spec_99100": "-",
+    "requirement": {
+      "EV": "(M)",
+      "LMT": "(M)",
+      "OTHER_INDUSTRIAL": "(M)",
+      "SBESS": "(M)",
+      "INDUSTRIAL_NO_BMS": "(M)"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "String formatted as date-time",
+    "access": "public",
+    "dynamic": true,
+    "eu_registry_name": "lastUpdate",
+    "technical_names": [
+      "lastUpdate"
+    ]
+  },
+  {
+    "id": 5,
+    "attribute": "Unique battery passport identifier / unique DPP identifier",
+    "definition": "The unique identifier of a battery passport, equivalent to the unique DPP identifier in the JTC-24 standards",
+    "category": "DPP header",
+    "subcategory": "Identifier",
+    "din_dke_spec_99100": "6.1.2.1",
+    "requirement": {
+      "EV": "(M)",
+      "LMT": "(M)",
+      "OTHER_INDUSTRIAL": "(M)",
+      "SBESS": "(M)",
+      "INDUSTRIAL_NO_BMS": "(M)"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "String",
+    "access": "public",
+    "dynamic": true,
+    "eu_registry_name": "digitalProductPassportId",
+    "technical_names": [
+      "digitalProductPassportId"
+    ]
+  },
+  {
+    "id": 6,
+    "attribute": "Unique battery identifier / unique product identifier",
+    "definition": "The unique identifier of the battery item, equivalent to the unique product identifier in the JTC-24 standards",
+    "category": "DPP header",
+    "subcategory": "Identifier",
+    "din_dke_spec_99100": "6.1.2.2",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "String",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "uniqueProductIdentifier",
+    "technical_names": [
+      "uniqueProductIdentifier"
+    ]
+  },
+  {
+    "id": 7,
+    "attribute": "Unique economic operator identifier",
+    "definition": "The unique identifier of the economic operator",
+    "category": "DPP header",
+    "subcategory": "Identifier",
+    "din_dke_spec_99100": "6.1.2.3",
+    "requirement": {
+      "EV": "(M)",
+      "LMT": "(M)",
+      "OTHER_INDUSTRIAL": "(M)",
+      "SBESS": "(M)",
+      "INDUSTRIAL_NO_BMS": "(M)"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": false,
+    "unit": "n.a.",
+    "format": "String",
+    "access": "authorities",
+    "dynamic": false,
+    "eu_registry_name": "",
+    "technical_names": [
+      "economicOperatorId"
+    ]
+  },
+  {
+    "id": 8,
+    "attribute": "Unique facility identifier",
+    "definition": "The unique identifier of a facility",
+    "category": "DPP header",
+    "subcategory": "Identifier",
+    "din_dke_spec_99100": "6.1.3.1",
+    "requirement": {
+      "EV": "V",
+      "LMT": "V",
+      "OTHER_INDUSTRIAL": "V",
+      "SBESS": "V",
+      "INDUSTRIAL_NO_BMS": "V"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": false,
+    "unit": "n.a.",
+    "format": "String (formatted according to EN 18219)",
+    "access": "authorities",
+    "dynamic": false,
+    "eu_registry_name": "",
+    "technical_names": [
+      "facilityId"
+    ]
+  },
+  {
+    "id": 9,
+    "attribute": "Content specification Ids",
+    "definition": "Reference to horizontal or product-type related content specifications for the DPP",
+    "category": "DPP header",
+    "subcategory": "Identifier",
+    "din_dke_spec_99100": "-",
+    "requirement": {
+      "EV": "[M]",
+      "LMT": "[M]",
+      "OTHER_INDUSTRIAL": "[M]",
+      "SBESS": "[M]",
+      "INDUSTRIAL_NO_BMS": "[M]"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "Array (String)",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "contentSpecificationIds",
+    "technical_names": [
+      "contentSpecificationIds"
+    ]
+  },
+  {
+    "id": 10,
+    "attribute": "Battery Identification",
+    "definition": "Information identifying the battery",
+    "category": "Identifiers and product data",
+    "subcategory": "Identifier",
+    "din_dke_spec_99100": "-",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "String",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "modelIdentifier & batchNumber; serialNumber productNumber otherIdentificationElement",
+    "technical_names": [
+      "modelIdentifier",
+      "batchNumber",
+      "serialNumber",
+      "productNumber",
+      "otherIdentificationElement"
+    ]
+  },
+  {
+    "id": 11,
+    "attribute": "Economic operator information",
+    "definition": "Information related to the economic operator",
+    "category": "Identifiers and product data",
+    "subcategory": "Product data",
+    "din_dke_spec_99100": "6.1.2.3",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "String",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "registrantIdentity",
+    "technical_names": [
+      "registrantIdentity"
+    ]
+  },
+  {
+    "id": 12,
+    "attribute": "Manufacturer information",
+    "definition": "Information related to the manufacturer of the battery",
+    "category": "Identifiers and product data",
+    "subcategory": "Product data",
+    "din_dke_spec_99100": "6.1.2.4",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "Object containing strings",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "manufacturerName (string) manufacturerTradeName (string) manufacturerTrademark (string) manufacturerPostalAddress (string) manufacturerContactDetails (object: string (URI) - manufacturerWebsite, string (URI) - manufacturerEmail)",
+    "technical_names": [
+      "manufacturerPostalAddress",
+      "manufacturerContactDetails"
+    ]
+  },
+  {
+    "id": 13,
+    "attribute": "Manufacturing place",
+    "definition": "The place of manufacture of the battery",
+    "category": "Identifiers and product data",
+    "subcategory": "Product data",
+    "din_dke_spec_99100": "6.1.3.1",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "Object containing strings",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "manufacturingCity (string) manufacturingRegion (string) manufacturingCountry (string [pattern])",
+    "technical_names": [
+      "manufacturingPlace"
+    ]
+  },
+  {
+    "id": 14,
+    "attribute": "Manufacturing date",
+    "definition": "The date of manufacture of the battery",
+    "category": "Identifiers and product data",
+    "subcategory": "Product data",
+    "din_dke_spec_99100": "6.1.3.2",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "Date[YYYY-MM]",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "manufacturingDate",
+    "technical_names": [
+      "manufacturingDate"
+    ]
+  },
+  {
+    "id": 15,
+    "attribute": "Warranty period of the battery",
+    "definition": "Commercial warranty period for the battery",
+    "category": "Identifiers and product data",
+    "subcategory": "Product data",
+    "din_dke_spec_99100": "6.1.3.4",
+    "requirement": {
+      "EV": "C",
+      "LMT": "C",
+      "OTHER_INDUSTRIAL": "C",
+      "SBESS": "C",
+      "INDUSTRIAL_NO_BMS": "C"
+    },
+    "condition": "if commercial warranty envisaged",
+    "due_feb_2027": true,
+    "unit": "months",
+    "format": "Integer",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "commercialWarrantyPeriod",
+    "technical_names": [
+      "commercialWarrantyPeriod"
+    ]
+  },
+  {
+    "id": 16,
+    "attribute": "Battery category",
+    "definition": "Description of the scope of application of a battery in terms of its use according to the battery regulation",
+    "category": "Identifiers and product data",
+    "subcategory": "Product data",
+    "din_dke_spec_99100": "6.1.3.5",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "String",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "batteryCategory",
+    "technical_names": [
+      "batteryCategory"
+    ]
+  },
+  {
+    "id": 17,
+    "attribute": "Battery mass",
+    "definition": "The mass of the battery",
+    "category": "Identifiers and product data",
+    "subcategory": "Product data",
+    "din_dke_spec_99100": "6.1.3.6",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "g or kg",
+    "format": "Decimal",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "batteryWeight",
+    "technical_names": [
+      "batteryWeight"
+    ]
+  },
+  {
+    "id": 18,
+    "attribute": "Battery status",
+    "definition": "Current status of the battery item in its life cycle",
+    "category": "Identifiers and product data",
+    "subcategory": "Product data",
+    "din_dke_spec_99100": "6.1.3.7",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "String",
+    "access": "legitimate_interest",
+    "dynamic": true,
+    "eu_registry_name": "batteryStatus",
+    "technical_names": [
+      "batteryStatus"
+    ]
+  },
+  {
+    "id": 19,
+    "attribute": "Separate collection symbol",
+    "definition": "Symbol indicating the necessity of separate collection",
+    "category": "Symbols, labels and documentation of conformity",
+    "subcategory": "-",
+    "din_dke_spec_99100": "6.2.2",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "Boolean",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "separateCollectionSymbol",
+    "technical_names": [
+      "separateCollectionSymbol"
+    ]
+  },
+  {
+    "id": 20,
+    "attribute": "Symbols for cadmium and lead",
+    "definition": "Representation of the chemical symbol “Cd” for cadmium and/or “Pb” for lead contained in the battery, if applicable",
+    "category": "Symbols, labels and documentation of conformity",
+    "subcategory": "-",
+    "din_dke_spec_99100": "6.2.3",
+    "requirement": {
+      "EV": "C",
+      "LMT": "C",
+      "OTHER_INDUSTRIAL": "C",
+      "SBESS": "C",
+      "INDUSTRIAL_NO_BMS": "C"
+    },
+    "condition": "if Pb / Cd level above threshold",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "string",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "chemicalSymbol",
+    "technical_names": [
+      "chemicalSymbol"
+    ]
+  },
+  {
+    "id": 21,
+    "attribute": "Carbon footprint label",
+    "definition": "Label indicating the carbon footprint and carbon footprint performance class",
+    "category": "Symbols, labels and documentation of conformity",
+    "subcategory": "-",
+    "din_dke_spec_99100": "6.2.4",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": false,
+    "unit": "n.a.",
+    "format": "URI/URL",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "",
+    "technical_names": []
+  },
+  {
+    "id": 22,
+    "attribute": "Extinguishing agent",
+    "definition": "Specification of the usable extinguishing agent",
+    "category": "Symbols, labels and documentation of conformity",
+    "subcategory": "-",
+    "din_dke_spec_99100": "6.2.5",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "String",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "extinguishingAgent",
+    "technical_names": [
+      "extinguishingAgent"
+    ]
+  },
+  {
+    "id": 23,
+    "attribute": "Meaning of labels and symbols",
+    "definition": "Brief and easily understandable explanatory sentence conveying the meaning of symbols and labels used",
+    "category": "Symbols, labels and documentation of conformity",
+    "subcategory": "-",
+    "din_dke_spec_99100": "6.2.6",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "String",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "batteryLabelSymbolMeaning",
+    "technical_names": [
+      "batteryLabelSymbolMeaning"
+    ]
+  },
+  {
+    "id": 24,
+    "attribute": "EU declaration of conformity",
+    "definition": "The document that declares compliance with requirements for placement on EU market",
+    "category": "Symbols, labels and documentation of conformity",
+    "subcategory": "-",
+    "din_dke_spec_99100": "6.2.7",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "Object containing strings and URI",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "euDeclarationOfConformity",
+    "technical_names": [
+      "euDeclarationOfConformity"
+    ]
+  },
+  {
+    "id": 25,
+    "attribute": "Results of test reports proving compliance",
+    "definition": "Test report results proving compliance with the requirements stated in the battery regulation",
+    "category": "Symbols, labels and documentation of conformity",
+    "subcategory": "-",
+    "din_dke_spec_99100": "6.2.8",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "Object containing strings and URI",
+    "access": "authorities",
+    "dynamic": false,
+    "eu_registry_name": "complianceTestReportResults",
+    "technical_names": [
+      "complianceTestReportResults"
+    ]
+  },
+  {
+    "id": 26,
+    "attribute": "Battery carbon footprint per Functional Unit",
+    "definition": "The battery carbon footprint must be included as declared in terms of kg of carbon dioxide equivalent per one kWh of the total energy provided by the battery over its expected service life.",
+    "category": "Battery carbon footprint",
+    "subcategory": "-",
+    "din_dke_spec_99100": "6.3.2",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": false,
+    "unit": "kgCO2eq/kWh",
+    "format": "Decimal",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "",
+    "technical_names": []
+  },
+  {
+    "id": 27,
+    "attribute": "Contribution of raw material acquisition and pre-processing lifecycle stage",
+    "definition": "Contribution of raw material acquisition and pre-processing lifecycle stage to the battery carbon footprint",
+    "category": "Battery carbon footprint",
+    "subcategory": "-",
+    "din_dke_spec_99100": "6.3.3",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": false,
+    "unit": "kgCO2eq/kWh",
+    "format": "Decimal",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "",
+    "technical_names": []
+  },
+  {
+    "id": 28,
+    "attribute": "Contribution of main product production lifecycle stage",
+    "definition": "Contribution of the main product production lifecycle stage to the battery carbon footprint",
+    "category": "Battery carbon footprint",
+    "subcategory": "-",
+    "din_dke_spec_99100": "6.3.4",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": false,
+    "unit": "kgCO2eq/kWh",
+    "format": "Decimal",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "",
+    "technical_names": []
+  },
+  {
+    "id": 29,
+    "attribute": "Contribution of distribution lifecycle stage",
+    "definition": "Contribution of the distribution lifecycle stage to the battery's carbon footprint",
+    "category": "Battery carbon footprint",
+    "subcategory": "-",
+    "din_dke_spec_99100": "6.3.5",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": false,
+    "unit": "kgCO2eq/kWh",
+    "format": "Decimal",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "",
+    "technical_names": []
+  },
+  {
+    "id": 30,
+    "attribute": "Contribution of end of life and recycling lifecycle stage",
+    "definition": "Contribution of the end of life and recycling lifecycle stage to the battery's carbon footprint",
+    "category": "Battery carbon footprint",
+    "subcategory": "-",
+    "din_dke_spec_99100": "6.3.6",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": false,
+    "unit": "kgCO2eq/kWh",
+    "format": "Decimal",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "",
+    "technical_names": []
+  },
+  {
+    "id": 31,
+    "attribute": "Carbon footprint performance class",
+    "definition": "Depending on the distribution of the values in the carbon footprint declarations of batteries placed on the market, a meaningful number of classes of performance shall be identified, with category A being the best class with the lowest carbon footprint life cycle impact, to enable market differentiation",
+    "category": "Battery carbon footprint",
+    "subcategory": "-",
+    "din_dke_spec_99100": "6.3.7",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": false,
+    "unit": "n.a.",
+    "format": "String",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "",
+    "technical_names": []
+  },
+  {
+    "id": 32,
+    "attribute": "Web link to public carbon footprint study",
+    "definition": "The public version of the carbon footprint study",
+    "category": "Battery carbon footprint",
+    "subcategory": "-",
+    "din_dke_spec_99100": "6.3.8",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": false,
+    "unit": "n.a.",
+    "format": "URI/URL",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "",
+    "technical_names": []
+  },
+  {
+    "id": 33,
+    "attribute": "Absolute battery carbon footprint",
+    "definition": "Battery carbon footprint as absolute number",
+    "category": "Battery carbon footprint",
+    "subcategory": "-",
+    "din_dke_spec_99100": "6.3.10",
+    "requirement": {
+      "EV": "V",
+      "LMT": "V",
+      "OTHER_INDUSTRIAL": "V",
+      "SBESS": "V",
+      "INDUSTRIAL_NO_BMS": "V"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": false,
+    "unit": "kgCO2eq",
+    "format": "Integer",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "",
+    "technical_names": []
+  },
+  {
+    "id": 34,
+    "attribute": "Information of due diligence report",
+    "definition": "The report on the supply chain due diligence policy, risk management plan, and summary of third-party verification.",
+    "category": "Supply chain due diligence",
+    "subcategory": "-",
+    "din_dke_spec_99100": "6.4.2",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": false,
+    "unit": "n.a.",
+    "format": "URI/URL",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "",
+    "technical_names": []
+  },
+  {
+    "id": 35,
+    "attribute": "Battery chemistry",
+    "definition": "The electrochemical composition reflecting active materials in cathode and anode, and - voluntarily - electrolyte",
+    "category": "Battery materials and composition",
+    "subcategory": "-",
+    "din_dke_spec_99100": "6.5.2",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "Array (string)",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "batteryChemistry",
+    "technical_names": [
+      "batteryChemistry"
+    ]
+  },
+  {
+    "id": 36,
+    "attribute": "Critical raw materials",
+    "definition": "Critical raw materials present in a concentration of more than 0,1%, weight by weight",
+    "category": "Battery materials and composition",
+    "subcategory": "-",
+    "din_dke_spec_99100": "6.5.3",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "Array (string)",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "criticalRawMaterials",
+    "technical_names": [
+      "criticalRawMaterials"
+    ]
+  },
+  {
+    "id": 37,
+    "attribute": "Materials used in cathode, anode and electrolyte",
+    "definition": "Detailed composition of cathode, anode and electrolyte",
+    "category": "Battery materials and composition",
+    "subcategory": "-",
+    "din_dke_spec_99100": "6.5.4",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "String",
+    "access": "legitimate_interest",
+    "dynamic": false,
+    "eu_registry_name": "detailedComposition",
+    "technical_names": [
+      "detailedComposition"
+    ]
+  },
+  {
+    "id": 38,
+    "attribute": "Hazardous substances and their impact",
+    "definition": "Substances of very high concern in the meaning of Article 3 (1) (69) which are present in the battery, other than mercury, cadmium and lead, with a concentration equal or above 0,1%, weight on weight.’ Information on the impact of substances contained in the battery on the environment, human health and the safety of persons",
+    "category": "Battery materials and composition",
+    "subcategory": "-",
+    "din_dke_spec_99100": "6.5.5",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "Array (string) (hazardousSubstances) String (batterySubstancesImpact)",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "hazardousSubstances batterySubstancesImpact",
+    "technical_names": [
+      "hazardousSubstances",
+      "batterySubstancesImpact"
+    ]
+  },
+  {
+    "id": 39,
+    "attribute": "Dismantling information: Manuals for the removal and the disassembly of the battery pack",
+    "definition": "Manual(s) containing information on the removal and disassembly of the battery pack",
+    "category": "Circularity and resource efficiency",
+    "subcategory": "Circularity information",
+    "din_dke_spec_99100": "6.6.1.2",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "Object containing strings and URI",
+    "access": "legitimate_interest",
+    "dynamic": false,
+    "eu_registry_name": "dismantlingInformation",
+    "technical_names": [
+      "dismantlingInformation"
+    ]
+  },
+  {
+    "id": 40,
+    "attribute": "Part numbers for components and information on sources of spare parts",
+    "definition": "The part numbers of components of the battery and Information on contact sources of spare parts",
+    "category": "Circularity and resource efficiency",
+    "subcategory": "Circularity information",
+    "din_dke_spec_99100": "6.6.1.3 / 6.6.1.4",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "Object containing strings and URI",
+    "access": "legitimate_interest",
+    "dynamic": false,
+    "eu_registry_name": "sparePartReplacementDetails",
+    "technical_names": [
+      "sparePartReplacementDetails"
+    ]
+  },
+  {
+    "id": 41,
+    "attribute": "Waste battery safety measures",
+    "definition": "Safety measures to be taken during waste battery handling, including the dismantling",
+    "category": "Circularity and resource efficiency",
+    "subcategory": "Circularity information",
+    "din_dke_spec_99100": "6.6.1.5",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "String",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "wasteBatterySafetyInstructions",
+    "technical_names": [
+      "wasteBatterySafetyInstructions"
+    ]
+  },
+  {
+    "id": 42,
+    "attribute": "Safety measures",
+    "definition": "Safety measures to be taken during battery handling, including the dismantling",
+    "category": "Circularity and resource efficiency",
+    "subcategory": "Circularity information",
+    "din_dke_spec_99100": "6.6.1.5",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "Object containing strings and URI",
+    "access": "legitimate_interest",
+    "dynamic": false,
+    "eu_registry_name": "safetyMeasures",
+    "technical_names": [
+      "safetyMeasures"
+    ]
+  },
+  {
+    "id": 43,
+    "attribute": "Nickel recycled content share",
+    "definition": "The share of nickel recycled from battery manufacturing waste or post-consumer waste in the active materials of the battery",
+    "category": "Circularity and resource efficiency",
+    "subcategory": "Recycled and renewable content",
+    "din_dke_spec_99100": "6.6.2.3; 6.6.2.7",
+    "requirement": {
+      "EV": "C",
+      "LMT": "C",
+      "OTHER_INDUSTRIAL": "C",
+      "SBESS": "C",
+      "INDUSTRIAL_NO_BMS": "C"
+    },
+    "condition": "if nickel present",
+    "due_feb_2027": false,
+    "unit": "%",
+    "format": "Integer",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "",
+    "technical_names": []
+  },
+  {
+    "id": 44,
+    "attribute": "Cobalt recycled content share",
+    "definition": "The share of cobalt recycled from battery manufacturing waste or post-consumer waste in the active materials of the battery",
+    "category": "Circularity and resource efficiency",
+    "subcategory": "Recycled and renewable content",
+    "din_dke_spec_99100": "6.6.2.4; 6.6.2.8",
+    "requirement": {
+      "EV": "C",
+      "LMT": "C",
+      "OTHER_INDUSTRIAL": "C",
+      "SBESS": "C",
+      "INDUSTRIAL_NO_BMS": "C"
+    },
+    "condition": "if cobalt present",
+    "due_feb_2027": false,
+    "unit": "%",
+    "format": "Integer",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "",
+    "technical_names": []
+  },
+  {
+    "id": 45,
+    "attribute": "Lithium recycled content share",
+    "definition": "The share of lithium recycled from battery manufacturing waste or post-consumer waste in the active materials of the battery",
+    "category": "Circularity and resource efficiency",
+    "subcategory": "Recycled and renewable content",
+    "din_dke_spec_99100": "6.6.2.5; 6.6.2.9",
+    "requirement": {
+      "EV": "C",
+      "LMT": "C",
+      "OTHER_INDUSTRIAL": "C",
+      "SBESS": "C",
+      "INDUSTRIAL_NO_BMS": "C"
+    },
+    "condition": "if lithium present",
+    "due_feb_2027": false,
+    "unit": "%",
+    "format": "Integer",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "",
+    "technical_names": []
+  },
+  {
+    "id": 46,
+    "attribute": "Lead recycled content share",
+    "definition": "The share of recycled lead in the active materials of the battery",
+    "category": "Circularity and resource efficiency",
+    "subcategory": "Recycled and renewable content",
+    "din_dke_spec_99100": "6.6.2.6, 6.6.2.10",
+    "requirement": {
+      "EV": "C",
+      "LMT": "C",
+      "OTHER_INDUSTRIAL": "C",
+      "SBESS": "C",
+      "INDUSTRIAL_NO_BMS": "C"
+    },
+    "condition": "if lead present",
+    "due_feb_2027": false,
+    "unit": "%",
+    "format": "Integer",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "",
+    "technical_names": []
+  },
+  {
+    "id": 47,
+    "attribute": "Renewable content share",
+    "definition": "Share of renewable content in the battery",
+    "category": "Circularity and resource efficiency",
+    "subcategory": "Recycled and renewable content",
+    "din_dke_spec_99100": "6.6.2.11",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "%",
+    "format": "Decimal",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "renewableContentShare",
+    "technical_names": [
+      "renewableContentShare"
+    ]
+  },
+  {
+    "id": 48,
+    "attribute": "Information on the role of end-users in contributing to waste prevention",
+    "definition": "Information on how end-users can contribute to waste prevention",
+    "category": "Circularity and resource efficiency",
+    "subcategory": "Information on role of end-users in waste prevention and information on battery collection, preparation for second life and on treatment at end of life",
+    "din_dke_spec_99100": "6.6.3.2",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "String",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "endUserRoleinWastePrevention",
+    "technical_names": [
+      "endUserRoleinWastePrevention"
+    ]
+  },
+  {
+    "id": 49,
+    "attribute": "Information on the role of end-users in contributing to the separate collection of waste batteries",
+    "definition": "Information on how end-users can contribute to the separate collection of waste batteries",
+    "category": "Circularity and resource efficiency",
+    "subcategory": "Information on role of end-users in waste prevention and information on battery collection, preparation for second life and on treatment at end of life",
+    "din_dke_spec_99100": "6.6.3.3",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "String",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "endUserRoleInSeparateCollection separateCollectionPoints",
+    "technical_names": [
+      "endUserRoleInSeparateCollection",
+      "separateCollectionPoints"
+    ]
+  },
+  {
+    "id": 50,
+    "attribute": "Information on battery collection, preparation for second life and on treatment at end of life",
+    "definition": "Information on the collection of waste batteries, their preparation for second life and definitive treatment at end of life",
+    "category": "Circularity and resource efficiency",
+    "subcategory": "Information on role of end-users in waste prevention and information on battery collection, preparation for second life and on treatment at end of life",
+    "din_dke_spec_99100": "6.6.3.4",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "String",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "takeBackCollectionPoints preparationForReuseFacilities preparationForRepurposingFacilities wasteBatteryTreatmentFacilities",
+    "technical_names": [
+      "takeBackCollectionPoints",
+      "preparationForReuseFacilities",
+      "preparationForRepurposingFacilities",
+      "wasteBatteryTreatmentFacilities"
+    ]
+  },
+  {
+    "id": 51,
+    "attribute": "Rated capacity",
+    "definition": "The total number of ampere-hours that can be withdrawn from a fully charged battery under reference conditions",
+    "category": "Performance and durability",
+    "subcategory": "Capacity, energy, and voltage",
+    "din_dke_spec_99100": "6.7.2.2",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "Ah mAh",
+    "format": "Decimal",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "batteryCapacity (public) ratedCapacity (restricted)",
+    "technical_names": [
+      "batteryCapacity",
+      "ratedCapacity"
+    ]
+  },
+  {
+    "id": 52,
+    "attribute": "Remaining capacity",
+    "definition": "The corresponding in-use data attribute to rated capacity",
+    "category": "Performance and durability",
+    "subcategory": "Capacity, energy, and voltage",
+    "din_dke_spec_99100": "6.7.2.3",
+    "requirement": {
+      "EV": "V",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "V",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "-"
+    },
+    "condition": "if BMS in use (applies only to SBESS - which always have a BMS)",
+    "due_feb_2027": true,
+    "unit": "Ah",
+    "format": "Decimal",
+    "access": "legitimate_interest",
+    "dynamic": true,
+    "eu_registry_name": "remainingCapacity",
+    "technical_names": [
+      "remainingCapacity"
+    ]
+  },
+  {
+    "id": 53,
+    "attribute": "Capacity fade",
+    "definition": "The decrease over time and upon usage in the amount of charge that a battery can deliver at the rated voltage, with respect to the original rated capacity as declared by the manufacturer",
+    "category": "Performance and durability",
+    "subcategory": "Capacity, energy, and voltage",
+    "din_dke_spec_99100": "6.7.2.4",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "C",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "C"
+    },
+    "condition": "if rechargeable",
+    "due_feb_2027": true,
+    "unit": "%",
+    "format": "Decimal",
+    "access": "legitimate_interest",
+    "dynamic": false,
+    "eu_registry_name": "capacityFade",
+    "technical_names": [
+      "capacityFade"
+    ]
+  },
+  {
+    "id": 54,
+    "attribute": "Certified usable battery energy",
+    "definition": "The usable battery energy according to the procedure in the UN GTR No 22 as determined during the certification of the vehicle",
+    "category": "Performance and durability",
+    "subcategory": "Capacity, energy, and voltage",
+    "din_dke_spec_99100": "6.7.2.5",
+    "requirement": {
+      "EV": "V",
+      "LMT": "-",
+      "OTHER_INDUSTRIAL": "-",
+      "SBESS": "-",
+      "INDUSTRIAL_NO_BMS": "-"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "kWh",
+    "format": "Decimal",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "",
+    "technical_names": []
+  },
+  {
+    "id": 55,
+    "attribute": "Remaining usable battery energy",
+    "definition": "The usable battery energy at the present point in the lifetime of a battery as determined according to the procedure in the UN GTR No 22",
+    "category": "Performance and durability",
+    "subcategory": "Capacity, energy, and voltage",
+    "din_dke_spec_99100": "6.7.2.6",
+    "requirement": {
+      "EV": "V",
+      "LMT": "-",
+      "OTHER_INDUSTRIAL": "-",
+      "SBESS": "-",
+      "INDUSTRIAL_NO_BMS": "-"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "kWh",
+    "format": "Decimal",
+    "access": "legitimate_interest",
+    "dynamic": true,
+    "eu_registry_name": "",
+    "technical_names": []
+  },
+  {
+    "id": 56,
+    "attribute": "State of certified energy (SOCE)",
+    "definition": "The measured or on-board usable battery energy performance at a specific point in its lifetime, expressed as a percentage of the certified usable battery energy.",
+    "category": "Performance and durability",
+    "subcategory": "Capacity, energy, and voltage",
+    "din_dke_spec_99100": "6.7.2.7",
+    "requirement": {
+      "EV": "M",
+      "LMT": "-",
+      "OTHER_INDUSTRIAL": "-",
+      "SBESS": "-",
+      "INDUSTRIAL_NO_BMS": "-"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "%",
+    "format": "Decimal",
+    "access": "legitimate_interest",
+    "dynamic": true,
+    "eu_registry_name": "stateOfCertifiedEnergy",
+    "technical_names": [
+      "stateOfCertifiedEnergy"
+    ]
+  },
+  {
+    "id": 57,
+    "attribute": "State of Charge (SoC) histogram",
+    "definition": "The available energy or charge in a battery expressed as a percentage of rated capacity as declared by the manufacturer. When the battery’s state of health is no longer equal to its initial condition, SoC refers to the maximum energy or charge that can be stored in the battery at the time of charging.",
+    "category": "Performance and durability",
+    "subcategory": "Capacity, energy, and voltage",
+    "din_dke_spec_99100": "6.7.2.8",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "-"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "%",
+    "format": "Histogram",
+    "access": "legitimate_interest",
+    "dynamic": true,
+    "eu_registry_name": "stateOfChargeHistogram",
+    "technical_names": [
+      "stateOfChargeHistogram"
+    ]
+  },
+  {
+    "id": 58,
+    "attribute": "Minimum voltage",
+    "definition": "The lower voltage limit that the safe operation of the battery is rated for",
+    "category": "Performance and durability",
+    "subcategory": "Capacity, energy, and voltage",
+    "din_dke_spec_99100": "6.7.2.9",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "V",
+    "format": "Decimal",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "minimalVoltage",
+    "technical_names": [
+      "minimalVoltage"
+    ]
+  },
+  {
+    "id": 59,
+    "attribute": "Maximum voltage",
+    "definition": "The upper voltage limit that the safe operation of the battery is rated for",
+    "category": "Performance and durability",
+    "subcategory": "Capacity, energy, and voltage",
+    "din_dke_spec_99100": "6.7.2.10",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "V",
+    "format": "Decimal",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "maximumVoltage",
+    "technical_names": [
+      "maximumVoltage"
+    ]
+  },
+  {
+    "id": 60,
+    "attribute": "Nominal voltage",
+    "definition": "The suitable approximate value of the voltage used to designate or identify the battery",
+    "category": "Performance and durability",
+    "subcategory": "Capacity, energy, and voltage",
+    "din_dke_spec_99100": "6.7.2.11",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "V",
+    "format": "Decimal",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "nominalVoltage",
+    "technical_names": [
+      "nominalVoltage"
+    ]
+  },
+  {
+    "id": 61,
+    "attribute": "Original power capability",
+    "definition": "The amount of energy that a battery is capable to provide over a given period of time under reference conditions",
+    "category": "Performance and durability",
+    "subcategory": "Power capability",
+    "din_dke_spec_99100": "6.7.3.2",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "W",
+    "format": "Decimal",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "originalPowerCapability (public) powerCapability (restricted)",
+    "technical_names": [
+      "originalPowerCapability",
+      "powerCapability"
+    ]
+  },
+  {
+    "id": 62,
+    "attribute": "Remaining power capability",
+    "definition": "The amount of energy that a battery is capable to provide over a given period of time under reference conditions at a distinct point in time during its usage",
+    "category": "Performance and durability",
+    "subcategory": "Power capability",
+    "din_dke_spec_99100": "6.7.3.3",
+    "requirement": {
+      "EV": "V",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "V",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "-"
+    },
+    "condition": "if BMS in use (applies only to SBESS - which always have a BMS)",
+    "due_feb_2027": true,
+    "unit": "W",
+    "format": "Decimal",
+    "access": "legitimate_interest",
+    "dynamic": true,
+    "eu_registry_name": "remainingPowerCapability",
+    "technical_names": [
+      "remainingPowerCapability"
+    ]
+  },
+  {
+    "id": 63,
+    "attribute": "Power fade",
+    "definition": "The decrease over time and upon usage in the amount of power that a battery can deliver at the rated voltage",
+    "category": "Performance and durability",
+    "subcategory": "Power capability",
+    "din_dke_spec_99100": "6.7.3.4",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "C",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "C"
+    },
+    "condition": "if rechargeable",
+    "due_feb_2027": true,
+    "unit": "%",
+    "format": "Decimal",
+    "access": "legitimate_interest",
+    "dynamic": false,
+    "eu_registry_name": "powerFade",
+    "technical_names": [
+      "powerFade"
+    ]
+  },
+  {
+    "id": 64,
+    "attribute": "Power limits",
+    "definition": "The range of permitted power the battery is rated for",
+    "category": "Performance and durability",
+    "subcategory": "Power capability",
+    "din_dke_spec_99100": "6.7.3.5",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "W",
+    "format": "Array (decimal)",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "powerLimit",
+    "technical_names": [
+      "powerLimit"
+    ]
+  },
+  {
+    "id": 65,
+    "attribute": "Initial round trip energy efficiency",
+    "definition": "The ratio of the net energy delivered by a battery during a discharge test to the total energy required to restore the initial state of charge by a standard charge (see BattReg Annex IV (6))",
+    "category": "Performance and durability",
+    "subcategory": "Round trip energy efficiency and self-discharge",
+    "din_dke_spec_99100": "6.7.4.2",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "C",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "C"
+    },
+    "condition": "if cycle application",
+    "due_feb_2027": true,
+    "unit": "%",
+    "format": "Decimal",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "initialRoundTripEnergyEfficiency (public) roundTripEnergyEfficiency (restricted)",
+    "technical_names": [
+      "initialRoundTripEnergyEfficiency",
+      "roundTripEnergyEfficiency"
+    ]
+  },
+  {
+    "id": 66,
+    "attribute": "Round trip energy efficiency at 50% of cycle life",
+    "definition": "The ratio of the net energy delivered by a battery during a discharge test to the total energy required to restore the initial state of charge by a standard charge (see BattReg Annex IV (6))",
+    "category": "Performance and durability",
+    "subcategory": "Round trip energy efficiency and self-discharge",
+    "din_dke_spec_99100": "6.7.4.3",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "C",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "C"
+    },
+    "condition": "if cycle application",
+    "due_feb_2027": true,
+    "unit": "%",
+    "format": "Decimal",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "roundTripEfficiencyAtHalfCycleLife",
+    "technical_names": [
+      "roundTripEfficiencyAtHalfCycleLife"
+    ]
+  },
+  {
+    "id": 67,
+    "attribute": "Remaining round trip energy efficiency",
+    "definition": "The in-use analogy to the initial roundtrip energy the ratio of the net energy delivered by a battery during a discharge test to the total energy required to restore the initial state of charge by a standard charge",
+    "category": "Performance and durability",
+    "subcategory": "Round trip energy efficiency and self-discharge",
+    "din_dke_spec_99100": "6.7.4.4",
+    "requirement": {
+      "EV": "-",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "-",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "-"
+    },
+    "condition": "if cycle application and BMS (the latter applying only to SBESS - does not exist in practice)",
+    "due_feb_2027": true,
+    "unit": "%",
+    "format": "Decimal",
+    "access": "legitimate_interest",
+    "dynamic": true,
+    "eu_registry_name": "remainingRoundTripEfficiency",
+    "technical_names": [
+      "remainingRoundTripEfficiency"
+    ]
+  },
+  {
+    "id": 68,
+    "attribute": "Energy round trip efficiency fade",
+    "definition": "The decrease of round trip energy efficiency as percentage",
+    "category": "Performance and durability",
+    "subcategory": "Round trip energy efficiency and self-discharge",
+    "din_dke_spec_99100": "6.7.4.5",
+    "requirement": {
+      "EV": "C",
+      "LMT": "C",
+      "OTHER_INDUSTRIAL": "C",
+      "SBESS": "C",
+      "INDUSTRIAL_NO_BMS": "C"
+    },
+    "condition": "if rechargeable & \"if applicable\" not defined; likely included: if cycle application",
+    "due_feb_2027": true,
+    "unit": "%",
+    "format": "Decimal",
+    "access": "legitimate_interest",
+    "dynamic": false,
+    "eu_registry_name": "roundTripEnergyEfficiencyFade",
+    "technical_names": [
+      "roundTripEnergyEfficiencyFade"
+    ]
+  },
+  {
+    "id": 69,
+    "attribute": "Evolution of self-discharge rates",
+    "definition": "The change of self-discharge over time and usage, as percentage calculated from the initial and current self-discharge rate.",
+    "category": "Performance and durability",
+    "subcategory": "Round trip energy efficiency and self-discharge",
+    "din_dke_spec_99100": "6.7.4.8",
+    "requirement": {
+      "EV": "-",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "-",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "-"
+    },
+    "condition": "if BMS in use (applies only to SBESS - which always have a BMS)",
+    "due_feb_2027": true,
+    "unit": "%",
+    "format": "Object containing string and array (decimal)",
+    "access": "legitimate_interest",
+    "dynamic": true,
+    "eu_registry_name": "selfDischargingRate recordedTime",
+    "technical_names": [
+      "selfDischargingRate",
+      "recordedTime"
+    ]
+  },
+  {
+    "id": 70,
+    "attribute": "Initial internal resistance of battery cell and pack",
+    "definition": "\"Quotient of change of voltage of a battery by the corresponding change in discharge current under specified conditions” (IEV 482 03 36)",
+    "category": "Performance and durability",
+    "subcategory": "Internal resistance",
+    "din_dke_spec_99100": "6.7.5.2",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "Ohm",
+    "format": "Decimal",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "internalCellResistance (public) internalPackResistance (public)",
+    "technical_names": [
+      "internalCellResistance",
+      "internalPackResistance"
+    ]
+  },
+  {
+    "id": 71,
+    "attribute": "Initial internal resistance (battery-level)",
+    "definition": "\"Quotient of change of voltage of a battery by the corresponding change in discharge current under specified conditions” (IEV 482 03 36)",
+    "category": "Performance and durability",
+    "subcategory": "Internal resistance",
+    "din_dke_spec_99100": "6.7.5.2",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "C",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "C"
+    },
+    "condition": "if rechargeable",
+    "due_feb_2027": true,
+    "unit": "Ohm",
+    "format": "Decimal",
+    "access": "legitimate_interest",
+    "dynamic": false,
+    "eu_registry_name": "internalResistance (restricted)",
+    "technical_names": [
+      "internalResistance"
+    ]
+  },
+  {
+    "id": 72,
+    "attribute": "Internal resistance increase",
+    "definition": "The increase over time and upon usage of internal resistance",
+    "category": "Performance and durability",
+    "subcategory": "Internal resistance",
+    "din_dke_spec_99100": "6.7.5.3",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "C",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "C"
+    },
+    "condition": "if rechargeable",
+    "due_feb_2027": true,
+    "unit": "%",
+    "format": "Decimal",
+    "access": "legitimate_interest",
+    "dynamic": false,
+    "eu_registry_name": "internalResistanceIncrease",
+    "technical_names": [
+      "ohmicResistance"
+    ]
+  },
+  {
+    "id": 73,
+    "attribute": "Present internal resistance",
+    "definition": "Quotient of change of voltage of a battery by the corresponding change in discharge current under specified conditions” (IEV 482 03 36)",
+    "category": "Performance and durability",
+    "subcategory": "Internal resistance",
+    "din_dke_spec_99100": "-",
+    "requirement": {
+      "EV": "-",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "-",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "-"
+    },
+    "condition": "if BMS in use (applies only to SBESS - which always have a BMS)",
+    "due_feb_2027": true,
+    "unit": "Ohm",
+    "format": "Decimal",
+    "access": "legitimate_interest",
+    "dynamic": true,
+    "eu_registry_name": "ohmicResistance",
+    "technical_names": [
+      "internalResistanceIncrease"
+    ]
+  },
+  {
+    "id": 74,
+    "attribute": "Expected lifetime in calendar years",
+    "definition": "Expected life-time under the reference conditions for which they have been designed in terms of cycles, except for non-cycle applications, and calendar years",
+    "category": "Performance and durability",
+    "subcategory": "Battery lifetime",
+    "din_dke_spec_99100": "6.7.6.2",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "C",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "C"
+    },
+    "condition": "if rechargeable",
+    "due_feb_2027": true,
+    "unit": "years",
+    "format": "Decimal",
+    "access": "legitimate_interest",
+    "dynamic": false,
+    "eu_registry_name": "expectedLifetimeYears",
+    "technical_names": [
+      "expectedLifetimeYears"
+    ]
+  },
+  {
+    "id": 75,
+    "attribute": "Expected lifetime - Number of charge-discharge cycles",
+    "definition": "Expected life-time under the reference conditions for which they have been designed in terms of cycles, except for non-cycle applications, and calendar years",
+    "category": "Performance and durability",
+    "subcategory": "Battery lifetime",
+    "din_dke_spec_99100": "6.7.6.3",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "C",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "C"
+    },
+    "condition": "if cycle application",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "Integer",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "expectedLifetimeCycles (public) expectedLifetimeCyclesRest (restricted)",
+    "technical_names": [
+      "expectedLifetimeCycles",
+      "expectedLifetimeCyclesRest"
+    ]
+  },
+  {
+    "id": 76,
+    "attribute": "Number of full charging and discharging cycles",
+    "definition": "In-use number of (full) charging and discharging cycles",
+    "category": "Performance and durability",
+    "subcategory": "Battery lifetime",
+    "din_dke_spec_99100": "6.7.6.4",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "C",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "-"
+    },
+    "condition": "if cycle application",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "Array (integer)",
+    "access": "legitimate_interest",
+    "dynamic": true,
+    "eu_registry_name": "numberOfChargingCycles numberOfDischargingCycles",
+    "technical_names": [
+      "numberOfChargingCycles",
+      "numberOfDischargingCycles"
+    ]
+  },
+  {
+    "id": 77,
+    "attribute": "Cycle-life reference test",
+    "definition": "The reference test for “Expected lifetime: Number of charge-discharge cycles”",
+    "category": "Performance and durability",
+    "subcategory": "Battery lifetime",
+    "din_dke_spec_99100": "6.7.6.5",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "C",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "C"
+    },
+    "condition": "if cycle application",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "String",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "cycleLifeReferenceTest",
+    "technical_names": [
+      "cycleLifeReferenceTest"
+    ]
+  },
+  {
+    "id": 78,
+    "attribute": "C-rate of relevant cycle-life test",
+    "definition": "Measurement parameter for “Expected lifetime: Number of charge-discharge cycles”: Applied charge and discharge rate in terms of rated capacity (C-rate) of relevant cycle-life reference test",
+    "category": "Performance and durability",
+    "subcategory": "Battery lifetime",
+    "din_dke_spec_99100": "6.7.6.6",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "C",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "C"
+    },
+    "condition": "if cycle application",
+    "due_feb_2027": true,
+    "unit": "1/h",
+    "format": "Decimal",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "cycleLifeChargeCRate cycleLifeDischargeCRate",
+    "technical_names": [
+      "cycleLifeChargeCRate",
+      "cycleLifeDischargeCRate"
+    ]
+  },
+  {
+    "id": 79,
+    "attribute": "Capacity threshold for exhaustion",
+    "definition": "The percentage of SOCE, above which the battery is still considered operational as EV battery in its current life, as provided by the economic operator",
+    "category": "Performance and durability",
+    "subcategory": "Battery lifetime",
+    "din_dke_spec_99100": "6.7.6.9",
+    "requirement": {
+      "EV": "M",
+      "LMT": "-",
+      "OTHER_INDUSTRIAL": "-",
+      "SBESS": "-",
+      "INDUSTRIAL_NO_BMS": "-"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "%",
+    "format": "Decimal",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "capacityExhaustionThreshold",
+    "technical_names": [
+      "capacityExhaustionThreshold"
+    ]
+  },
+  {
+    "id": 80,
+    "attribute": "Temperature information histogram",
+    "definition": "Temperature information regarding operating environmental conditions",
+    "category": "Performance and durability",
+    "subcategory": "Temperature conditions",
+    "din_dke_spec_99100": "6.7.7.2",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "-"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "°C",
+    "format": "Histogram",
+    "access": "legitimate_interest",
+    "dynamic": true,
+    "eu_registry_name": "environmentalConditionHistogramSet",
+    "technical_names": [
+      "environmentalConditionHistogramSet"
+    ]
+  },
+  {
+    "id": 81,
+    "attribute": "Temperature range idle state",
+    "definition": "The lower and upper boundaries of the surrounding temperature range",
+    "category": "Performance and durability",
+    "subcategory": "Temperature conditions",
+    "din_dke_spec_99100": "6.7.7.3 / 6.7.7.4",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "°C",
+    "format": "Object containing strings, URI, decimal",
+    "access": "public",
+    "dynamic": false,
+    "eu_registry_name": "notInUseTemperatureRange",
+    "technical_names": [
+      "notInUseTemperatureRange"
+    ]
+  },
+  {
+    "id": 82,
+    "attribute": "Number of deep discharge events",
+    "definition": "The number of occasions, in which voltage has dropped below the lower operational limit as provided in the battery passport",
+    "category": "Performance and durability",
+    "subcategory": "Negative events",
+    "din_dke_spec_99100": "6.7.8.2",
+    "requirement": {
+      "EV": "V",
+      "LMT": "V",
+      "OTHER_INDUSTRIAL": "V",
+      "SBESS": "V",
+      "INDUSTRIAL_NO_BMS": "-"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": false,
+    "unit": "n.a.",
+    "format": "Integer",
+    "access": "legitimate_interest",
+    "dynamic": true,
+    "eu_registry_name": "negativeEvents",
+    "technical_names": [
+      "negativeEvents"
+    ]
+  },
+  {
+    "id": 83,
+    "attribute": "Number of overcharge events",
+    "definition": "The number of occasions, in which voltage has increased above the upper operational limit as provided in the battery passport",
+    "category": "Performance and durability",
+    "subcategory": "Negative events",
+    "din_dke_spec_99100": "6.7.8.3",
+    "requirement": {
+      "EV": "V",
+      "LMT": "V",
+      "OTHER_INDUSTRIAL": "V",
+      "SBESS": "V",
+      "INDUSTRIAL_NO_BMS": "-"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": false,
+    "unit": "n.a.",
+    "format": "Integer",
+    "access": "legitimate_interest",
+    "dynamic": true,
+    "eu_registry_name": "negativeEvents",
+    "technical_names": [
+      "negativeEvents"
+    ]
+  },
+  {
+    "id": 84,
+    "attribute": "Information on accidents",
+    "definition": "Information on accidents affecting the battery, including when incorporated in equipment it is powering.",
+    "category": "Performance and durability",
+    "subcategory": "Negative events",
+    "din_dke_spec_99100": "6.7.8.4",
+    "requirement": {
+      "EV": "M",
+      "LMT": "M",
+      "OTHER_INDUSTRIAL": "M",
+      "SBESS": "M",
+      "INDUSTRIAL_NO_BMS": "M"
+    },
+    "condition": "n.a.",
+    "due_feb_2027": true,
+    "unit": "n.a.",
+    "format": "URI/URL",
+    "access": "legitimate_interest",
+    "dynamic": true,
+    "eu_registry_name": "negativeEvents",
+    "technical_names": [
+      "negativeEvents"
+    ]
+  }
+]

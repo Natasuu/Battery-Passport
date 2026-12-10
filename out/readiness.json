@@ -1,0 +1,930 @@
+{
+  "summary": {
+    "category": "EV",
+    "scope": "feb2027",
+    "required_fields": 57,
+    "extracted": 21,
+    "system": 6,
+    "needs_review": 18,
+    "live_data": 5,
+    "estimate_only": 0,
+    "missing": 7,
+    "check_condition": 0,
+    "filled_automatically_percent": 47.4,
+    "filled_incl_review_percent": 78.9
+  },
+  "fields": [
+    {
+      "id": 1,
+      "attribute": "DPP Schema version",
+      "level": "(M)",
+      "required": true,
+      "due_feb_2027": false,
+      "in_scope": false,
+      "status": "system",
+      "owner": null
+    },
+    {
+      "id": 2,
+      "attribute": "DPP Status",
+      "level": "(M)",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "system",
+      "owner": null
+    },
+    {
+      "id": 3,
+      "attribute": "DPP Granularity",
+      "level": "(M)",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "system",
+      "owner": null
+    },
+    {
+      "id": 4,
+      "attribute": "Date-time of latest update of DPP",
+      "level": "(M)",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "system",
+      "owner": null
+    },
+    {
+      "id": 5,
+      "attribute": "Unique battery passport identifier / unique DPP identifier",
+      "level": "(M)",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "system",
+      "owner": null
+    },
+    {
+      "id": 6,
+      "attribute": "Unique battery identifier / unique product identifier",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 7,
+      "attribute": "Unique economic operator identifier",
+      "level": "(M)",
+      "required": true,
+      "due_feb_2027": false,
+      "in_scope": false,
+      "status": "missing",
+      "owner": "compliance (registry identifiers, economic operator)"
+    },
+    {
+      "id": 8,
+      "attribute": "Unique facility identifier",
+      "level": "V",
+      "required": false,
+      "due_feb_2027": false,
+      "in_scope": false,
+      "status": "missing",
+      "owner": "compliance (registry identifiers, economic operator)"
+    },
+    {
+      "id": 9,
+      "attribute": "Content specification Ids",
+      "level": "[M]",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "system",
+      "owner": null
+    },
+    {
+      "id": 10,
+      "attribute": "Battery Identification",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 11,
+      "attribute": "Economic operator information",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "missing",
+      "owner": "compliance (registry identifiers, economic operator)"
+    },
+    {
+      "id": 12,
+      "attribute": "Manufacturer information",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "needs_review",
+      "owner": null
+    },
+    {
+      "id": 13,
+      "attribute": "Manufacturing place",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 14,
+      "attribute": "Manufacturing date",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 15,
+      "attribute": "Warranty period of the battery",
+      "level": "C",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 16,
+      "attribute": "Battery category",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 17,
+      "attribute": "Battery mass",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "needs_review",
+      "owner": null
+    },
+    {
+      "id": 18,
+      "attribute": "Battery status",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "system",
+      "owner": null
+    },
+    {
+      "id": 19,
+      "attribute": "Separate collection symbol",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "needs_review",
+      "owner": null
+    },
+    {
+      "id": 20,
+      "attribute": "Symbols for cadmium and lead",
+      "level": "C",
+      "required": false,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "not_applicable",
+      "owner": null
+    },
+    {
+      "id": 21,
+      "attribute": "Carbon footprint label",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": false,
+      "in_scope": false,
+      "status": "estimate_only",
+      "owner": null
+    },
+    {
+      "id": 22,
+      "attribute": "Extinguishing agent",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "needs_review",
+      "owner": null
+    },
+    {
+      "id": 23,
+      "attribute": "Meaning of labels and symbols",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "needs_review",
+      "owner": null
+    },
+    {
+      "id": 24,
+      "attribute": "EU declaration of conformity",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "needs_review",
+      "owner": null
+    },
+    {
+      "id": 25,
+      "attribute": "Results of test reports proving compliance",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "missing",
+      "owner": "test lab (type test report)"
+    },
+    {
+      "id": 26,
+      "attribute": "Battery carbon footprint per Functional Unit",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": false,
+      "in_scope": false,
+      "status": "estimate_only",
+      "owner": null
+    },
+    {
+      "id": 27,
+      "attribute": "Contribution of raw material acquisition and pre-processing lifecycle stage",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": false,
+      "in_scope": false,
+      "status": "estimate_only",
+      "owner": null
+    },
+    {
+      "id": 28,
+      "attribute": "Contribution of main product production lifecycle stage",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": false,
+      "in_scope": false,
+      "status": "estimate_only",
+      "owner": null
+    },
+    {
+      "id": 29,
+      "attribute": "Contribution of distribution lifecycle stage",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": false,
+      "in_scope": false,
+      "status": "estimate_only",
+      "owner": null
+    },
+    {
+      "id": 30,
+      "attribute": "Contribution of end of life and recycling lifecycle stage",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": false,
+      "in_scope": false,
+      "status": "estimate_only",
+      "owner": null
+    },
+    {
+      "id": 31,
+      "attribute": "Carbon footprint performance class",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": false,
+      "in_scope": false,
+      "status": "estimate_only",
+      "owner": null
+    },
+    {
+      "id": 32,
+      "attribute": "Web link to public carbon footprint study",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": false,
+      "in_scope": false,
+      "status": "estimate_only",
+      "owner": null
+    },
+    {
+      "id": 33,
+      "attribute": "Absolute battery carbon footprint",
+      "level": "V",
+      "required": false,
+      "due_feb_2027": false,
+      "in_scope": false,
+      "status": "estimate_only",
+      "owner": null
+    },
+    {
+      "id": 34,
+      "attribute": "Information of due diligence report",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": false,
+      "in_scope": false,
+      "status": "missing",
+      "owner": "suppliers (recycled / renewable content, due diligence)"
+    },
+    {
+      "id": 35,
+      "attribute": "Battery chemistry",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 36,
+      "attribute": "Critical raw materials",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "needs_review",
+      "owner": null
+    },
+    {
+      "id": 37,
+      "attribute": "Materials used in cathode, anode and electrolyte",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "needs_review",
+      "owner": null
+    },
+    {
+      "id": 38,
+      "attribute": "Hazardous substances and their impact",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "needs_review",
+      "owner": null
+    },
+    {
+      "id": 39,
+      "attribute": "Dismantling information: Manuals for the removal and the disassembly of the battery pack",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "needs_review",
+      "owner": null
+    },
+    {
+      "id": 40,
+      "attribute": "Part numbers for components and information on sources of spare parts",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "needs_review",
+      "owner": null
+    },
+    {
+      "id": 41,
+      "attribute": "Waste battery safety measures",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "needs_review",
+      "owner": null
+    },
+    {
+      "id": 42,
+      "attribute": "Safety measures",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "needs_review",
+      "owner": null
+    },
+    {
+      "id": 43,
+      "attribute": "Nickel recycled content share",
+      "level": "C",
+      "required": true,
+      "due_feb_2027": false,
+      "in_scope": false,
+      "status": "missing",
+      "owner": "suppliers (recycled / renewable content, due diligence)"
+    },
+    {
+      "id": 44,
+      "attribute": "Cobalt recycled content share",
+      "level": "C",
+      "required": true,
+      "due_feb_2027": false,
+      "in_scope": false,
+      "status": "missing",
+      "owner": "suppliers (recycled / renewable content, due diligence)"
+    },
+    {
+      "id": 45,
+      "attribute": "Lithium recycled content share",
+      "level": "C",
+      "required": true,
+      "due_feb_2027": false,
+      "in_scope": false,
+      "status": "missing",
+      "owner": "suppliers (recycled / renewable content, due diligence)"
+    },
+    {
+      "id": 46,
+      "attribute": "Lead recycled content share",
+      "level": "C",
+      "required": false,
+      "due_feb_2027": false,
+      "in_scope": false,
+      "status": "not_applicable",
+      "owner": null
+    },
+    {
+      "id": 47,
+      "attribute": "Renewable content share",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "missing",
+      "owner": "suppliers (recycled / renewable content, due diligence)"
+    },
+    {
+      "id": 48,
+      "attribute": "Information on the role of end-users in contributing to waste prevention",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "needs_review",
+      "owner": null
+    },
+    {
+      "id": 49,
+      "attribute": "Information on the role of end-users in contributing to the separate collection of waste batteries",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "needs_review",
+      "owner": null
+    },
+    {
+      "id": 50,
+      "attribute": "Information on battery collection, preparation for second life and on treatment at end of life",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "needs_review",
+      "owner": null
+    },
+    {
+      "id": 51,
+      "attribute": "Rated capacity",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "needs_review",
+      "owner": null
+    },
+    {
+      "id": 52,
+      "attribute": "Remaining capacity",
+      "level": "V",
+      "required": false,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "live_data",
+      "owner": null
+    },
+    {
+      "id": 53,
+      "attribute": "Capacity fade",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "missing",
+      "owner": "test lab (type test report)"
+    },
+    {
+      "id": 54,
+      "attribute": "Certified usable battery energy",
+      "level": "V",
+      "required": false,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "needs_review",
+      "owner": null
+    },
+    {
+      "id": 55,
+      "attribute": "Remaining usable battery energy",
+      "level": "V",
+      "required": false,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "live_data",
+      "owner": null
+    },
+    {
+      "id": 56,
+      "attribute": "State of certified energy (SOCE)",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "live_data",
+      "owner": null
+    },
+    {
+      "id": 57,
+      "attribute": "State of Charge (SoC) histogram",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "live_data",
+      "owner": null
+    },
+    {
+      "id": 58,
+      "attribute": "Minimum voltage",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 59,
+      "attribute": "Maximum voltage",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 60,
+      "attribute": "Nominal voltage",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 61,
+      "attribute": "Original power capability",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 62,
+      "attribute": "Remaining power capability",
+      "level": "V",
+      "required": false,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "live_data",
+      "owner": null
+    },
+    {
+      "id": 63,
+      "attribute": "Power fade",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "missing",
+      "owner": "test lab (type test report)"
+    },
+    {
+      "id": 64,
+      "attribute": "Power limits",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 65,
+      "attribute": "Initial round trip energy efficiency",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "needs_review",
+      "owner": null
+    },
+    {
+      "id": 66,
+      "attribute": "Round trip energy efficiency at 50% of cycle life",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 67,
+      "attribute": "Remaining round trip energy efficiency",
+      "level": "-",
+      "required": false,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "not_applicable",
+      "owner": null
+    },
+    {
+      "id": 68,
+      "attribute": "Energy round trip efficiency fade",
+      "level": "C",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "missing",
+      "owner": "test lab (type test report)"
+    },
+    {
+      "id": 69,
+      "attribute": "Evolution of self-discharge rates",
+      "level": "-",
+      "required": false,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "not_applicable",
+      "owner": null
+    },
+    {
+      "id": 70,
+      "attribute": "Initial internal resistance of battery cell and pack",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 71,
+      "attribute": "Initial internal resistance (battery-level)",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 72,
+      "attribute": "Internal resistance increase",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "missing",
+      "owner": "test lab (type test report)"
+    },
+    {
+      "id": 73,
+      "attribute": "Present internal resistance",
+      "level": "-",
+      "required": false,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "not_applicable",
+      "owner": null
+    },
+    {
+      "id": 74,
+      "attribute": "Expected lifetime in calendar years",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 75,
+      "attribute": "Expected lifetime - Number of charge-discharge cycles",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 76,
+      "attribute": "Number of full charging and discharging cycles",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "live_data",
+      "owner": null
+    },
+    {
+      "id": 77,
+      "attribute": "Cycle-life reference test",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 78,
+      "attribute": "C-rate of relevant cycle-life test",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 79,
+      "attribute": "Capacity threshold for exhaustion",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 80,
+      "attribute": "Temperature information histogram",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "live_data",
+      "owner": null
+    },
+    {
+      "id": 81,
+      "attribute": "Temperature range idle state",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "extracted",
+      "owner": null
+    },
+    {
+      "id": 82,
+      "attribute": "Number of deep discharge events",
+      "level": "V",
+      "required": false,
+      "due_feb_2027": false,
+      "in_scope": false,
+      "status": "live_data",
+      "owner": null
+    },
+    {
+      "id": 83,
+      "attribute": "Number of overcharge events",
+      "level": "V",
+      "required": false,
+      "due_feb_2027": false,
+      "in_scope": false,
+      "status": "live_data",
+      "owner": null
+    },
+    {
+      "id": 84,
+      "attribute": "Information on accidents",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "live_data",
+      "owner": null
+    }
+  ],
+  "gaps": [
+    {
+      "id": 11,
+      "attribute": "Economic operator information",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "missing",
+      "owner": "compliance (registry identifiers, economic operator)"
+    },
+    {
+      "id": 25,
+      "attribute": "Results of test reports proving compliance",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "missing",
+      "owner": "test lab (type test report)"
+    },
+    {
+      "id": 47,
+      "attribute": "Renewable content share",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "missing",
+      "owner": "suppliers (recycled / renewable content, due diligence)"
+    },
+    {
+      "id": 53,
+      "attribute": "Capacity fade",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "missing",
+      "owner": "test lab (type test report)"
+    },
+    {
+      "id": 63,
+      "attribute": "Power fade",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "missing",
+      "owner": "test lab (type test report)"
+    },
+    {
+      "id": 68,
+      "attribute": "Energy round trip efficiency fade",
+      "level": "C",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "missing",
+      "owner": "test lab (type test report)"
+    },
+    {
+      "id": 72,
+      "attribute": "Internal resistance increase",
+      "level": "M",
+      "required": true,
+      "due_feb_2027": true,
+      "in_scope": true,
+      "status": "missing",
+      "owner": "test lab (type test report)"
+    }
+  ]
+}
