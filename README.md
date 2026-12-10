@@ -1,7 +1,27 @@
 # Battery-Passport
 Digital battery passport prototype for the Cloud Community hackathon, Munich edition. It explores how to present battery data required by the EU Batteries Regulation.
 
-This branch holds a first draft: a battery passport readiness proof of concept.
+This branch holds two parts:
+
+- **Web app** (Next.js, in `src/`): the MVP shell for EU importers to create passports and for buyers to find passport-ready batteries.
+- **Proof of concept** (Python, in `poc/`): a seven-step pipeline that checks how ready a battery's own documents are.
+
+## Web app
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. What's in it:
+
+- **Home** with three entry points: check a passport, find passport-ready batteries, create a passport.
+- **Do I need a passport?** A short scope check based on Article 77 of Regulation (EU) 2023/1542.
+- **Create a passport**: scope check, document upload with a mocked AI prefill, a guided form, a gap list, and publish.
+- **Passport page** with a QR code and different views for the public, recyclers and repairers, authorities and the owner.
+- **Buyer preview** with 15 fictional sample batteries.
+
+Data is stored in the browser (localStorage); there is no backend yet. Context for contributors and AI coding agents is in [CLAUDE.md](CLAUDE.md).
 
 ## Battery passport readiness: proof of concept
 
