@@ -5,7 +5,7 @@ import { FilePlus2 } from "lucide-react";
 import type { Passport } from "@/lib/store";
 import { readiness } from "@/lib/fields";
 import { CATEGORY_INFO } from "@/lib/scope";
-import { ButtonLink, Card, Progress, StatusPill } from "./ui";
+import { ButtonLink, Card, EmptyState, Progress, StatusPill, TableWrap } from "./ui";
 
 function fmt(iso: string) {
   return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
@@ -14,18 +14,18 @@ function fmt(iso: string) {
 export function PassportTable({ passports }: { passports: Passport[] }) {
   if (!passports.length)
     return (
-      <Card className="grid place-items-center px-6 py-14 text-center">
-        <FilePlus2 className="size-6 text-am-400" strokeWidth={1.5} />
-        <p className="mt-3 text-[14px] font-medium text-am-900">No passports yet</p>
-        <p className="mt-1 text-[13px] text-am-500">Start with a scope check, then upload a datasheet.</p>
-        <ButtonLink href="/passports/new" className="mt-4">
-          Create a passport
-        </ButtonLink>
-      </Card>
+      <EmptyState
+        icon={<FilePlus2 className="size-6" strokeWidth={1.5} />}
+        title="No passports yet"
+        action={<ButtonLink href="/passports/new">Create a passport</ButtonLink>}
+      >
+        Start with a scope check, then upload a datasheet.
+      </EmptyState>
     );
 
   return (
     <Card className="overflow-hidden">
+      <TableWrap>
       <table className="w-full text-left text-[13px]">
         <thead>
           <tr className="border-b border-am-100 text-[11.5px] text-am-500">
@@ -41,7 +41,7 @@ export function PassportTable({ passports }: { passports: Passport[] }) {
             const r = readiness(p.scope, p.values);
             const href = p.status === "published" ? `/passport/${p.id}` : `/passports/${p.id}/edit`;
             return (
-              <tr key={p.id} className="border-b border-am-100 last:border-0 hover:bg-am-50">
+              <tr key={p.id} className="border-b border-am-100 last:border-0 hover:bg-am-50 focus-within:bg-am-50">
                 <td className="px-4 py-3">
                   <Link href={href} className="font-medium text-am-950 hover:underline">
                     {p.name}
@@ -66,6 +66,7 @@ export function PassportTable({ passports }: { passports: Passport[] }) {
           })}
         </tbody>
       </table>
+      </TableWrap>
     </Card>
   );
 }

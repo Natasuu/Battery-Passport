@@ -26,25 +26,25 @@ export default function HomePage() {
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8 sm:space-y-10">
       <section>
         <div className="mb-2 text-[12.5px] text-am-500">Helio Haus GmbH</div>
-        <h1 className="max-w-2xl text-[32px] font-semibold leading-[1.1] text-am-950">Get your batteries passport-ready</h1>
+        <h1 className="max-w-2xl text-[26px] font-semibold leading-[1.1] text-am-950 sm:text-[32px]">Get your batteries passport-ready</h1>
         <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-am-600">
           From 18 February 2027, EV, light-vehicle and industrial batteries over 2 kWh need a digital passport to be sold in the EU. If you import them, the passport is
           yours to keep.
         </p>
 
-        <form onSubmit={check} className="mt-6 flex max-w-2xl items-center gap-2 rounded-xl border border-am-200 bg-white p-1.5 shadow-[0_1px_2px_rgba(10,8,12,0.04)] focus-within:border-am-400">
+        <form onSubmit={check} className="mt-6 flex max-w-2xl items-center gap-2 rounded-xl border border-am-200 bg-white p-1.5 shadow-[0_1px_2px_rgba(10,8,12,0.04)] focus-within:border-am-400 focus-within:ring-2 focus-within:ring-am-200">
           <ScanLine className="ml-2 size-4 text-am-400" strokeWidth={1.75} />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            className="h-9 flex-1 bg-transparent text-[14px] outline-none placeholder:text-am-400"
+            className="h-9 min-w-0 flex-1 bg-transparent text-[14px] outline-none placeholder:text-am-400"
             placeholder="Check a passport: enter a passport ID, model or battery name"
             aria-label="Check a passport"
           />
-          <button className="h-9 rounded-lg bg-am-900 px-4 text-[13px] font-medium text-white hover:bg-am-700">Check</button>
+          <button className="h-9 shrink-0 rounded-lg bg-am-900 px-4 text-[13px] font-medium text-white transition-colors hover:bg-am-700 active:translate-y-px">Check</button>
         </form>
       </section>
 
@@ -74,13 +74,13 @@ export default function HomePage() {
       </section>
 
       <section className="grid gap-6 lg:grid-cols-[1fr_300px]">
-        <div>
-          <div className="mb-3 flex items-end justify-between">
+        <div className="min-w-0">
+          <div className="mb-3 flex items-end justify-between gap-4">
             <div>
               <h2 className="text-[17px] font-semibold text-am-950">Your passports</h2>
               <p className="text-[13px] text-am-500">The batteries you place on the EU market. Published passports appear in the buyer catalogue.</p>
             </div>
-            <Link href="/passports" className="text-[13px] text-am-600 hover:text-am-950">
+            <Link href="/passports" className="shrink-0 rounded text-[13px] text-am-600 hover:text-am-950">
               View all
             </Link>
           </div>
@@ -104,7 +104,7 @@ export default function HomePage() {
               <Soon />
             </div>
             <p className="mt-2 text-[12.5px] leading-relaxed text-am-500">Buyers will be able to ask for a missing value. Requests land here and in your gap list.</p>
-            <div className="mt-3 space-y-2 opacity-60">
+            <div className="mt-3 space-y-2 opacity-60" aria-hidden>
               <RequestRow who="Velo Werk GmbH" what="Renewable content share" />
               <RequestRow who="Ecocycle Recycling" what="Dismantling manual" />
             </div>
@@ -132,7 +132,7 @@ function ActionCard({ href, icon: Icon, title, text, meta, primary }: { href: st
     <Link
       href={href}
       className={cx(
-        "group relative flex flex-col rounded-xl border p-5 transition-all",
+        "group relative flex flex-col rounded-xl border p-5 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-500",
         primary ? "border-am-800 bg-am-900 text-white hover:bg-am-800" : "border-am-200 bg-white hover:border-am-300 hover:shadow-[0_4px_16px_-6px_rgba(10,8,12,0.12)]"
       )}
     >
@@ -141,8 +141,8 @@ function ActionCard({ href, icon: Icon, title, text, meta, primary }: { href: st
       </span>
       <h3 className={cx("mt-5 text-[16px] font-semibold", primary ? "text-white" : "text-am-950")}>{title}</h3>
       <p className={cx("mt-1.5 text-[13.5px] leading-relaxed", primary ? "text-am-300" : "text-am-600")}>{text}</p>
-      <div className="mt-5 flex items-center justify-between">
-        <span className={cx("text-[12px]", primary ? "text-am-400" : "text-am-400")}>{meta}</span>
+      <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+        <span className="text-[12px] text-am-400">{meta}</span>
         <ArrowRight className={cx("size-4 transition-transform group-hover:translate-x-0.5", primary ? "text-white" : "text-am-400")} />
       </div>
     </Link>
