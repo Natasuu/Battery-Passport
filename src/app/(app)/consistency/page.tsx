@@ -151,7 +151,7 @@ export default function ConsistencyPage() {
               Show {Math.min(PAGE, page.data.total - page.data.items.length)} more
             </button>
           )}
-          <p className="mt-6 text-[12px] leading-relaxed text-am-400">
+          <p className="mt-6 text-[12px] leading-relaxed text-am-500">
             {summary.about} Not legal advice: the checks find contradictions, they don&apos;t certify compliance.
           </p>
         </>
@@ -206,7 +206,7 @@ function RowView({ r, errors, isOpen, onToggle }: { r: Row; errors: Issue[]; isO
         <td className="px-3 py-2.5 text-am-400">{isOpen ? <ChevronDown className="size-3.5" /> : <ChevronRight className="size-3.5" />}</td>
         <td className="px-3 py-2.5">
           <div className="font-mono text-[12.5px] text-am-950">{r.id}</div>
-          <div className="text-[11.5px] text-am-400">
+          <div className="text-[11.5px] text-am-500">
             {r.pilot} · {r.chemistry}
             {r.energy_kwh != null && ` · ${r.energy_kwh} kWh`}
           </div>
@@ -236,7 +236,7 @@ function RowView({ r, errors, isOpen, onToggle }: { r: Row; errors: Issue[]; isO
                   <li key={n} className="flex items-start gap-2 text-[12.5px]">
                     <Badge tone={i.severity === "error" ? "bad" : "warn"}>{i.severity}</Badge>
                     <span className="text-am-500">{TYPE_LABEL[i.type] ?? i.type}</span>
-                    <span className="font-mono text-[11.5px] text-am-400">{i.field}</span>
+                    <span className="font-mono text-[11.5px] text-am-500">{i.field}</span>
                     <span className="text-am-800">{i.message}</span>
                   </li>
                 ))}
@@ -266,7 +266,7 @@ function Kpi({ k, v, hint }: { k: string; v: string; hint?: string }) {
     <div className="bg-white px-4 py-3">
       <dt className="text-[11.5px] text-am-500">{k}</dt>
       <dd className="mt-0.5 font-display text-[20px] font-semibold text-am-950">{v}</dd>
-      {hint && <dd className="text-[11px] text-am-400">{hint}</dd>}
+      {hint && <dd className="text-[11px] text-am-500">{hint}</dd>}
     </div>
   );
 }

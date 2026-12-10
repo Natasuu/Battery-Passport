@@ -7,10 +7,10 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
     <div className="min-h-screen bg-am-50">
       <header className="border-b border-am-200/70 bg-white/80 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2 rounded text-[14px] font-medium text-am-950">
+          <Link href="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded text-[14px] font-medium text-am-950">
             <Logo className="size-7" /> Battery Passport
           </Link>
-          <nav className="ml-auto flex items-center gap-1 text-[13px]">
+          <nav className="ml-auto flex items-center gap-1 whitespace-nowrap text-[13px]">
             <Link href="/scan" className="rounded-md px-2.5 py-1.5 text-am-600 hover:bg-am-100 hover:text-am-950">
               Quick scan
             </Link>

@@ -70,27 +70,27 @@ function EditorInner({ p }: { p: Passport }) {
   return (
     <div className="min-h-screen bg-am-50">
       {/* Top bar */}
-      <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-am-200 bg-white px-4">
+      <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-am-200 bg-white px-3 sm:gap-3 sm:px-4">
         <Link href="/passports" className="grid size-8 place-items-center rounded-lg text-am-500 hover:bg-am-100" aria-label="Close editor">
           <X className="size-4" />
         </Link>
-        <span className="h-5 w-px bg-am-200" />
-        <Logo className="size-6" />
+        <span className="hidden h-5 w-px bg-am-200 sm:block" />
+        <Logo className="hidden size-6 sm:block" />
         <div className="min-w-0 leading-tight">
           <div className="truncate text-[13.5px] font-medium text-am-950">{p.name}</div>
-          <div className="text-[11.5px] text-am-500">
-            {p.scope.category ? CATEGORY_INFO[p.scope.category].label : "Battery"} · {p.status === "published" ? "Published" : "Draft"} · <SyncLabel />
+          <div className="truncate text-[11.5px] text-am-500">
+            {p.scope.category ? CATEGORY_INFO[p.scope.category].label : "Battery"} · {p.status === "published" ? "Published" : "Draft"}<span className="hidden sm:inline"> · <SyncLabel /></span>
           </div>
         </div>
-        <div className="ml-auto flex items-center gap-3">
+        <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
           <div className="hidden items-center gap-2 sm:flex">
             <Ring pct={r.pct} size={28} />
             <span className="text-[12.5px] text-am-600 tabular-nums">
               {r.done}/{r.total} required
             </span>
           </div>
-          <Link href={`/passport/${p.id}?preview=1`} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-am-200 px-3 text-[13px] text-am-800 hover:bg-am-50">
-            <Eye className="size-3.5" /> Preview
+          <Link href={`/passport/${p.id}?preview=1`} aria-label="Preview" className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-am-200 px-2.5 text-[13px] text-am-800 hover:bg-am-50 sm:h-8 sm:px-3">
+            <Eye className="size-3.5" /> <span className="hidden sm:inline">Preview</span>
           </Link>
           <Button onClick={publish} disabled={r.missing.length > 0} title={r.missing.length ? `${r.missing.length} required fields left` : "Publish passport"}>
             <Send className="size-3.5" /> Publish
@@ -98,7 +98,8 @@ function EditorInner({ p }: { p: Passport }) {
         </div>
       </header>
 
-      <div className="mx-auto flex max-w-[1180px] gap-10 px-6 py-10">
+      <MobileSteps p={p} step={step} setStep={setStep} />
+      <div className="mx-auto flex max-w-[1180px] gap-10 px-4 py-6 sm:px-6 sm:py-10">
         {/* Step rail */}
         <nav className="sticky top-24 hidden h-fit w-[220px] shrink-0 lg:block" aria-label="Passport sections">
           <ol className="space-y-0.5">
@@ -126,7 +127,7 @@ function EditorInner({ p }: { p: Passport }) {
                       {complete ? <Check className="size-3" strokeWidth={2.5} /> : i + 1}
                     </span>
                     <span className="flex-1">{n.title}</span>
-                    {s && <span className="text-[11.5px] text-am-400 tabular-nums">{done}/{req.length}</span>}
+                    {s && <span className="text-[11.5px] text-am-500 tabular-nums">{done}/{req.length}</span>}
                   </button>
                 </li>
               );
@@ -153,13 +154,13 @@ function EditorInner({ p }: { p: Passport }) {
               s.id === step && (
                 <section key={s.id}>
                   <div className="mb-6">
-                    <div className="text-[12px] font-medium text-am-400">
+                    <div className="text-[12px] font-medium text-am-500">
                       Step {idx + 1} of {NAV.length}
                     </div>
-                    <h1 className="mt-1 text-[26px] font-semibold text-am-950">{s.title}</h1>
+                    <h1 className="mt-1 text-[22px] font-semibold text-am-950 sm:text-[26px]">{s.title}</h1>
                     <p className="mt-1.5 max-w-2xl text-[14px] leading-relaxed text-am-600">{s.lede}</p>
                   </div>
-                  <Card className="grid grid-cols-2 gap-x-5 gap-y-6 p-6">
+                  <Card className="grid grid-cols-2 gap-x-5 gap-y-5 p-4 sm:gap-y-6 sm:p-6">
                     {s.fields
                       .filter((f) => f.requirement !== "conditional" || isRequired(f, p.scope, p.values))
                       .map((f) => (
@@ -174,13 +175,13 @@ function EditorInner({ p }: { p: Passport }) {
       </div>
 
       {/* Bottom bar */}
-      <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-am-200 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-[1180px] items-center justify-between px-6">
+      <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-am-200 bg-white/90 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+        <div className="mx-auto flex h-14 max-w-[1180px] items-center justify-between gap-2 px-3 sm:px-6">
           <Button variant="ghost" onClick={() => setStep(NAV[Math.max(0, idx - 1)].id)} disabled={idx === 0}>
             <ArrowLeft className="size-3.5" /> Back
           </Button>
-          <span className="text-[12.5px] text-am-500">
-            {r.missing.length ? `${r.missing.length} required ${r.missing.length === 1 ? "field" : "fields"} left` : "All required fields are filled"}
+          <span className="min-w-0 truncate text-center text-[12px] text-am-500 sm:text-[12.5px]">
+            {r.missing.length ? `${r.missing.length} required ${r.missing.length === 1 ? "field" : "fields"} left` : "All required fields filled"}
           </span>
           {idx < NAV.length - 1 ? (
             <Button onClick={() => setStep(NAV[idx + 1].id)}>
@@ -271,7 +272,7 @@ function SourceStep({ p, onDone }: { p: Passport; onDone: () => void }) {
   return (
     <section>
       <div className="mb-6">
-        <div className="text-[12px] font-medium text-am-400">Step 1 of {NAV.length}</div>
+        <div className="text-[12px] font-medium text-am-500">Step 1 of {NAV.length}</div>
         <h1 className="mt-1 text-[26px] font-semibold text-am-950">Start from your documents</h1>
         <p className="mt-1.5 max-w-2xl text-[14px] leading-relaxed text-am-600">
           Upload the datasheet, safety data sheet or declaration of conformity. We read them and prefill the passport. You check every value before anything is published.
@@ -384,7 +385,7 @@ function SourceStep({ p, onDone }: { p: Passport; onDone: () => void }) {
 /* ---------------------------------------------------------------- Fields */
 
 const inputCls =
-  "h-10 w-full rounded-lg border border-am-200 bg-white px-3 text-[14px] text-am-950 outline-none transition-colors placeholder:text-am-300 focus:border-am-500 focus:ring-2 focus:ring-am-200 disabled:bg-am-50 disabled:text-am-400";
+  "h-10 w-full rounded-lg border border-am-200 bg-white px-3 text-[14px] text-am-950 outline-none transition-colors placeholder:text-am-300 focus:border-am-500 focus:ring-2 focus:ring-am-200 disabled:bg-am-50 disabled:text-am-500";
 
 function FieldInput({ f, value, source, onChange }: { f: Field; value: Value; source?: string; onChange: (v: Value) => void }) {
   const later = f.requirement === "later";
@@ -465,7 +466,7 @@ function FieldInput({ f, value, source, onChange }: { f: Field; value: Value; so
             onChange={(e) => onChange(e.target.value)}
             className={cx(inputCls, f.unit && "pr-16")}
           />
-          {f.unit && <span className="pointer-events-none absolute inset-y-0 right-3 grid place-items-center text-[12.5px] text-am-400">{f.unit}</span>}
+          {f.unit && <span className="pointer-events-none absolute inset-y-0 right-3 grid place-items-center text-[12.5px] text-am-500">{f.unit}</span>}
         </div>
       );
   }
@@ -502,7 +503,7 @@ function ReviewStep({ p, onFix, onPublish }: { p: Passport; onFix: (k: string) =
   return (
     <section>
       <div className="mb-6">
-        <div className="text-[12px] font-medium text-am-400">
+        <div className="text-[12px] font-medium text-am-500">
           Step {NAV.length} of {NAV.length}
         </div>
         <h1 className="mt-1 text-[26px] font-semibold text-am-950">Review & publish</h1>
@@ -544,7 +545,7 @@ function ReviewStep({ p, onFix, onPublish }: { p: Passport; onFix: (k: string) =
                       {STEPS.find((s) => s.id === STEP_OF_FIELD[f.key])?.title} · {VISIBILITY_LABEL[f.visibility]}
                     </div>
                   </div>
-                  <button className="hidden items-center gap-1.5 text-[12.5px] text-am-400 sm:inline-flex" title="Ask your supplier or test lab for this value (planned)" disabled>
+                  <button className="hidden items-center gap-1.5 text-[12.5px] text-am-500 sm:inline-flex" title="Ask your supplier or test lab for this value (planned)" disabled>
                     Request from supplier <Soon />
                   </button>
                   <Button variant="secondary" onClick={() => onFix(f.key)}>
@@ -575,5 +576,34 @@ function ReviewStep({ p, onFix, onPublish }: { p: Passport; onFix: (k: string) =
         </div>
       </Card>
     </section>
+  );
+}
+
+
+/** Step rail is hidden below lg, so small screens get a scrollable row of steps. */
+function MobileSteps({ p, step, setStep }: { p: Passport; step: string; setStep: (id: (typeof NAV)[number]["id"]) => void }) {
+  return (
+    <nav aria-label="Passport sections" className="sticky top-14 z-20 flex gap-1 overflow-x-auto border-b border-am-200 bg-am-50/95 px-3 py-2 backdrop-blur lg:hidden">
+      {NAV.map((n, i) => {
+        const s = STEPS.find((x) => x.id === n.id);
+        const req = s ? s.fields.filter((f) => isRequired(f, p.scope, p.values)) : [];
+        const complete = s ? req.every((f) => isFilled(p.values[f.key])) : false;
+        const active = n.id === step;
+        return (
+          <button
+            key={n.id}
+            onClick={() => setStep(n.id)}
+            aria-current={active ? "step" : undefined}
+            className={cx(
+              "flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[12.5px] transition-colors",
+              active ? "border-am-800 bg-am-900 text-white" : "border-am-200 bg-white text-am-700"
+            )}
+          >
+            {complete && !active ? <Check className="size-3 text-ok" strokeWidth={2.5} /> : <span className="tabular-nums opacity-60">{i + 1}</span>}
+            {n.title}
+          </button>
+        );
+      })}
+    </nav>
   );
 }

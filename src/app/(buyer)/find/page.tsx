@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { loadPassports } from "@/lib/passportDb";
 import type { Passport } from "@/lib/store";
@@ -13,6 +14,7 @@ import { Badge, Card, EmptyState, PageHeader, Progress, Soon, TableWrap, cx } fr
 const FILTERS: (Category | "All")[] = ["All", "EV", "LMT", "Industrial"];
 
 export default function FindPage() {
+  const router = useRouter();
   const [f, setF] = useState<Category | "All">("All");
   const rows = SAMPLE_BATTERIES.filter((b) => b.needsPassport && (f === "All" || b.category === f));
   // Published passports from the database, as the public sees them.
@@ -43,7 +45,40 @@ export default function FindPage() {
       {rows.length + liveRows.length === 0 ? (
         <EmptyState title="No batteries in this category yet">Try another filter. Suppliers appear here once they publish a passport.</EmptyState>
       ) : (
-      <Card className="overflow-hidden">
+      <>
+      <ul className="space-y-2 md:hidden">
+        {liveRows.map((p) => (
+          <li key={p.id}>
+            <Link href={`/passport/${p.id}`} className="block rounded-xl border border-am-200 bg-white p-4">
+              <div className="font-medium text-am-950">{p.name}</div>
+              <div className="text-[12px] text-am-500">{String(p.values.manufacturerName ?? "—")} · Published passport</div>
+              <div className="mt-3 flex items-center gap-2">
+                <Progress pct={100} className="flex-1" />
+                <span className="w-9 text-right text-[12.5px] tabular-nums text-am-600">100%</span>
+              </div>
+            </Link>
+          </li>
+        ))}
+        {rows.map((b) => (
+          <li key={b.id}>
+          <Link href={`/find/${b.id}`} className="block rounded-xl border border-am-200 bg-white p-4 active:bg-am-50">
+            <div className="font-medium text-am-950">{b.name}</div>
+            <div className="text-[12px] text-am-500">
+              {b.supplier} · {b.country} · {b.usedIn}
+            </div>
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+              <Badge>{b.chemistry}</Badge>
+              <Badge>{b.energyKwh} kWh</Badge>
+            </div>
+            <div className="mt-3 flex items-center gap-2">
+              <Progress pct={b.readiness} className="flex-1" />
+              <span className="w-9 text-right text-[12.5px] tabular-nums text-am-600">{b.readiness}%</span>
+            </div>
+          </Link>
+          </li>
+        ))}
+      </ul>
+      <Card className="hidden overflow-hidden md:block">
         <TableWrap>
         <table className="w-full text-left text-[13px]">
           <thead>
@@ -63,7 +98,7 @@ export default function FindPage() {
                   <Link href={`/passport/${p.id}`} className="font-medium text-am-950 hover:underline">
                     {p.name}
                   </Link>
-                  <div className="text-[11.5px] text-am-400">
+                  <div className="text-[11.5px] text-am-500">
                     {String(p.values.modelIdentifier ?? p.id)} · Published passport
                   </div>
                 </td>
@@ -80,10 +115,12 @@ export default function FindPage() {
               </tr>
             ))}
             {rows.map((b) => (
-              <tr key={b.id} className="border-b border-am-100 last:border-0 hover:bg-am-50">
+              <tr key={b.id} onClick={() => router.push(`/find/${b.id}`)} className="cursor-pointer border-b border-am-100 last:border-0 hover:bg-am-50 focus-within:bg-am-50">
                 <td className="px-4 py-3">
-                  <div className="font-medium text-am-950">{b.name}</div>
-                  <div className="text-[11.5px] text-am-400">
+                  <Link href={`/find/${b.id}`} className="font-medium text-am-950 hover:underline">
+                    {b.name}
+                  </Link>
+                  <div className="text-[11.5px] text-am-500">
                     {b.id} · {b.usedIn}
                   </div>
                 </td>
@@ -116,8 +153,9 @@ export default function FindPage() {
         </table>
         </TableWrap>
       </Card>
+      </>
       )}
-      <p className="mt-3 flex items-center gap-2 text-[12px] text-am-400">
+      <p className="mt-3 flex items-center gap-2 text-[12px] text-am-500">
         Requesting data, watchlist and compare are planned <Soon />
       </p>
     </>

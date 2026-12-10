@@ -48,7 +48,7 @@ export function ScopeCheck({ mode }: { mode: "check" | "create" }) {
         ))}
       </div>
 
-      <Card className="p-8">
+      <Card className="p-5 sm:p-8">
         {q === "category" && (
           <>
             <Eyebrow n={1} />
@@ -186,13 +186,13 @@ export function ScopeCheck({ mode }: { mode: "check" | "create" }) {
           )}
         </div>
       </Card>
-      <p className="mt-4 text-center text-[12px] text-am-400">Based on Article 77 of Regulation (EU) 2023/1542. Not legal advice.</p>
+      <p className="mt-4 text-center text-[12px] text-am-500">Based on Article 77 of Regulation (EU) 2023/1542. Not legal advice.</p>
     </div>
   );
 }
 
 function Eyebrow({ n }: { n: number }) {
-  return <div className="mb-2 text-[12px] font-medium text-am-400">Question {n}</div>;
+  return <div className="mb-2 text-[12px] font-medium text-am-500">Question {n}</div>;
 }
 
 function Stat({ k, v, small }: { k: string; v: string; small?: boolean }) {
@@ -217,7 +217,7 @@ function NumberInput({ label, unit, value, onChange }: { label: string; unit: st
           onChange={(e) => onChange(e.target.value === "" ? null : Number(e.target.value))}
           className="w-full bg-transparent text-[14px] outline-none"
         />
-        <span className="text-[13px] text-am-400">{unit}</span>
+        <span className="text-[13px] text-am-500">{unit}</span>
       </span>
     </label>
   );

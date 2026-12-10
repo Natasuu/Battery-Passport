@@ -42,8 +42,8 @@ export default function LandingPage() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             aria-label="Passport ID, model or battery name"
-            placeholder="Type a passport ID, model or battery name"
-            className="h-11 min-w-0 flex-1 rounded-lg border border-am-200 bg-white px-3 text-[14px] outline-none placeholder:text-am-400 focus:border-am-400 focus:ring-2 focus:ring-am-200"
+            placeholder="Passport ID, model or name"
+            className="h-11 min-w-0 sm:flex-1 rounded-lg border border-am-200 bg-white px-3 text-[14px] outline-none placeholder:text-am-400 focus:border-am-400 focus:ring-2 focus:ring-am-200"
           />
           <div className="flex gap-2">
             <button className="h-11 flex-1 rounded-lg bg-am-900 px-5 text-[13px] font-medium text-white transition-colors hover:bg-am-700 sm:flex-none">Look up</button>
@@ -79,7 +79,7 @@ export default function LandingPage() {
             </Link>
           ))}
         </div>
-        <p className="mt-4 text-[12px] text-am-400">Prototype: profiles stand in for sign-in. Based on Article 77 of Regulation (EU) 2023/1542. Not legal advice.</p>
+        <p className="mt-4 text-[12px] text-am-500">Prototype: profiles stand in for sign-in. Based on Article 77 of Regulation (EU) 2023/1542. Not legal advice.</p>
       </section>
     </div>
   );

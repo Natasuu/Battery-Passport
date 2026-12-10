@@ -145,7 +145,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Suspense fallback={<StaticNav />}>
           <SideNav />
         </Suspense>
-        <div className="mb-1 mt-6 px-2 text-[11.5px] font-medium text-am-400">Inbox</div>
+        <div className="mb-1 mt-6 px-2 text-[11.5px] font-medium text-am-500">Inbox</div>
         <nav className="space-y-0.5">
           {INBOX.map((i) => (
             <NavLink key={i.label} item={i} active={false} />
@@ -165,10 +165,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Link href="/seller" className="md:hidden" aria-label="Home">
             <Logo className="size-7" />
           </Link>
-          <label className="flex h-8 w-full min-w-0 max-w-md items-center gap-2 rounded-lg border border-am-200 bg-white px-2.5 text-[13px] text-am-400 focus-within:border-am-400 focus-within:ring-2 focus-within:ring-am-200">
+          <label className="flex h-8 w-full min-w-0 max-w-md items-center gap-2 rounded-lg border border-am-200 bg-white px-2.5 text-[13px] text-am-500 focus-within:border-am-400 focus-within:ring-2 focus-within:ring-am-200">
             <Search className="size-3.5" />
             <input aria-label="Search" className="w-full min-w-0 bg-transparent text-am-900 outline-none placeholder:text-am-400" placeholder="Search passports, batteries, suppliers…" />
-            <kbd className="hidden rounded border border-am-200 px-1 text-[10.5px] text-am-400 sm:inline">⌘K</kbd>
+            <kbd className="hidden rounded border border-am-200 px-1 text-[10.5px] text-am-500 sm:inline">⌘K</kbd>
           </label>
           <div className="ml-auto flex items-center gap-2">
             <span className="hidden items-center gap-1.5 rounded-lg border border-am-200 bg-white px-2.5 h-8 text-[12.5px] text-am-600 sm:inline-flex">

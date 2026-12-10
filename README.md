@@ -27,6 +27,7 @@ Start the passport API in a second terminal: `.venv/bin/uvicorn api.main:app --p
 - **The passport page** (what the QR opens) loads from the API. The API filters values by role, so the public view never receives restricted values; "View as" switches the demo key (recycler, authority, owner). Drafts are visible only to the owner and in the editor's preview.
 - **Reading documents:** "Choose files" sends PDFs to the API (`/extract`), which returns the values with file and page; nothing is stored. "Use sample datasheet" is still a mock. Without an `ANTHROPIC_API_KEY` the API uses the rule extractor, which only knows the layout of the sample PDFs in `docs/`.
 - **Consistency checks:** see [below](#consistency-checks-batterypass-12k).
+- **Ask about this battery:** the passport page has an assistant (Claude) that answers from the values the current "View as" role may see. It uses the same `ANTHROPIC_API_KEY` and `AI_MODEL` as the other AI routes (`/api/ai/passport`). Without a key the panel says it isn't set up.
 - **To open the QR on a phone**, open the app through your computer's network address (e.g. `http://192.168.x.x:3000`), not `localhost`, on the same Wi-Fi.
 
 Demo keys are in the client code; this is a prototype, not real sign-in. Context for contributors and AI coding agents is in [CLAUDE.md](CLAUDE.md).

@@ -189,19 +189,19 @@ export function ScanClient() {
 
       <div role="group" aria-label="Look up as" className="flex flex-wrap items-center gap-2">
         <span className="text-[12.5px] text-am-500">Look up as</span>
-        <div className="flex rounded-lg border border-am-200 bg-white p-0.5">
+        <div className="flex max-w-full overflow-x-auto rounded-lg border border-am-200 bg-white p-0.5">
           {ROLES.map((r) => (
             <button
               key={r.id}
               onClick={() => setRole(r.id)}
               aria-pressed={role === r.id}
-              className={cx("h-7 rounded-md px-2.5 text-[12.5px] transition-all", role === r.id ? "bg-am-100 font-medium text-am-950 ring-1 ring-am-200" : "text-am-500 hover:text-am-800")}
+              className={cx("h-8 shrink-0 whitespace-nowrap rounded-md px-2.5 text-[12.5px] transition-all sm:h-7", role === r.id ? "bg-am-100 font-medium text-am-950 ring-1 ring-am-200" : "text-am-500 hover:text-am-800")}
             >
               {r.label}
             </button>
           ))}
         </div>
-        <span className="text-[12px] text-am-400">{roleHelp}</span>
+        <span className="text-[12px] text-am-500">{roleHelp}</span>
       </div>
 
       <Card className="p-4 sm:p-5">
@@ -212,7 +212,7 @@ export function ScanClient() {
           }}
           className="flex flex-col gap-2 sm:flex-row"
         >
-          <label className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-lg border border-am-200 bg-white px-3 focus-within:border-am-400 focus-within:ring-2 focus-within:ring-am-200">
+          <label className="flex h-11 min-w-0 items-center gap-2 sm:flex-1 rounded-lg border border-am-200 bg-white px-3 focus-within:border-am-400 focus-within:ring-2 focus-within:ring-am-200">
             <Search className="size-4 shrink-0 text-am-400" strokeWidth={1.75} />
             <input
               value={q}
@@ -223,7 +223,7 @@ export function ScanClient() {
             />
           </label>
           <div className="flex gap-2" id="speak">
-            <button className="h-10 flex-1 rounded-lg bg-am-900 px-4 text-[13px] font-medium text-white transition-colors hover:bg-am-700 sm:flex-none">Look up</button>
+            <button className="h-11 flex-1 rounded-lg bg-am-900 px-4 text-[13px] font-medium text-white transition-colors hover:bg-am-700 sm:flex-none">Look up</button>
             <button
               type="button"
               onClick={toggleVoice}
@@ -231,7 +231,7 @@ export function ScanClient() {
               title={speechOk ? "Say the model or passport ID" : "Voice input isn't supported in this browser. Try Chrome or Safari."}
               aria-pressed={listening}
               className={cx(
-                "inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-[13px] transition-colors disabled:opacity-40",
+                "inline-flex h-11 items-center gap-1.5 rounded-lg border px-3 text-[13px] transition-colors disabled:opacity-40",
                 listening ? "border-am-800 bg-am-900 text-white" : "border-am-200 bg-white text-am-800 hover:border-am-300 hover:bg-am-50"
               )}
             >
@@ -268,7 +268,7 @@ export function ScanClient() {
                 <ImageUp className="size-4" strokeWidth={1.75} /> Upload a photo
                 <input type="file" accept="image/*" className="sr-only" onChange={(e) => void onFile(e.target.files?.[0])} />
               </label>
-              <span className="inline-flex items-center gap-1.5 text-[12.5px] text-am-400">
+              <span className="inline-flex items-center gap-1.5 text-[12.5px] text-am-500">
                 Recognise a battery from its label <Soon />
               </span>
             </div>
@@ -308,7 +308,7 @@ export function ScanClient() {
                       Open passport
                     </Link>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 text-[12.5px] text-am-400">
+                    <span className="inline-flex items-center gap-1.5 text-[12.5px] text-am-500">
                       No passport page yet <Soon />
                     </span>
                   )}
