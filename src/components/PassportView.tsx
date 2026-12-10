@@ -170,8 +170,8 @@ export function PassportView({ id }: { id: string }) {
               <Kpi k="Made in" v={String(p.values.manufacturingPlace ?? "—")} />
             </dl>
           </div>
-          <div className="flex shrink-0 flex-col items-center gap-2 self-center md:self-start">
-            <div className="rounded-xl border border-am-200 bg-white p-3">{url && <QRCodeSVG value={url} size={132} fgColor="#1a161d" />}</div>
+          <div className="flex shrink-0 flex-col items-center justify-center gap-2.5 self-center rounded-xl border border-am-200 bg-white p-4 md:self-stretch">
+            {url && <QRCodeSVG value={url} size={132} fgColor="#1a161d" />}
             <span className="text-[11.5px] text-am-500">Scan to open this passport</span>
           </div>
           </div>
