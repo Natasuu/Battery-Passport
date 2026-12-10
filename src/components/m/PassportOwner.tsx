@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
+import { DEMO_REPLY } from "@/lib/demo";
 import {
   Check,
   CheckCheck,
@@ -555,6 +556,11 @@ function ChaseSheet({ p, owner, keys, onClose }: { p: Passport; owner: Owner; ke
             placeholder="Paste the supplier's answer"
             className="w-full rounded-2xl border border-edge bg-ink-2 p-4 text-[13.5px] outline-none placeholder:text-fg-3"
           />
+          {!reply && (
+            <button onClick={() => setReply(DEMO_REPLY)} className="mt-2 cursor-pointer rounded-full border border-edge px-3 py-1.5 text-[12px] text-fg-2 active:scale-95">
+              Use example reply
+            </button>
+          )}
           <button onClick={check} disabled={!reply.trim() || busy !== null} className="m-btn m-btn-spark-soft mt-2 w-full">
             {busy === "check" ? <Spark className="size-4" spinning /> : <Spark className="size-4" />} Check
           </button>

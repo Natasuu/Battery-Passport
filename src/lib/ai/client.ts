@@ -130,6 +130,65 @@ export async function askBattery(
   return full;
 }
 
+/* ---------------- Home assistant ---------------- */
+
+export type AssistantPassport = {
+  id: string;
+  name: string;
+  category: string | null;
+  status: string;
+  readyPct: number;
+  gaps: string[];
+  toReview: number;
+  conflicts: string[];
+};
+
+export type AssistantInput = {
+  question: string;
+  history?: { who: "me" | "ai"; text: string }[];
+  passports: AssistantPassport[];
+  daysLeft: number;
+};
+
+export async function askAssistant(input: AssistantInput, onText: (full: string) => void): Promise<string> {
+  const { live } = await getAiStatus();
+  if (!live) {
+    const worst = [...input.passports].sort((a, b) => a.readyPct - b.readyPct)[0];
+    const best = [...input.passports].sort((a, b) => b.readyPct - a.readyPct)[0];
+    const text = /need|brauch|kwh|portable|scope/i.test(input.question)
+      ? "EV, LMT and industrial batteries above 2 kWh need a passport from 18 Feb 2027. Portable and starter batteries don't. Not legal advice."
+      : best
+        ? `${best.name} is closest at ${best.readyPct}%. ${worst && worst !== best ? `${worst.name} needs the most work: ${worst.gaps.length} gaps.` : ""} You have ${input.daysLeft} days left.`
+        : "You have no passports yet. Snap a datasheet to start one.";
+    let shown = "";
+    for (const word of text.split(" ")) {
+      shown += (shown ? " " : "") + word;
+      onText(shown);
+      await wait(35);
+    }
+    return text;
+  }
+  return streamPost("/api/ai/assistant", input, onText);
+}
+
+async function streamPost(url: string, body: unknown, onText: (full: string) => void): Promise<string> {
+  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok || !r.body) {
+    const j = await r.json().catch(() => ({}));
+    throw new Error((j as { error?: string }).error || "Request failed");
+  }
+  const reader = r.body.getReader();
+  const dec = new TextDecoder();
+  let full = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    full += dec.decode(value, { stream: true });
+    onText(full);
+  }
+  return full;
+}
+
 function mockAnswer({ role, question, values }: { role: Role; question: string; values: Record<string, Value> }): string {
   const q = question.toLowerCase();
   const see = (k: string) => (FIELD_BY_KEY[k] && ROLE_ACCESS[role].includes(FIELD_BY_KEY[k].visibility) ? values[k] : undefined);

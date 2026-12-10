@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Car, Scooter, Factory, Smartphone, CarFront, ChevronRight, Check, X, Search, Plus, Lock, RotateCcw, Zap } from "lucide-react";
+import { Car, Scooter, Factory, Smartphone, CarFront, ChevronRight, Check, X, Search, Plus, Lock, RotateCcw, Zap, Server } from "lucide-react";
 import type { Category, Scope } from "@/lib/fields";
 import { CATEGORY_INFO, EMPTY_SCOPE, evaluateScope } from "@/lib/scope";
-import { SAMPLE_BATTERIES, type SampleBattery } from "@/lib/samples";
+import { SAMPLE_BATTERIES } from "@/lib/samples";
+import { useCatalogue } from "@/lib/backend";
 import { resetDemo, usePassports } from "@/lib/store";
 import { cellSummary, passportCells } from "@/lib/mobile";
 import { MiniBattery } from "./Battery";
@@ -27,7 +28,7 @@ export function PassportList() {
           </button>
         }
       />
-      <div className="grid gap-2.5 px-5 pt-2">
+      <div className="grid grid-cols-1 gap-2.5 px-5 pt-2">
         {passports.map((p, i) => {
           const cells = passportCells(p);
           const s = cellSummary(cells);
@@ -38,8 +39,8 @@ export function PassportList() {
                 <Icon className="size-6" />
               </span>
               <div className="min-w-0 flex-1">
-                <div className="truncate text-[15px] font-medium">{p.name}</div>
-                <div className="mt-1 flex items-center gap-2 text-[12px] text-fg-3">
+                <div className="line-clamp-2 text-[15px] font-medium leading-snug">{p.name}</div>
+                <div className="mt-1 flex flex-wrap items-center gap-x-2 text-[12px] text-fg-3">
                   <span className={p.status === "published" ? "text-charge" : ""}>{p.status === "published" ? "● Live" : "○ Draft"}</span>
                   {s.missing > 0 && <span className="text-gap">{s.missing} gaps</span>}
                   {s.draft > 0 && <span className="text-review">{s.draft} to review</span>}
@@ -191,15 +192,31 @@ function Slider({ label, unit, min, max, step, value, onChange, mark }: { label:
 
 /* ---------------- Find ---------------- */
 
+type Row = {
+  id: string; name: string; category: Category; chemistry: string; energyKwh: number; massKg: number; voltage: string; usedIn: string;
+  needsPassport: boolean; supplier: string; country: string; readiness: number; serial?: string; missing?: number;
+};
+
 export function Find() {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<Category | null>(null);
-  const [open, setOpen] = useState<SampleBattery | null>(null);
-  const list = SAMPLE_BATTERIES.filter((b) => b.needsPassport && (!cat || b.category === cat) && (!q || `${b.name} ${b.chemistry} ${b.usedIn} ${b.supplier}`.toLowerCase().includes(q.toLowerCase())));
+  const [open, setOpen] = useState<Row | null>(null);
+  const live = useCatalogue();
+  // Real readiness from the passport API; suppliers are the fictional sample names. Sample data alone when the API is off.
+  const rows: Row[] = live
+    ? live.map((r) => {
+        const sample = SAMPLE_BATTERIES.find((b) => b.id === r.id);
+        return { ...r, supplier: sample?.supplier ?? "Example supplier", country: sample?.country ?? "EU", readiness: r.readyPct };
+      })
+    : SAMPLE_BATTERIES.map((b) => ({ ...b, serial: undefined, missing: undefined }));
+  const list = rows.filter((b) => b.needsPassport && (!cat || b.category === cat) && (!q || `${b.name} ${b.chemistry} ${b.usedIn} ${b.supplier}`.toLowerCase().includes(q.toLowerCase())));
 
   return (
     <Frame>
-      <TopBar title="Find batteries" />
+      <TopBar
+        title="Find batteries"
+        right={live && <span className="flex items-center gap-1.5 rounded-full bg-charge/12 px-2.5 py-1 text-[11px] font-medium text-charge"><Server className="size-3.5" /> Live</span>}
+      />
       <div className="px-5">
         <div className="flex h-12 items-center gap-2 rounded-full border border-edge bg-ink-1 px-4">
           <Search className="size-5 text-fg-3" />
@@ -219,7 +236,7 @@ export function Find() {
             );
           })}
         </div>
-        <div className="mt-4 grid gap-2.5">
+        <div className="mt-4 grid grid-cols-1 gap-2.5">
           {list.map((b, i) => {
             const Icon = CAT_ICON[b.category];
             return (
@@ -229,14 +246,14 @@ export function Find() {
                     <Icon className="size-5" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[15px] font-medium">{b.name}</div>
+                    <div className="line-clamp-2 text-[15px] font-medium leading-snug">{b.name}</div>
                     <div className="text-[12px] text-fg-3">
                       {b.supplier} · {b.country}
                     </div>
                   </div>
                   <MiniBattery pct={b.readiness} />
                 </div>
-                <div className="mt-3 flex gap-1.5">
+                <div className="mt-3 flex flex-wrap gap-1.5">
                   {[b.chemistry, `${b.energyKwh} kWh`, b.voltage, `${b.massKg} kg`].map((t) => (
                     <span key={t} className="num rounded-lg bg-ink-2 px-2 py-1 text-[11.5px] text-fg-2">
                       {t}
@@ -271,9 +288,20 @@ export function Find() {
                 </div>
               ))}
             </div>
+            {open.missing !== undefined && (
+              <div className="flex items-center justify-between rounded-2xl bg-ink-2 p-3 text-[13px]">
+                <span className="text-fg-3">Passport</span>
+                <span className="num font-medium">{open.readiness}% ready · {open.missing} gaps</span>
+              </div>
+            )}
             <div className="flex items-center gap-2 rounded-2xl border border-edge p-3 text-[13px] text-fg-2">
               <Lock className="size-4 shrink-0" /> Dismantling and health data need legitimate interest.
             </div>
+            {open.serial && (
+              <Link href={`/m/p/${encodeURIComponent(open.serial)}`} className="m-btn m-btn-charge w-full">
+                Open passport <ChevronRight className="size-4" />
+              </Link>
+            )}
             <button className="m-btn m-btn-light w-full" onClick={() => setOpen(null)}>
               Request missing data <span className="rounded bg-ink/10 px-1.5 text-[10px] uppercase tracking-wider">soon</span>
             </button>

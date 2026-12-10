@@ -5,7 +5,7 @@
 import { CHEMISTRIES, CRMS, STEPS, STEP_OF_FIELD, type Value } from "./fields";
 import type { Passport } from "./store";
 
-type ApiField = { value: unknown; unit: string; status: string; file: string; page: number | null };
+export type ApiField = { value: unknown; unit: string; status: string; file: string; page: number | null };
 type ExtractResponse = { document: string; type: string; method: "rules" | "llm"; fields: Record<string, ApiField> };
 
 export type Prefill = { values: Record<string, Value>; sources: Record<string, string>; method: string };
@@ -37,7 +37,7 @@ function text(v: unknown): string {
 }
 
 /** Map one API field onto zero or more form values. */
-function toForm(name: string, f: ApiField): Record<string, Value> {
+export function toForm(name: string, f: ApiField): Record<string, Value> {
   const v = f.value;
   if (v === null || v === undefined || v === "") return {};
   switch (name) {

@@ -10,6 +10,7 @@ import { SAMPLE_DOCS, cellSummary, mergeDocs, passportCells, showValue, type Ext
 import { extractDoc, fileToDoc, type DocFile } from "@/lib/ai/client";
 import { ChargeBattery } from "./Battery";
 import { PENDING_KEY } from "./Scan";
+import { DEMO_FILES } from "@/lib/demo";
 import { AiChip, Frame, Spark, Thinking, TopBar, cx } from "./ui";
 
 type DocState = DocFile & { state: "reading" | "done" | "error"; result?: ExtractDoc; error?: string };
@@ -46,6 +47,21 @@ export function NewPassport() {
       })
     );
   }
+
+  // Demo: load the label photo and the PDFs without any taps (missing files are skipped).
+  useEffect(() => {
+    if (started.current || params.get("from") !== "demo") return;
+    started.current = true;
+    void (async () => {
+      const files = await Promise.all(
+        DEMO_FILES.map(async (f) => {
+          const r = await fetch(f.url).catch(() => null);
+          return r?.ok ? fileToDoc(await r.blob(), f.name) : null;
+        })
+      );
+      await run(files.filter((f): f is DocFile => f !== null));
+    })();
+  }, [params]);
 
   // Coming from the scanner with a photo
   useEffect(() => {

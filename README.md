@@ -56,13 +56,15 @@ npm run dev                  # restart after changing .env.local
 
 ### On a phone
 
-Phones only allow the camera on HTTPS, so start the server with a self-signed certificate:
+Phones only allow the camera on HTTPS. One command starts everything (`scripts/start_demo.sh`):
 
 ```bash
 npm run dev:phone
 ```
 
-Then open `https://<your-laptop-ip>:3000/m` on the phone (same Wi-Fi) and accept the certificate warning. Desktop browsers can use `http://localhost:3000/m`.
+It starts the passport API on port 8000 (local only; the web app forwards `/api/*` to it), fills the demo EV battery `EBW-P77-26110042` with simulated BMS readings, makes a self-signed certificate for the laptop's IP in `certificates/` (git-ignored) and starts the web app over HTTPS on the network. It prints the phone URL. Open it on a phone on the same Wi-Fi and accept the certificate warning once.
+
+With the API running, the mobile app shows real data: Find uses `/catalogue` (readiness per battery), Home shows the live EV battery, and the public passport loads `/passports/{serial}` filtered by role on the server (recycler and repair use the `demo-recycler` key and see live health data). Without the API it falls back to the sample data. The seeded "E-bike battery 500 Wh" draft shows the AI features: a capacity clash between two datasheets, gaps per owner and a test-lab reply that was not enough.
 
 ## Battery passport readiness: proof of concept
 

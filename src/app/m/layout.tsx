@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
+import { DemoPill } from "@/components/m/Demo";
 
 export const metadata: Metadata = {
   title: "Battery Passport",
@@ -14,5 +16,12 @@ export const viewport: Viewport = {
 };
 
 export default function MobileLayout({ children }: LayoutProps<"/m">) {
-  return <div className="m min-h-dvh">{children}</div>;
+  return (
+    <div className="m min-h-dvh">
+      {children}
+      <Suspense>
+        <DemoPill />
+      </Suspense>
+    </div>
+  );
 }

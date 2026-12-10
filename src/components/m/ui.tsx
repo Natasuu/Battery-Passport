@@ -100,7 +100,7 @@ export function Sheet({ open, onClose, children, title }: { open: boolean; onClo
         className="m-sheet absolute inset-x-0 bottom-0 mx-auto max-h-[88dvh] max-w-[440px] overflow-y-auto rounded-t-[30px] border-t border-edge bg-ink-1 px-5 pb-[max(env(safe-area-inset-bottom),24px)] pt-3"
       >
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-edge-2" />
-        <div className="mb-3 flex items-center gap-2">
+        <div className="sticky -top-3 z-10 -mx-5 mb-3 flex items-center gap-2 bg-ink-1 px-5 py-2">
           <div className="min-w-0 flex-1 font-tight text-[19px] font-semibold">{title}</div>
           <button aria-label="Close" onClick={onClose} className="grid size-9 cursor-pointer place-items-center rounded-full bg-ink-2 text-fg-2 active:scale-90">
             <X className="size-[18px]" />

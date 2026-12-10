@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight, CircleHelp, ScanLine, Search, Camera } from "lucide-react";
+import { Activity, ChevronRight, CircleHelp, ScanLine, Search, Camera } from "lucide-react";
+import { useBackendPassport } from "@/lib/backend";
 import { usePassports } from "@/lib/store";
 import { passportCells, cellSummary } from "@/lib/mobile";
 import { daysUntilDeadline } from "@/lib/scope";
 import { useClientValue } from "@/lib/useClient";
 import { ChargeBattery, MiniBattery } from "./Battery";
 import { AiChip, Frame, Spark } from "./ui";
+import { AskBar } from "./Assistant";
 
 export function Home() {
   const passports = usePassports();
@@ -43,6 +45,11 @@ export function Home() {
         </div>
       </section>
 
+      {/* Ask Claude about everything on this screen */}
+      <section className="mt-5 px-5">
+        <AskBar passports={passports} />
+      </section>
+
       {/* Actions: icons first */}
       <section className="mt-7 grid grid-cols-2 gap-3 px-5">
         <Action href="/m/scan" icon={<ScanLine className="size-7" />} label="Scan QR" tone="charge" d={1} />
@@ -59,7 +66,7 @@ export function Home() {
             All
           </Link>
         </div>
-        <div className="grid gap-2.5">
+        <div className="grid grid-cols-1 gap-2.5">
           {passports.slice(0, 4).map((p, i) => {
             const cells = passportCells(p);
             const s = cellSummary(cells);
@@ -71,7 +78,7 @@ export function Home() {
                 style={{ ["--d" as string]: i + 4 }}
               >
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-[15px] font-medium">{p.name}</div>
+                  <div className="line-clamp-2 text-[15px] font-medium leading-snug">{p.name}</div>
                   <div className="mt-1 flex items-center gap-2 text-[12px] text-fg-3">
                     <span className={p.status === "published" ? "text-charge" : ""}>{p.status === "published" ? "● Live" : "○ Draft"}</span>
                     {s.missing > 0 && <span className="text-gap">{s.missing} gaps</span>}
@@ -84,7 +91,49 @@ export function Home() {
           })}
         </div>
       </section>
+
+      <LiveBattery />
     </Frame>
+  );
+}
+
+/** The pipeline passport from the passport API, with BMS readings. Hidden when the API is off. */
+const LIVE_SERIAL = "EBW-P77-26110042";
+
+function LiveBattery() {
+  const b = useBackendPassport(LIVE_SERIAL, "recycle");
+  if (!b) return null;
+  const { passport: p, live } = b;
+  return (
+    <section className="mt-8 px-5 pb-8">
+      <h2 className="mb-3 text-[19px] font-semibold">On the road</h2>
+      <Link href={`/m/p/${LIVE_SERIAL}`} className="m-tile m-fade-up block p-4">
+        <div className="flex items-center gap-3">
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-charge/12 text-charge">
+            <Activity className="size-5" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="line-clamp-2 text-[15px] font-medium leading-snug">{p.name}</div>
+            <div className="num text-[12px] text-fg-3">{LIVE_SERIAL}</div>
+          </div>
+          <ChevronRight className="size-5 text-fg-3" />
+        </div>
+        {live && (
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {[
+              ["Health", live.soce !== undefined ? `${Math.round(live.soce)}%` : "—"],
+              ["Cycles", live.cycles ?? "—"],
+              ["Alerts", live.events.length],
+            ].map(([k, v]) => (
+              <div key={k as string} className="rounded-xl bg-ink-2 px-3 py-2">
+                <div className="text-[11px] text-fg-3">{k}</div>
+                <div className="num text-[16px] font-semibold">{v}</div>
+              </div>
+            ))}
+          </div>
+        )}
+      </Link>
+    </section>
   );
 }
 

@@ -340,3 +340,15 @@
     transition: none !important;
   }
 }
+
+/* Grid items may shrink below their longest word, so long names truncate instead of pushing the page wider. */
+.m .grid > * {
+  min-width: 0;
+}
+
+/* Text fields: no ring around the box. Bordered fields show focus with their border instead. */
+.m input:focus-visible,
+.m textarea:focus-visible {
+  outline: none;
+  border-color: var(--color-volt);
+}

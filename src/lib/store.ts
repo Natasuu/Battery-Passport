@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import type { Scope, Value } from "./fields";
 import { clearPassports, loadPassports, savePassport } from "./api";
+import { SAMPLE_PREFILL } from "./samples";
 
 export type PassportStatus = "draft" | "published";
 
@@ -97,6 +98,31 @@ const SEED: Passport[] = [
     status: "draft",
     createdAt: "2026-12-09T11:00:00.000Z",
     updatedAt: "2026-12-09T11:40:00.000Z",
+  },  // Showcase for the mobile pitch: an AI-drafted e-bike passport with a document clash,
+  // gaps for each owner (supplier, test lab, compliance) and a lab reply that was not enough.
+  {
+    id: "bp-ebike-500",
+    name: "E-bike battery 500 Wh",
+    scope: { category: "LMT", energyKwh: 0.5, massKg: 2.7, sealed: true, rechargeable: true, stationary: false, hasBms: true },
+    values: Object.fromEntries(
+      Object.entries({ ...SAMPLE_PREFILL.values, operatorName: "Helio Haus GmbH, Munich" }).filter(
+        ([k]) => !["internalPackResistance", "expectedLifetimeCycles", "powerLimit"].includes(k)
+      )
+    ),
+    sources: { ...SAMPLE_PREFILL.sources, ratedCapacity: "Datasheet v3 p.2 · 2026-11" },
+    reviewed: { manufacturerName: true, modelIdentifier: true, batteryChemistry: true, nominalVoltage: true, operatorName: true },
+    conflicts: { ratedCapacity: [{ value: "13.4", source: "Datasheet v2 p.2 · 2026-03" }] },
+    chase: {
+      lab: {
+        status: "not_enough",
+        subject: "PP-36V-500: test data for the EU battery passport",
+        body: "Hello, for the EU battery passport we need the IEC 62133 test report, internal resistance, power limit and cycle life of PP-36V-500.",
+        followUp: "Thanks for the report. It covers safety, but not internal resistance, power limit or cycle life. Could you send those three values?",
+      },
+    },
+    status: "draft",
+    createdAt: "2026-12-10T08:30:00.000Z",
+    updatedAt: "2026-12-10T09:10:00.000Z",
   },
 ];
 

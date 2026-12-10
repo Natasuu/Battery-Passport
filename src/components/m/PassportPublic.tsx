@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUp, Flame, Lock, Mic, Recycle, User, Wrench, QrCode, Zap, Gauge, Thermometer, Timer, BatteryFull, FlaskConical, Droplets } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { Activity, ArrowUp, Flame, Lock, Mic, Recycle, User, Wrench, QrCode, Zap, Gauge, Thermometer, Timer, BatteryFull, FlaskConical, Droplets, TriangleExclamationPoint } from "lucide-react";
 import { FIELD_BY_KEY, isFilled } from "@/lib/fields";
 import { CATEGORY_INFO } from "@/lib/scope";
 import { usePassport } from "@/lib/store";
 import { ROLE_ACCESS, ROLE_LABEL, ROLE_QUESTIONS, passportCells, cellSummary, showValue, type Role } from "@/lib/mobile";
 import { askBattery } from "@/lib/ai/client";
+import { useBackendPassport, type Live } from "@/lib/backend";
 import { MiniBattery } from "./Battery";
 import { AiChip, Empty, Frame, Spark, TopBar, cx } from "./ui";
 
@@ -50,24 +52,49 @@ type Msg = { who: "me" | "ai"; text: string };
 type SpeechRec = { lang: string; interimResults: boolean; onresult: (e: { results: { 0: { transcript: string } }[] }) => void; onend: () => void; start: () => void };
 
 export function PassportPublic({ id }: { id: string }) {
-  const p = usePassport(id);
-  const [role, setRole] = useState<Role>("fire");
+  const params = useSearchParams();
+  const [role, setRole] = useState<Role>(() => (["fire", "recycle", "owner", "repair"].includes(params.get("role") ?? "") ? (params.get("role") as Role) : "fire"));
+  const autoAsk = useRef(params.get("ask"));
+  const local = usePassport(id);
+  // Not a local passport: ask the passport API, which filters the data by role on the server.
+  const server = useBackendPassport(local ? undefined : decodeURIComponent(id), role);
+  const p = local ?? server?.passport;
+  const live = server?.live ?? null;
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [q, setQ] = useState("");
   const [busy, setBusy] = useState(false);
   const [listening, setListening] = useState(false);
   const end = useRef<HTMLDivElement>(null);
+  const sendRef = useRef<((q: string) => void) | null>(null);
 
   useEffect(() => {
     end.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [msgs]);
 
+  useEffect(() => {
+    sendRef.current = send;
+  });
+
+  // Demo links carry a question: ask it once the passport (and, for the API, the role's data) is there.
+  const readyToAsk = !!(local ?? server?.passport) && (local || server?.role !== undefined);
+  useEffect(() => {
+    const q = autoAsk.current;
+    if (!q || !readyToAsk) return;
+    autoAsk.current = null;
+    const t = setTimeout(() => sendRef.current?.(q), 700);
+    return () => clearTimeout(t);
+  }, [readyToAsk]);
+
+  if (!p && server === undefined) return <Frame tabs={false}><TopBar back="/m" /><div className="grid place-items-center pt-24"><Spark className="m-spark-spin size-8 text-spark" /></div></Frame>;
   if (!p) return <Frame><TopBar back="/m" /><Empty icon={<QrCode className="size-9" />} title="Passport not found" /></Frame>;
 
   const cells = passportCells(p);
   const s = cellSummary(cells);
   const can = (key: string) => FIELD_BY_KEY[key] && ROLE_ACCESS[role].includes(FIELD_BY_KEY[key].visibility);
-  const agent = p.values.extinguishingAgent as string | undefined;
+  const agentText = p.values.extinguishingAgent as string | undefined;
+  // Long datasheet sentences ("large amounts of water for cooling; …") get a short headline.
+  const agent = agentText ? agentText.split(/[;.]/)[0].replace(/^./, (c) => c.toUpperCase()) : undefined;
+  const agentMore = agentText && agent && agentText.length > agent.length + 2 ? agentText.slice(agent.length + 1).trim() : undefined;
 
   async function send(text: string) {
     const question = text.trim();
@@ -150,9 +177,10 @@ export function PassportPublic({ id }: { id: string }) {
           </div>
           <div className="mt-1 flex items-center gap-3">
             <Droplets className="size-10 shrink-0" strokeWidth={1.8} />
-            <div className="font-tight text-[34px] font-bold leading-none">{agent ?? "Unknown"}</div>
+            <div className={cx("font-tight font-bold leading-[1.05]", (agent?.length ?? 0) > 18 ? "text-[24px]" : "text-[34px]")}>{agent ?? "Unknown"}</div>
           </div>
-          {isFilled(p.values.hazardousSubstances) && <p className="mt-3 line-clamp-3 text-[13px] font-medium opacity-85">{String(p.values.hazardousSubstances)}</p>}
+          {agentMore && <p className="mt-3 line-clamp-2 text-[13px] font-semibold">{agentMore}</p>}
+          {isFilled(p.values.hazardousSubstances) && <p className="mt-2 line-clamp-3 text-[13px] font-medium opacity-85">{String(p.values.hazardousSubstances)}</p>}
         </section>
       )}
 
@@ -177,6 +205,15 @@ export function PassportPublic({ id }: { id: string }) {
           );
         })}
       </section>
+
+      {/* Live data from the battery management system (legitimate interest only) */}
+      {server && (role === "recycle" || role === "repair" ? live && <LiveCard live={live} /> : (
+        <section className="m-fade-up mx-5 mt-4 flex items-center gap-3 rounded-[22px] border border-edge p-4 text-[13px] text-fg-3">
+          <Activity className="size-5 shrink-0" />
+          <span className="flex-1">Live health data from the battery</span>
+          <Lock className="size-4" />
+        </section>
+      ))}
 
       {/* Talking QR */}
       <section className="mt-6 px-5 pb-32">
@@ -232,5 +269,79 @@ export function PassportPublic({ id }: { id: string }) {
         </div>
       </div>
     </Frame>
+  );
+}
+
+const pct = (n?: number) => (n === undefined || Number.isNaN(n) ? "—" : `${Math.round(n * 10) / 10}`);
+
+function Bars({ hist, tone }: { hist: Record<string, number>; tone: string }) {
+  const entries = Object.entries(hist);
+  const max = Math.max(1, ...entries.map(([, v]) => v));
+  return (
+    <div>
+      <div className="flex h-14 items-end gap-[3px]">
+        {entries.map(([k, v], i) => (
+          <div key={k} title={`${k}: ${v}%`} className="m-fade-up flex-1 rounded-t-[3px]" style={{ height: `${Math.max(4, (v / max) * 100)}%`, background: tone, opacity: v ? 1 : 0.18, ["--d" as string]: i }} />
+        ))}
+      </div>
+      <div className="num mt-1 flex justify-between text-[10px] text-fg-3">
+        <span>{entries[0]?.[0].split("..")[0]}</span>
+        <span>{entries.at(-1)?.[0].split("..")[1]}</span>
+      </div>
+    </div>
+  );
+}
+
+function LiveCard({ live }: { live: Live }) {
+  return (
+    <section className="m-card m-fade-up mx-5 mt-4 p-4">
+      <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-charge">
+        <span className="relative flex size-2">
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-charge opacity-60" />
+          <span className="relative inline-flex size-2 rounded-full bg-charge" />
+        </span>
+        Live from the BMS
+      </div>
+      <div className="mt-3 grid grid-cols-3 gap-2">
+        {[
+          ["Health", pct(live.soce), "%"],
+          ["Capacity", pct(live.remainingAh), "Ah"],
+          ["Cycles", live.cycles ?? "—", ""],
+        ].map(([k, v, u]) => (
+          <div key={k as string} className="rounded-2xl bg-ink-2 p-3">
+            <div className="text-[11px] text-fg-3">{k}</div>
+            <div className="num text-[20px] font-semibold leading-tight">
+              {v}
+              <span className="ml-0.5 text-[11px] font-normal text-fg-3">{u}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-4">
+        {live.socHist && (
+          <div>
+            <div className="mb-1.5 flex items-center gap-1.5 text-[11.5px] text-fg-3"><BatteryFull className="size-3.5" /> Charge level</div>
+            <Bars hist={live.socHist} tone="var(--color-charge)" />
+          </div>
+        )}
+        {live.tempHist && (
+          <div>
+            <div className="mb-1.5 flex items-center gap-1.5 text-[11.5px] text-fg-3"><Thermometer className="size-3.5" /> Temperature °C</div>
+            <Bars hist={live.tempHist} tone="var(--color-review)" />
+          </div>
+        )}
+      </div>
+      {live.events.length > 0 && (
+        <div className="mt-4 grid grid-cols-1 gap-1.5">
+          {live.events.slice(0, 3).map((e) => (
+            <div key={e.at + e.event} className="flex items-center gap-2 rounded-xl bg-gap/10 px-3 py-2 text-[12.5px]">
+              <TriangleExclamationPoint className="size-4 shrink-0 text-gap" />
+              <span className="min-w-0 flex-1 truncate">{e.event}</span>
+              <span className="num shrink-0 text-[11px] text-fg-3">{e.at.slice(0, 10)}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }

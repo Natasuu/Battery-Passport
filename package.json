@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "dev:phone": "next dev --experimental-https -H 0.0.0.0",
+    "dev:phone": "scripts/start_demo.sh",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import jsQR from "jsqr";
-import { Camera, CameraOff, ChevronLeft, QrCode, ScanLine, ImageUp } from "lucide-react";
+import { Camera, CameraOff, ChevronLeft, QrCode, ScanLine, ImageUp, RotateCcw } from "lucide-react";
 import { usePassports } from "@/lib/store";
 import { fileToDoc } from "@/lib/ai/client";
 import { cx, Spark } from "./ui";
@@ -21,6 +21,38 @@ declare global {
 
 export const PENDING_KEY = "bp.pendingDocs";
 
+const CONSTRAINTS: MediaStreamConstraints = { video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 } }, audio: false };
+
+/** Plain reason why the camera did not start, so the person knows what to fix. */
+function cameraProblem(e: unknown): string {
+  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia)
+    return `This address is not secure, so the browser hides the camera without asking. Open ${location.origin.replace("http:", "https:")}/m/scan and accept the certificate warning.`;
+  const name = e instanceof DOMException ? e.name : "";
+  if (name === "NotAllowedError" || name === "SecurityError")
+    return "Camera is blocked for this site. Tap the icon left of the address (aA or the lock), allow Camera, then tap Turn on camera.";
+  if (name === "NotFoundError" || name === "OverconstrainedError") return "No camera found on this device.";
+  if (name === "NotReadableError") return "Another app is using the camera. Close it and tap Turn on camera.";
+  return "The camera did not start. Tap Turn on camera, or take a photo instead.";
+}
+
+/** Read a QR code from a still photo (fallback when live video is not possible). */
+async function qrFromImage(file: File): Promise<string | null> {
+  const img = await createImageBitmap(file);
+  if (window.BarcodeDetector) {
+    const codes = await new window.BarcodeDetector({ formats: ["qr_code"] }).detect(img).catch(() => []);
+    if (codes[0]) return codes[0].rawValue;
+  }
+  const scale = Math.min(1, 1200 / Math.max(img.width, img.height));
+  const w = Math.round(img.width * scale);
+  const h = Math.round(img.height * scale);
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext("2d", { willReadFrequently: true })!;
+  ctx.drawImage(img, 0, 0, w, h);
+  return jsQR(ctx.getImageData(0, 0, w, h).data, w, h)?.data ?? null;
+}
+
 export function Scan() {
   const router = useRouter();
   const passports = usePassports();
@@ -28,6 +60,8 @@ export function Scan() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [mode, setMode] = useState<Mode>("qr");
   const [cam, setCam] = useState<CamState>("starting");
+  const [problem, setProblem] = useState("");
+  const [attempt, setAttempt] = useState(0);
   const [hit, setHit] = useState<string | null>(null);
   const [miss, setMiss] = useState(false);
   const modeRef = useRef(mode);
@@ -60,17 +94,26 @@ export function Scan() {
     let last = 0;
     const detector = window.BarcodeDetector ? new window.BarcodeDetector({ formats: ["qr_code"] }) : null;
 
+    // If the browser neither asks nor answers (no prompt shown), offer a tap after a few seconds.
+    const slow = setTimeout(() => {
+      if (stopped || stream) return;
+      setProblem("The browser did not ask for the camera. Tap Turn on camera to ask again.");
+      setCam("blocked");
+    }, 4000);
+
     async function start() {
       try {
         if (!navigator.mediaDevices?.getUserMedia) throw new Error("no camera api");
-        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1280 } }, audio: false });
+        stream = await navigator.mediaDevices.getUserMedia(CONSTRAINTS);
         if (stopped) return stream.getTracks().forEach((t) => t.stop());
         const v = video.current!;
         v.srcObject = stream;
         await v.play();
         setCam("live");
         raf = requestAnimationFrame(tick);
-      } catch {
+      } catch (e) {
+        if (stopped) return;
+        setProblem(cameraProblem(e));
         setCam("blocked");
       }
     }
@@ -103,10 +146,34 @@ export function Scan() {
     start();
     return () => {
       stopped = true;
+      clearTimeout(slow);
       cancelAnimationFrame(raf);
       stream?.getTracks().forEach((t) => t.stop());
     };
-  }, [open]);
+  }, [open, attempt]);
+
+  // Ask again from a tap: some browsers (iPhone especially) only show the prompt after a user gesture.
+  async function retry() {
+    setCam("starting");
+    try {
+      const s = await navigator.mediaDevices.getUserMedia(CONSTRAINTS);
+      s.getTracks().forEach((t) => t.stop());
+    } catch {
+      /* the effect below reports the reason */
+    }
+    setAttempt((a) => a + 1);
+  }
+
+  async function photo(files: FileList | null) {
+    const f = files?.[0];
+    if (!f) return;
+    if (mode === "label") return pick(files);
+    const text = await qrFromImage(f).catch(() => null);
+    if (!text || !open(text)) {
+      setMiss(true);
+      setTimeout(() => setMiss(false), 1600);
+    }
+  }
 
   async function snap() {
     const v = video.current;
@@ -198,7 +265,16 @@ export function Scan() {
               <CameraOff className="size-9" />
             </div>
             <p className="font-tight text-[19px] font-semibold text-white">No camera access</p>
-            <p className="max-w-[260px] text-[13px] text-fg-3">Allow the camera, and on a phone open the HTTPS address.</p>
+            <p className="max-w-[290px] text-[13px] leading-relaxed text-fg-2">{problem}</p>
+            <div className="grid w-full gap-2">
+              <button onClick={retry} className="m-btn m-btn-light w-full">
+                <RotateCcw /> Turn on camera
+              </button>
+              <label className="m-btn m-btn-charge w-full cursor-pointer">
+                <Camera /> {mode === "qr" ? "Photo of the QR code" : "Take a photo"}
+                <input type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => photo(e.target.files)} />
+              </label>
+            </div>
             {published.length > 0 && (
               <div className="mt-2 grid w-full gap-2">
                 {published.map((p) => (
