@@ -5,6 +5,8 @@ import type { Scope, Value } from "./fields";
 
 export type PassportStatus = "draft" | "published";
 
+export type ChaseState = { status: "sent" | "answered" | "not_enough"; subject?: string; body?: string; followUp?: string };
+
 export type Passport = {
   id: string;
   name: string;
@@ -13,6 +15,12 @@ export type Passport = {
   /** Where an AI-prefilled value came from, e.g. "Datasheet p.2". */
   sources: Record<string, string>;
   status: PassportStatus;
+  /** Mobile app: AI-filled values a person has approved. */
+  reviewed?: Record<string, boolean>;
+  /** Mobile app: values from other documents that disagree with the chosen one (the Detective). */
+  conflicts?: Record<string, { value: Value; source: string }[]>;
+  /** Mobile app: supplier chaser state per owner group. */
+  chase?: Record<string, ChaseState>;
   createdAt: string;
   updatedAt: string;
 };
@@ -136,6 +144,23 @@ export function createPassport(name: string, scope: Scope): Passport {
     values: {},
     sources: {},
     status: "draft",
+    createdAt: now,
+    updatedAt: now,
+  };
+  write([p, ...read()]);
+  return p;
+}
+
+/** Create a passport with prefilled values (mobile AI flow). */
+export function createPassportWith(init: Pick<Passport, "name" | "scope"> & Partial<Passport>): Passport {
+  const now = new Date().toISOString();
+  const p: Passport = {
+    values: {},
+    sources: {},
+    status: "draft",
+    ...init,
+    id: "bp-" + Math.random().toString(36).slice(2, 8),
+    name: init.name.trim() || "Untitled battery",
     createdAt: now,
     updatedAt: now,
   };

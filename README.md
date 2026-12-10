@@ -23,6 +23,40 @@ Open http://localhost:3000. What's in it:
 
 Data is stored in the browser (localStorage); there is no backend yet. Context for contributors and AI coding agents is in [CLAUDE.md](CLAUDE.md).
 
+## Mobile pitch app (`/m`, branch `mobile-pitch`)
+
+A phone-first version for the pitch, at http://localhost:3000/m. It uses the "Charge Battery" design sheet (`design/design-sheet.html`) with a Claude-style layer for AI moments (coral sparkle, soft pill buttons). Nata's desktop app above is unchanged.
+
+| Screen | What it shows | AI |
+|---|---|---|
+| Home | Fleet battery (one cell per required field), days to 18 Feb 2027, four actions | |
+| Scan | Camera QR scanner that opens a passport; "Read label" mode takes a photo | Form filling |
+| Create | Photo, PDF or 3 sample documents; Claude fills the passport and the battery charges | Form filling, Detective |
+| Passport | Battery, gaps by owner, AI drafts to approve, conflicts, publish + QR | Junior mentor, Supplier chaser |
+| Public passport | Firefighter / recycler / owner / repair views, "Ask the battery" chat with voice | Talking QR |
+| Need one? / Find | Three-tap scope check; catalogue of 15 sample batteries | |
+
+### AI key
+
+The AI features call Claude (`claude-haiku-5-5` by default) from server routes in `src/app/api/ai/`. The key never reaches the browser.
+
+```bash
+cp .env.example .env.local   # then paste your key into .env.local
+npm run dev                  # restart after changing .env.local
+```
+
+`.env.local` is ignored by git. Without a key the app runs in **demo mode** (canned answers, "AI demo" chip in the corner), so the pitch still works offline. Set `AI_MODEL` in `.env.local` to try another model.
+
+### On a phone
+
+Phones only allow the camera on HTTPS, so start the server with a self-signed certificate:
+
+```bash
+npm run dev:phone
+```
+
+Then open `https://<your-laptop-ip>:3000/m` on the phone (same Wi-Fi) and accept the certificate warning. Desktop browsers can use `http://localhost:3000/m`.
+
 ## Battery passport readiness: proof of concept
 
 A seven-step pipeline that checks how ready a battery's own documents are for the EU battery passport
