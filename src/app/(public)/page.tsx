@@ -42,7 +42,7 @@ export default function LandingPage() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             aria-label="Passport ID, model or battery name"
-            placeholder="Type a passport ID, model or battery name"
+            placeholder="Passport ID, model or name"
             className="h-11 min-w-0 sm:flex-1 rounded-lg border border-am-200 bg-white px-3 text-[14px] outline-none placeholder:text-am-400 focus:border-am-400 focus:ring-2 focus:ring-am-200"
           />
           <div className="flex gap-2">

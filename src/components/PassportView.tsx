@@ -236,7 +236,7 @@ function Kpi({ k, v }: { k: string; v: string }) {
   return (
     <div className="bg-white px-4 py-3">
       <dt className="text-[11.5px] text-am-500">{k}</dt>
-      <dd className="mt-0.5 truncate font-display text-[16px] font-semibold text-am-950">{v}</dd>
+      <dd className="mt-0.5 break-words font-display text-[16px] font-semibold text-am-950">{v}</dd>
     </div>
   );
 }
