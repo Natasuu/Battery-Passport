@@ -9,14 +9,12 @@ import {
   Layers,
   ListChecks,
   Search,
-  Star,
   Inbox,
   Settings,
   HelpCircle,
   ChevronsUpDown,
   CalendarClock,
   RotateCcw,
-  Store,
 } from "lucide-react";
 import { cx, Soon } from "./ui";
 import { daysUntilDeadline } from "@/lib/scope";
@@ -32,10 +30,6 @@ const PRIMARY: NavItem[] = [
   { href: "/seller", label: "Home", icon: Home },
   { href: "/passports", label: "Passports", icon: Layers },
   { href: "/check", label: "Do I need a passport?", icon: ListChecks },
-];
-const BUYING: NavItem[] = [
-  { href: "/find", label: "Find batteries", icon: Store },
-  { href: "#", label: "Watchlist", icon: Star, soon: true },
 ];
 const INBOX: NavItem[] = [{ href: "#", label: "Data requests", icon: Inbox, soon: true, count: 2 }];
 
@@ -87,12 +81,6 @@ function SideNav() {
           <NavLink key={i.label} item={i} active={isActive(i.href)} />
         ))}
       </nav>
-      <div className="mb-1 mt-6 px-2 text-[11.5px] font-medium text-am-400">Buying</div>
-      <nav className="space-y-0.5">
-        {BUYING.map((i) => (
-          <NavLink key={i.label} item={i} active={i.href !== "#" && isActive(i.href)} />
-        ))}
-      </nav>
     </>
   );
 }
@@ -105,12 +93,6 @@ function StaticNav() {
           <NavLink key={i.label} item={i} active={false} />
         ))}
       </nav>
-      <div className="mb-1 mt-6 px-2 text-[11.5px] font-medium text-am-400">Buying</div>
-      <nav className="space-y-0.5">
-        {BUYING.map((i) => (
-          <NavLink key={i.label} item={i} active={false} />
-        ))}
-      </nav>
     </>
   );
 }
@@ -119,7 +101,6 @@ const MOBILE: { href: string; label: string }[] = [
   { href: "/seller", label: "Home" },
   { href: "/passports", label: "Passports" },
   { href: "/check", label: "Do I need one?" },
-  { href: "/find", label: "Find batteries" },
 ];
 
 /** Sidebar is hidden below md, so small screens get a scrollable tab row. */

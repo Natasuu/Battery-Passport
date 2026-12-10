@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { FilePlus2 } from "lucide-react";
 import type { Passport } from "@/lib/store";
 import { readiness } from "@/lib/fields";
@@ -12,6 +13,7 @@ function fmt(iso: string) {
 }
 
 export function PassportTable({ passports }: { passports: Passport[] }) {
+  const router = useRouter();
   if (!passports.length)
     return (
       <EmptyState
@@ -33,15 +35,17 @@ export function PassportTable({ passports }: { passports: Passport[] }) {
             <th className="px-4 py-2.5 font-medium">Category</th>
             <th className="px-4 py-2.5 font-medium">Status</th>
             <th className="w-44 px-4 py-2.5 font-medium">Readiness</th>
+            <th className="px-4 py-2.5 font-medium">Missing</th>
             <th className="px-4 py-2.5 text-right font-medium">Updated</th>
           </tr>
         </thead>
         <tbody>
           {passports.map((p) => {
             const r = readiness(p.scope, p.values);
-            const href = p.status === "published" ? `/passport/${p.id}` : `/passports/${p.id}/edit`;
+            const href = p.status === "published" ? `/passport/${p.id}` : `/passport/${p.id}?preview=1`;
+            const gaps = r.missing.length;
             return (
-              <tr key={p.id} className="border-b border-am-100 last:border-0 hover:bg-am-50 focus-within:bg-am-50">
+              <tr key={p.id} onClick={() => router.push(href)} className="cursor-pointer border-b border-am-100 last:border-0 hover:bg-am-50 focus-within:bg-am-50">
                 <td className="px-4 py-3">
                   <Link href={href} className="font-medium text-am-950 hover:underline">
                     {p.name}
@@ -57,6 +61,19 @@ export function PassportTable({ passports }: { passports: Passport[] }) {
                     <Progress pct={r.pct} className="flex-1" />
                     <span className="w-9 text-right tabular-nums text-am-600">{r.pct}%</span>
                   </div>
+                </td>
+                <td className="px-4 py-3">
+                  {gaps === 0 ? (
+                    <span className="text-[12.5px] text-am-400">Complete</span>
+                  ) : (
+                    <Link
+                      href={`/passports/${p.id}/edit`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1.5 rounded-md bg-warn-soft px-2 py-0.5 text-[12px] font-medium text-warn hover:brightness-95"
+                    >
+                      {gaps} {gaps === 1 ? "field" : "fields"} to add
+                    </Link>
+                  )}
                 </td>
                 <td className="px-4 py-3 text-right text-am-500 tabular-nums" suppressHydrationWarning>
                   {fmt(p.updatedAt)}
