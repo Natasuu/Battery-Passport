@@ -1,0 +1,168 @@
+{
+  "header": {
+    "dppSchemaVersion": "BatteryPass-Ready Data Attribute Longlist v3.0 (simplified PoC structure)",
+    "dppStatus": "draft",
+    "granularity": "item",
+    "lastUpdate": "2026-12-10T13:21:32+00:00",
+    "digitalProductPassportId": "urn:uuid:32cc2f52-9755-5e9e-8774-9cd361971ece",
+    "uniqueProductIdentifier": "EBW-P77-26110042",
+    "batteryStatus": "original"
+  },
+  "fields": {
+    "uniqueProductIdentifier": {
+      "value": "EBW-P77-26110042",
+      "unit": ""
+    },
+    "modelIdentifier": {
+      "value": "EBW-P77",
+      "unit": ""
+    },
+    "manufacturerPostalAddress": {
+      "value": "Example Battery Works GmbH (fictional company), Musterstrasse 12, 86150 Augsburg, Germany",
+      "unit": ""
+    },
+    "manufacturingPlace": {
+      "value": "Plant 2, Augsburg, Germany",
+      "unit": ""
+    },
+    "manufacturingDate": {
+      "value": "2026-11",
+      "unit": ""
+    },
+    "commercialWarrantyPeriod": {
+      "value": 96.0,
+      "unit": "months"
+    },
+    "batteryCategory": {
+      "value": "Electric vehicle (EV) battery",
+      "unit": ""
+    },
+    "batteryWeight": {
+      "value": 412.0,
+      "unit": "kg"
+    },
+    "separateCollectionSymbol": {
+      "value": true,
+      "unit": ""
+    },
+    "chemicalSymbol": {
+      "value": "no chemical symbols for Pb or Cd are required",
+      "unit": ""
+    },
+    "extinguishingAgent": {
+      "value": "large amounts of water for cooling; for small fires CO2 or ABC dry powder.",
+      "unit": ""
+    },
+    "batteryLabelSymbolMeaning": {
+      "value": "the crossed-out wheeled bin is the separate collection symbol; the battery must not be disposed of with household waste. The label also shows capacity, chemistry and the QR code that opens the battery passport.",
+      "unit": ""
+    },
+    "euDeclarationOfConformity": {
+      "value": {
+        "document": "eu-declaration-of-conformity.pdf",
+        "version": null,
+        "date": "2026-10-15"
+      },
+      "unit": ""
+    },
+    "batteryChemistry": {
+      "value": "NMC811 cathode / graphite anode (lithium-ion)",
+      "unit": ""
+    },
+    "hazardousSubstances": {
+      "value": "lithium hexafluorophosphate (H302, H314, H372); lithium nickel manganese cobalt oxide (H317, H350i, H372).",
+      "unit": ""
+    },
+    "wasteBatterySafetyInstructions": {
+      "value": "damaged waste batteries must be stored separately, insulated and transported as dangerous goods (UN 3480).",
+      "unit": ""
+    },
+    "endUserRoleinWastePrevention": {
+      "value": "operate the battery within the specified temperature range and use authorised service partners to extend its life.",
+      "unit": ""
+    },
+    "endUserRoleInSeparateCollection": {
+      "value": "return the waste battery to an authorised dealer or collection point; collection points are listed at example.com/takeback.",
+      "unit": ""
+    },
+    "takeBackCollectionPoints": {
+      "value": "waste batteries are taken back free of charge, checked for repurposing as stationary storage, and otherwise recycled by a certified treatment facility.",
+      "unit": ""
+    },
+    "ratedCapacity": {
+      "value": 210.0,
+      "unit": "Ah"
+    },
+    "certifiedUsableBatteryEnergy": {
+      "value": 77.7,
+      "unit": "kWh"
+    },
+    "minimalVoltage": {
+      "value": 300.0,
+      "unit": "V"
+    },
+    "maximumVoltage": {
+      "value": 420.0,
+      "unit": "V"
+    },
+    "nominalVoltage": {
+      "value": 370.0,
+      "unit": "V"
+    },
+    "originalPowerCapability": {
+      "value": 250000.0,
+      "unit": "W"
+    },
+    "powerLimit": {
+      "value": 270000.0,
+      "unit": "W"
+    },
+    "initialRoundTripEnergyEfficiency": {
+      "value": 95.5,
+      "unit": "%"
+    },
+    "roundTripEfficiencyAtHalfCycleLife": {
+      "value": 93.0,
+      "unit": "%"
+    },
+    "internalPackResistance": {
+      "value": 0.072,
+      "unit": "Ohm"
+    },
+    "expectedLifetimeCycles": {
+      "value": 3000.0,
+      "unit": "cycles"
+    },
+    "cycleLifeReferenceTest": {
+      "value": "IEC 62660-1",
+      "unit": ""
+    },
+    "cycleLifeChargeCRate": {
+      "value": 0.33,
+      "unit": "1/h"
+    },
+    "capacityExhaustionThreshold": {
+      "value": 70.0,
+      "unit": "%"
+    },
+    "notInUseTemperatureRange": {
+      "value": {
+        "min": -20.0,
+        "max": 45.0
+      },
+      "unit": "°C"
+    },
+    "criticalRawMaterials": {
+      "value": [
+        "bauxite, alumina and aluminium",
+        "cobalt",
+        "copper",
+        "lithium",
+        "manganese",
+        "natural graphite",
+        "nickel (battery grade)"
+      ],
+      "unit": ""
+    }
+  }
+}

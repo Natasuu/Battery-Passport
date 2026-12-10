@@ -1,0 +1,32 @@
+{
+  "_note": "Hand-made 'correct answer' for the FICTIONAL EBW-P77 pack, written from the current documents (datasheet v3.0 etc.). Used only to measure extraction accuracy.",
+  "fields": {
+    "6": "EBW-P77-26110042",
+    "10": "EBW-P77",
+    "13": "Augsburg",
+    "14": "2026-11",
+    "15": 96,
+    "16": "Electric vehicle",
+    "17": 412,
+    "19": true,
+    "22": "large amounts of water",
+    "35": "NMC811",
+    "51": 210,
+    "54": 77.7,
+    "58": 300,
+    "59": 420,
+    "60": 370,
+    "61": 250000,
+    "64": 270000,
+    "65": 95.5,
+    "66": 93.0,
+    "70": 0.072,
+    "71": 0.072,
+    "74": 10,
+    "75": 3000,
+    "77": "IEC 62660-1",
+    "78": 0.33,
+    "79": 70,
+    "81": {"min": -20.0, "max": 45.0}
+  }
+}

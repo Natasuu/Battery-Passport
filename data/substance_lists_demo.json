@@ -1,0 +1,19 @@
+{
+  "_note": "Small demo lists. For a pilot replace them with the full EU critical raw materials list (Regulation (EU) 2024/1252, Annex II) and the current ECHA Candidate List download.",
+  "critical_raw_materials_subset": {
+    "lithium": ["lithium"],
+    "cobalt": ["cobalt"],
+    "nickel (battery grade)": ["nickel"],
+    "manganese": ["manganese"],
+    "natural graphite": ["graphite"],
+    "copper": ["copper"],
+    "bauxite, alumina and aluminium": ["aluminium", "aluminum"],
+    "phosphate rock / phosphorus": ["phosphate rock", "phosphorus"]
+  },
+  "elements_for_conditions": {
+    "nickel": ["nickel"], "cobalt": ["cobalt"], "lithium": ["lithium"], "lead": ["lead", "plumbum"]
+  },
+  "candidate_list_sample": [
+    {"cas": "110-71-4", "name": "1,2-dimethoxyethane (EGDME)"}
+  ]
+}

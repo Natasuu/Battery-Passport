@@ -1,0 +1,21 @@
+{
+  "critical_raw_materials": [
+    "bauxite, alumina and aluminium",
+    "cobalt",
+    "copper",
+    "lithium",
+    "manganese",
+    "natural graphite",
+    "nickel (battery grade)"
+  ],
+  "critical_raw_materials_note": "graphite counts only if natural graphite - confirm with the supplier",
+  "element_flags": {
+    "nickel": true,
+    "cobalt": true,
+    "lithium": true,
+    "lead": false
+  },
+  "candidate_list_hits": [],
+  "pb_cd_symbols_needed": false,
+  "ingredients_checked": 7
+}

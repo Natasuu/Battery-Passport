@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "@fontsource/inclusive-sans/400.css";
+@import "@fontsource/inclusive-sans/400-italic.css";
+@import "@fontsource-variable/geologica/index.css";
+
+/* Amethyst Smoke palette (primary) */
+@theme {
+  --color-am-50: #fafafa;
+  --color-am-100: #f5f3f6;
+  --color-am-200: #e6e2e9;
+  --color-am-300: #d6d2da;
+  --color-am-400: #9a8ea4;
+  --color-am-500: #766c7f;
+  --color-am-600: #574d60;
+  --color-am-700: #433b4a;
+  --color-am-800: #29252c;
+  --color-am-900: #1a161d;
+  --color-am-950: #0a080c;
+
+  --color-ok: #1f804d;
+  --color-ok-soft: #e8f5ee;
+  --color-warn: #a86512;
+  --color-warn-soft: #fdf3e3;
+  --color-bad: #bf2e2e;
+  --color-bad-soft: #fcecec;
+
+  --font-sans: "Inclusive Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Geologica Variable", "Inclusive Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background: var(--color-am-50);
+  color: var(--color-am-900);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--color-am-300);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-am-500);
+  outline-offset: 2px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, var(--color-am-100) 0%, var(--color-am-200) 50%, var(--color-am-100) 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+  }
+}

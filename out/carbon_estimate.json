@@ -1,0 +1,56 @@
+{
+  "status": "DEMO - placeholder factors, not a carbon footprint",
+  "total_kg_co2e": 4858,
+  "kg_co2e_per_kwh": 62.5,
+  "stage_shares_percent": {
+    "raw_material_acquisition_and_pre_processing": 89.1,
+    "main_product_production": 8.0,
+    "distribution": 1.0,
+    "end_of_life_and_recycling": 1.9
+  },
+  "bill_of_materials": [
+    {
+      "component": "12 modules (cells)",
+      "material": "battery cells (NMC/graphite)",
+      "mass_kg": "290",
+      "kg_co2e": 3480.0,
+      "factor_source": "DEMO_PLACEHOLDER - replace with an ÖKOBAUDAT / EU Environmental Footprint dataset"
+    },
+    {
+      "component": "housing and cover",
+      "material": "aluminium",
+      "mass_kg": "60",
+      "kg_co2e": 540.0,
+      "factor_source": "DEMO_PLACEHOLDER - replace with an ÖKOBAUDAT / EU Environmental Footprint dataset"
+    },
+    {
+      "component": "frame and fasteners",
+      "material": "steel",
+      "mass_kg": "25",
+      "kg_co2e": 50.0,
+      "factor_source": "DEMO_PLACEHOLDER - replace with an ÖKOBAUDAT / EU Environmental Footprint dataset"
+    },
+    {
+      "component": "busbars and cables",
+      "material": "copper",
+      "mass_kg": "12",
+      "kg_co2e": 48.0,
+      "factor_source": "DEMO_PLACEHOLDER - replace with an ÖKOBAUDAT / EU Environmental Footprint dataset"
+    },
+    {
+      "component": "battery management system",
+      "material": "electronics",
+      "mass_kg": "5",
+      "kg_co2e": 150.0,
+      "factor_source": "DEMO_PLACEHOLDER - replace with an ÖKOBAUDAT / EU Environmental Footprint dataset"
+    },
+    {
+      "component": "seals cooling plates and other",
+      "material": "plastics and other",
+      "mass_kg": "20",
+      "kg_co2e": 60.0,
+      "factor_source": "DEMO_PLACEHOLDER - replace with an ÖKOBAUDAT / EU Environmental Footprint dataset"
+    }
+  ],
+  "note": "Not the declared value under Regulation (EU) 2023/1542; needs a verified study."
+}
