@@ -38,7 +38,9 @@ function show(f: Field, v: Value) {
 export function PassportView({ id }: { id: string }) {
   const local = usePassport(id);
   const sync = useSyncState();
-  const [viewer, setViewer] = useState<Viewer>("public");
+  const params = useSearchParams();
+  const asParam = params.get("as");
+  const [viewer, setViewer] = useState<Viewer>(VIEWERS.some((v) => v.id === asParam) ? (asParam as Viewer) : "public");
   const url = useClientValue(() => `${window.location.origin}/passport/${encodeURIComponent(id)}`, "");
 
   // The server filters fields by role, so a viewer only receives what it may see.
@@ -59,7 +61,7 @@ export function PassportView({ id }: { id: string }) {
   const server = loading ? null : result?.data ?? null;
   // Without a server copy, this browser's own copy is shown only to the owner, in the editor's
   // preview (?preview=1), or when the server can't be reached. Everyone else gets "not found".
-  const preview = useSearchParams().has("preview");
+  const preview = params.has("preview");
   const offline = !loading && !!result?.offline;
   const p = server ?? (preview || viewer === "owner" || offline ? local : undefined);
 

@@ -8,7 +8,7 @@ import { Star, MessageSquarePlus } from "lucide-react";
 import { SAMPLE_BATTERIES } from "@/lib/samples";
 import { CATEGORY_INFO } from "@/lib/scope";
 import type { Category } from "@/lib/fields";
-import { Badge, Card, PageHeader, Progress, Soon, cx } from "@/components/ui";
+import { Badge, Card, EmptyState, PageHeader, Progress, Soon, TableWrap, cx } from "@/components/ui";
 
 const FILTERS: (Category | "All")[] = ["All", "EV", "LMT", "Industrial"];
 
@@ -27,20 +27,24 @@ export default function FindPage() {
         Sample batteries from fictional suppliers. In the full product, buyers filter, compare and request missing data here.
       </PageHeader>
 
-      <div className="mb-4 flex items-center gap-2">
+      <div className="mb-4 flex flex-wrap items-center gap-2">
         {FILTERS.map((x) => (
           <button
             key={x}
             onClick={() => setF(x)}
-            className={cx("h-8 rounded-full border px-3 text-[13px]", f === x ? "border-am-800 bg-am-900 text-white" : "border-am-200 bg-white text-am-700 hover:border-am-300")}
+            className={cx("h-8 rounded-full border px-3 text-[13px] transition-colors", f === x ? "border-am-800 bg-am-900 text-white" : "border-am-200 bg-white text-am-700 hover:border-am-300")}
           >
             {x === "All" ? "All" : CATEGORY_INFO[x].short}
           </button>
         ))}
-        <span className="ml-auto text-[12.5px] text-am-500">{rows.length + liveRows.length} batteries</span>
+        <span className="ml-auto text-[12.5px] tabular-nums text-am-500">{rows.length + liveRows.length} batteries</span>
       </div>
 
+      {rows.length + liveRows.length === 0 ? (
+        <EmptyState title="No batteries in this category yet">Try another filter. Suppliers appear here once they publish a passport.</EmptyState>
+      ) : (
       <Card className="overflow-hidden">
+        <TableWrap>
         <table className="w-full text-left text-[13px]">
           <thead>
             <tr className="border-b border-am-100 text-[11.5px] text-am-500">
@@ -98,10 +102,10 @@ export default function FindPage() {
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex items-center justify-end gap-1 text-am-400">
-                    <span title="Request missing data (planned)" className="grid size-7 place-items-center rounded-md">
+                    <span role="img" aria-label="Request missing data (planned)" title="Request missing data (planned)" className="grid size-7 place-items-center rounded-md">
                       <MessageSquarePlus className="size-4" strokeWidth={1.75} />
                     </span>
-                    <span title="Add to watchlist (planned)" className="grid size-7 place-items-center rounded-md">
+                    <span role="img" aria-label="Add to watchlist (planned)" title="Add to watchlist (planned)" className="grid size-7 place-items-center rounded-md">
                       <Star className="size-4" strokeWidth={1.75} />
                     </span>
                   </div>
@@ -110,7 +114,9 @@ export default function FindPage() {
             ))}
           </tbody>
         </table>
+        </TableWrap>
       </Card>
+      )}
       <p className="mt-3 flex items-center gap-2 text-[12px] text-am-400">
         Requesting data, watchlist and compare are planned <Soon />
       </p>
