@@ -1,0 +1,31 @@
+{
+  "_note": "Who sees what follows Art. 77(2) and Annex XIII of Regulation (EU) 2023/1542. The implementing act naming exactly who has legitimate interest is still pending, so roles are configuration, not code. Replace the demo keys before any real use; point DPP_ROLES_FILE at another file to swap this one.",
+  "roles": {
+    "public": {
+      "sees": ["public"],
+      "can": []
+    },
+    "legitimate_interest": {
+      "description": "Repairers, remanufacturers, second-life operators, recyclers, purchasers of an individual battery",
+      "sees": ["public", "legitimate_interest"],
+      "can": ["view_telemetry"]
+    },
+    "authorities": {
+      "description": "Notified bodies, market surveillance authorities, the European Commission",
+      "sees": ["public", "legitimate_interest", "authorities"],
+      "can": ["view_telemetry", "view_history"]
+    },
+    "owner": {
+      "description": "Responsible economic operator (EU importer / OEM) or the supplier it authorises",
+      "sees": ["public", "legitimate_interest", "authorities"],
+      "can": ["view_telemetry", "view_history", "edit", "create", "upload", "publish", "post_telemetry",
+              "answer_requests"]
+    }
+  },
+  "demo_api_keys": {
+    "demo-recycler": "legitimate_interest",
+    "demo-authority": "authorities",
+    "demo-owner": "owner",
+    "demo-manufacturer": "owner"
+  }
+}

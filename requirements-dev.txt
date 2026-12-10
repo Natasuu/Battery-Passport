@@ -1,0 +1,2 @@
+playwright>=1.45   # only for scripts/record_demo.py (demo video and screenshots)
+imageio-ffmpeg>=0.5   # converts the demo video to MP4

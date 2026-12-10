@@ -26,6 +26,8 @@ UNIT_FACTORS = {  # source unit -> (target unit, factor)
     "kg": ("kg", 1.0), "g": ("kg", 0.001), "ah": ("Ah", 1.0), "mah": ("Ah", 0.001),
     "v": ("V", 1.0), "kwh": ("kWh", 1.0), "%": ("%", 1.0), "c": ("1/h", 1.0),
     "years": ("years", 1.0), "cycles": ("cycles", 1.0),
+    # spellings seen in real documents (Greek ohm sign, other languages)
+    "mω": ("Ohm", 0.001), "ω": ("Ohm", 1.0), "year": ("years", 1.0), "år": ("years", 1.0), "jahre": ("years", 1.0),
 }
 NUM = r"(-?[\d.,]+)\s*(kW|W|mOhm|Ohm|kg|g|Ah|mAh|V|kWh|%|C|years|cycles)(?!\w)"
 FIELDS = {
@@ -75,13 +77,23 @@ REVIEW_KINDS = {"prose", "docref", "composition", "bool"}  # drafted by AI, an e
 
 
 def to_number(text):
-    return float(text.replace(",", ""))
+    """'1,234.5' -> 1234.5, '409,6' -> 409.6 (decimal comma), '≥ 95' -> 95.0."""
+    m = re.search(r"-?\d[\d.,\s]*", str(text).replace("\u2212", "-"))
+    if not m:
+        raise ValueError(f"no number in {text!r}")
+    s = re.sub(r"\s", "", m.group(0)).rstrip(".,")
+    if "," in s and "." in s:                      # the later separator is the decimal one
+        s = s.replace(",", "") if s.rfind(".") > s.rfind(",") else s.replace(".", "").replace(",", ".")
+    elif "," in s:
+        head, _, tail = s.rpartition(",")
+        s = s.replace(",", "") if len(tail) == 3 and s.count(",") >= 1 and len(head.replace(",", "")) <= 3 * s.count(",") else s.replace(",", ".")
+    return float(s)
 
 
 def normalise(value, unit, attr_id):
     target, factor = UNIT_FACTORS.get(unit.lower(), (unit, 1.0))
     v = round(value * factor, 6)
-    if attr_id == 15 and unit.lower() == "years":   # warranty is stored in months
+    if attr_id == 15 and target == "years":          # warranty is stored in months
         return v * 12, "months"
     return v, target
 

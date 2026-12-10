@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Python side of the repo: virtual env and the API's static files
+    ".venv/**",
+    "api/static/**",
   ]),
 ]);
 

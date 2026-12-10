@@ -3,7 +3,7 @@
     "dppSchemaVersion": "BatteryPass-Ready Data Attribute Longlist v3.0 (simplified PoC structure)",
     "dppStatus": "draft",
     "granularity": "item",
-    "lastUpdate": "2026-12-10T11:11:01+00:00",
+    "lastUpdate": "2026-12-10T13:21:32+00:00",
     "digitalProductPassportId": "urn:uuid:32cc2f52-9755-5e9e-8774-9cd361971ece",
     "uniqueProductIdentifier": "EBW-P77-26110042",
     "batteryStatus": "original"
@@ -93,7 +93,7 @@
       "value": 210.0,
       "unit": "Ah"
     },
-    "attribute54": {
+    "certifiedUsableBatteryEnergy": {
       "value": 77.7,
       "unit": "kWh"
     },

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b4f63">
+<title>Battery Passport</title>
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <a href="/" class="brand" data-link><span class="logo" aria-hidden="true"></span>Battery Passport</a>
+  <nav>
+    <a href="/app/catalogue" data-link>Catalogue</a>
+    <a href="/app/scan" data-link>Scan</a>
+    <a href="/app/provider" data-link>Provider</a>
+  </nav>
+  <label class="role">
+    <span>View as</span>
+    <select id="role" aria-label="View as role (demo sign-in)">
+      <option value="public">Public</option>
+      <option value="legitimate_interest">Recycler / repairer</option>
+      <option value="authorities">Authority</option>
+      <option value="owner">Owner</option>
+    </select>
+  </label>
+</header>
+<main id="view" tabindex="-1"><p class="muted pad">Loading…</p></main>
+<footer class="foot">Hackathon demo · fictional batteries · rules from BatteryPass-Ready Longlist v3.0 ·
+  not a certified passport service</footer>
+<noscript><p class="pad">This app needs JavaScript. The API is at <a href="/docs">/docs</a>.</p></noscript>
+<script src="/static/vendor/jsQR.js" defer></script>
+<script src="/static/app.js" defer></script>
+</body>
+</html>

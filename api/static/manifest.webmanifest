@@ -1,0 +1,9 @@
+{
+  "name": "Battery Passport",
+  "short_name": "Passport",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f8fa",
+  "theme_color": "#0b4f63",
+  "icons": [{ "src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
