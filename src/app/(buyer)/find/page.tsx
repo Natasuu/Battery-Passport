@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { loadPassports } from "@/lib/passportDb";
 import type { Passport } from "@/lib/store";
@@ -13,6 +14,7 @@ import { Badge, Card, EmptyState, PageHeader, Progress, Soon, TableWrap, cx } fr
 const FILTERS: (Category | "All")[] = ["All", "EV", "LMT", "Industrial"];
 
 export default function FindPage() {
+  const router = useRouter();
   const [f, setF] = useState<Category | "All">("All");
   const rows = SAMPLE_BATTERIES.filter((b) => b.needsPassport && (f === "All" || b.category === f));
   // Published passports from the database, as the public sees them.
@@ -58,7 +60,8 @@ export default function FindPage() {
           </li>
         ))}
         {rows.map((b) => (
-          <li key={b.id} className="rounded-xl border border-am-200 bg-white p-4">
+          <li key={b.id}>
+          <Link href={`/find/${b.id}`} className="block rounded-xl border border-am-200 bg-white p-4 active:bg-am-50">
             <div className="font-medium text-am-950">{b.name}</div>
             <div className="text-[12px] text-am-500">
               {b.supplier} · {b.country} · {b.usedIn}
@@ -71,6 +74,7 @@ export default function FindPage() {
               <Progress pct={b.readiness} className="flex-1" />
               <span className="w-9 text-right text-[12.5px] tabular-nums text-am-600">{b.readiness}%</span>
             </div>
+          </Link>
           </li>
         ))}
       </ul>
@@ -111,9 +115,11 @@ export default function FindPage() {
               </tr>
             ))}
             {rows.map((b) => (
-              <tr key={b.id} className="border-b border-am-100 last:border-0 hover:bg-am-50">
+              <tr key={b.id} onClick={() => router.push(`/find/${b.id}`)} className="cursor-pointer border-b border-am-100 last:border-0 hover:bg-am-50 focus-within:bg-am-50">
                 <td className="px-4 py-3">
-                  <div className="font-medium text-am-950">{b.name}</div>
+                  <Link href={`/find/${b.id}`} className="font-medium text-am-950 hover:underline">
+                    {b.name}
+                  </Link>
                   <div className="text-[11.5px] text-am-500">
                     {b.id} · {b.usedIn}
                   </div>
