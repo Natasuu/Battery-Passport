@@ -52,6 +52,8 @@ Demo path: Home → Create a passport → LMT, 2.7 kg, sealed → name it → Us
 
 ## Design system
 
+**Nata's direction is the one to follow.** `design/design-sheet.html` ("Charge Battery", green accent, dark mode) is an earlier exploration from a teammate and is not the direction for the app. Don't copy its colours, name or dark mode.
+
 - Feel: clean and sleek, like Attio and Stripe. Light UI, thin borders, small type (13–14 px), dense tables, dark primary buttons.
 - Fonts: **Inclusive Sans** for body, **Geologica** for headings (self-hosted via `@fontsource`, imported in `globals.css`; don't switch to `next/font/google`).
 - Colour: **Amethyst Smoke** palette as Tailwind tokens `am-50` … `am-950` in `globals.css` (`#fafafa, #f5f3f6, #e6e2e9, #d6d2da, #9a8ea4, #766c7f, #574d60, #433b4a, #29252c, #1a161d, #0a080c`). Status colours: `ok`, `warn`, `bad` (+ `-soft`).
