@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battery Passport · Design Sheet v0.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+/* =====================================================================
+   DESIGN TOKENS  (copy this block into the app)
+   ===================================================================== */
+:root, [data-theme="dark"] {
+  /* Surfaces: graphite, never pure black */
+  --bg:        #0B0D10;
+  --surface-1: #14171C;
+  --surface-2: #1C2027;
+  --surface-3: #252A33;
+  --line:      #2A2F38;
+  --line-strong:#3A414D;
+
+  /* Text */
+  --text-1: #F2F4F7;   /* 17.4:1 on bg */
+  --text-2: #A3ABB8;   /*  8.3:1 on bg */
+  --text-3: #7D8592;   /*  5.1:1 on bg, labels only */
+
+  /* Brand */
+  --charge:   #34E39A; /* the one accent: energy, filled, done */
+  --charge-ink:#04120C;/* text on charge */
+  --volt:     #4C7DFF; /* interactive: links, focus, primary actions */
+
+  /* Field status (each status = colour + icon, never colour alone) */
+  --st-extracted: #34E39A;  /* filled from a document */
+  --st-system:    #8A94A6;  /* set by our software */
+  --st-review:    #FFB547;  /* AI draft, human must approve */
+  --st-live:      #4C7DFF;  /* comes from the BMS later */
+  --st-estimate:  #5AD1E6;  /* calculated, not declared */
+  --st-missing:   #FF3D7F;  /* gap: someone must supply it */
+  --st-conflict:  #A57BFF;  /* documents disagree (Detective) */
+
+  /* Access levels (Art. 77 / Annex XIII) */
+  --acc-public:     #34E39A;
+  --acc-legit:      #FFB547;
+  --acc-authority:  #FF3D7F;
+
+  /* Shape */
+  --r-xs: 4px; --r-sm: 8px; --r-md: 12px; --r-lg: 20px; --r-pill: 999px;
+  --shadow-1: 0 1px 0 rgba(255,255,255,.04) inset, 0 8px 24px rgba(0,0,0,.35);
+  --glow-charge: 0 0 24px rgba(52,227,154,.35);
+
+  /* Space: 4 pt grid */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+
+  /* Type */
+  --font-display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --font-body:    "Inter", system-ui, sans-serif;
+  --font-data:    "JetBrains Mono", ui-monospace, monospace;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+  --ease-charge: cubic-bezier(.65,0,.35,1);
+  --dur-fast: 150ms; --dur-base: 240ms; --dur-slow: 600ms;
+}
+[data-theme="light"] {
+  --bg: #F6F7F9; --surface-1: #FFFFFF; --surface-2: #F0F2F5; --surface-3: #E4E7EC;
+  --line: #E1E4EA; --line-strong: #C9CED7;
+  --text-1: #0B0D10; --text-2: #3F4754; --text-3: #5D6573;
+  --charge: #12B76A; --charge-ink: #FFFFFF; --volt: #2F5FE8;
+  --st-extracted: #12B76A; --st-system: #7A8496; --st-review: #E59A1A; --st-live: #2F5FE8;
+  --st-estimate: #1AA3BF; --st-missing: #E3165E; --st-conflict: #7C4DFF;
+  --acc-public: #12B76A; --acc-legit: #E59A1A; --acc-authority: #E3165E;
+  --shadow-1: 0 1px 2px rgba(16,24,40,.06), 0 8px 24px rgba(16,24,40,.06);
+  --glow-charge: 0 0 0 rgba(0,0,0,0);
+}
+
+/* =====================================================================
+   SHEET LAYOUT (only for this document)
+   ===================================================================== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text-1);font:400 16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased;transition:background var(--dur-base),color var(--dur-base)}
+a{color:var(--volt)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--s-5)}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:var(--s-5);height:60px}
+.logo{display:flex;align-items:center;gap:10px;font:600 15px var(--font-display);letter-spacing:.02em}
+nav{display:flex;gap:var(--s-4);margin-left:auto;overflow-x:auto}
+nav a{color:var(--text-2);text-decoration:none;font-size:13px;white-space:nowrap}
+nav a:hover{color:var(--text-1)}
+section{padding:var(--s-8) 0;border-bottom:1px solid var(--line)}
+.eyebrow{font:500 12px var(--font-data);letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);margin:0 0 var(--s-3)}
+h1,h2,h3{font-family:var(--font-display);margin:0;letter-spacing:-.02em}
+h2{font-size:36px;font-weight:600;margin-bottom:var(--s-3)}
+h3{font-size:20px;font-weight:600;margin-bottom:var(--s-2)}
+.lead{color:var(--text-2);max-width:68ch;margin:0 0 var(--s-6)}
+.grid{display:grid;gap:var(--s-4)}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--surface-1);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-5);box-shadow:var(--shadow-1)}
+.muted{color:var(--text-2)} .faint{color:var(--text-3)}
+.mono{font-family:var(--font-data)}
+code{font:500 12.5px var(--font-data);background:var(--surface-2);padding:2px 6px;border-radius:var(--r-xs);color:var(--text-1)}
+.theme-btn{background:var(--surface-2);border:1px solid var(--line);color:var(--text-1);border-radius:var(--r-pill);height:36px;padding:0 14px;display:flex;align-items:center;gap:8px;cursor:pointer;font:500 13px var(--font-body)}
+.theme-btn:hover{border-color:var(--line-strong)}
+:focus-visible{outline:2px solid var(--volt);outline-offset:2px}
+svg.lucide{width:20px;height:20px;stroke-width:1.75}
+
+/* ---------- Hero ---------- */
+.hero{padding:var(--s-9) 0 var(--s-8)}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:600;line-height:1;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--charge);text-shadow:var(--glow-charge)}
+.hero p:not(.eyebrow){font-size:19px;color:var(--text-2);max-width:60ch;margin:var(--s-5) 0 0}
+.meta{display:flex;gap:var(--s-5);flex-wrap:wrap;margin-top:var(--s-6);font:400 13px var(--font-data);color:var(--text-3)}
+
+/* =====================================================================
+   SIGNATURE: THE CHARGE BATTERY
+   ===================================================================== */
+.battery-stage{display:grid;grid-template-columns:auto 1fr;gap:var(--s-7);align-items:center}
+@media (max-width:860px){.battery-stage{grid-template-columns:1fr}}
+.soc{font:700 clamp(72px,11vw,128px)/0.9 var(--font-display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.soc small{font-size:.35em;color:var(--text-2);margin-left:4px;font-weight:600;letter-spacing:0}
+.soc-label{font:500 13px var(--font-data);color:var(--text-2);letter-spacing:.08em;text-transform:uppercase;margin-top:var(--s-3)}
+.soc-sub{display:flex;gap:var(--s-5);margin-top:var(--s-5)}
+.soc-sub div{font:500 13px var(--font-body);color:var(--text-2)}
+.soc-sub b{display:block;font:600 24px var(--font-data);color:var(--text-1)}
+
+.battery{position:relative;display:flex;align-items:center}
+.battery-body{flex:1;border:2px solid var(--line-strong);border-radius:18px;padding:8px;background:var(--surface-1)}
+.battery-cap{width:10px;height:38%;min-height:36px;background:var(--line-strong);border-radius:0 6px 6px 0;margin-left:3px}
+.cells{display:grid;grid-template-columns:repeat(19,1fr);grid-auto-rows:44px;gap:4px}
+@media (max-width:640px){.cells{grid-template-columns:repeat(10,1fr);grid-auto-rows:28px}}
+.cell{border-radius:5px;background:var(--surface-3);position:relative;transform-origin:left center;transition:background var(--dur-base);cursor:pointer;animation:cellIn var(--dur-slow) var(--ease-charge) backwards;animation-delay:calc(var(--i) * 12ms)}
+@keyframes cellIn{from{transform:scaleX(.08);opacity:.25}to{transform:none;opacity:1}}
+.cell:hover{filter:brightness(1.15)}
+.cell[data-s="extracted"]{background:var(--st-extracted)}
+.cell[data-s="system"]{background:var(--st-system)}
+.cell[data-s="review"]{background:var(--st-review)}
+.cell[data-s="live"]{background:transparent;border:1.5px dashed var(--st-live)}
+.cell[data-s="estimate"]{background:var(--st-estimate)}
+.cell[data-s="missing"]{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--st-missing) 30%,transparent) 0 4px,transparent 4px 8px);border:1.5px solid var(--st-missing)}
+.cell[data-s="conflict"]{background:var(--st-conflict)}
+/* charging shimmer over filled cells */
+.battery.charging .cell[data-s="extracted"]::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);opacity:0;animation:shimmer 2.4s var(--ease-out) infinite;animation-delay:calc(800ms + var(--i) * 40ms)}
+@keyframes shimmer{0%{opacity:0}30%{opacity:.6}60%,100%{opacity:0}}
+.tip{position:absolute;z-index:5;pointer-events:none;background:var(--surface-3);border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:8px 10px;font-size:12.5px;white-space:nowrap;opacity:0;transition:opacity var(--dur-fast);box-shadow:var(--shadow-1)}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);margin-top:var(--s-5)}
+.legend span{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2)}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.battery-controls{display:flex;gap:var(--s-2);margin-top:var(--s-5);flex-wrap:wrap}
+
+/* mini batteries */
+.mini{display:inline-flex;align-items:center;gap:6px}
+.mini-body{width:64px;height:22px;border:1.5px solid var(--line-strong);border-radius:6px;padding:2px;display:flex;gap:1px;overflow:hidden}
+.mini-body b{height:100%;border-radius:2px}
+.mini-cap{width:3px;height:9px;background:var(--line-strong);border-radius:0 2px 2px 0;margin-left:-4px}
+.mini-pct{font:600 13px var(--font-data);font-variant-numeric:tabular-nums}
+
+.vbat{width:84px;height:180px;border:2px solid var(--line-strong);border-radius:14px;padding:6px;display:flex;flex-direction:column-reverse;gap:3px;position:relative;background:var(--surface-1)}
+.vbat::before{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:30px;height:6px;background:var(--line-strong);border-radius:4px 4px 0 0}
+.vbat b{border-radius:4px;flex:none}
+
+/* ---------- Colour swatches ---------- */
+.sw{border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:var(--surface-1)}
+.sw .chip{height:88px;position:relative}
+.sw .chip.dashed{background:transparent!important;border-bottom:2px dashed var(--st-live)}
+.sw .chip.hatch{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--st-missing) 35%,transparent) 0 6px,transparent 6px 12px)!important;border-bottom:2px solid var(--st-missing)}
+.sw .info{padding:var(--s-3) var(--s-4)}
+.sw .info b{display:block;font:600 14px var(--font-display)}
+.sw .info span{font:400 12px var(--font-data);color:var(--text-3)}
+.sw .info p{margin:6px 0 0;font-size:13px;color:var(--text-2);line-height:1.4}
+.sw .chip svg{position:absolute;right:12px;bottom:12px;color:rgba(0,0,0,.65)}
+
+/* ---------- Type specimens ---------- */
+.type-row{display:grid;grid-template-columns:170px 1fr;gap:var(--s-5);align-items:baseline;padding:var(--s-4) 0;border-bottom:1px solid var(--line)}
+.type-row:last-child{border-bottom:0}
+.type-row .spec{font:400 12px/1.6 var(--font-data);color:var(--text-3)}
+@media (max-width:640px){.type-row{grid-template-columns:1fr;gap:var(--s-2)}}
+.font-card .big{font-size:56px;line-height:1;margin:var(--s-3) 0}
+
+/* ---------- Icons ---------- */
+.icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s-2)}
+.icon-cell{display:flex;align-items:center;gap:12px;padding:var(--s-3) var(--s-4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-1)}
+.icon-cell div{line-height:1.2}
+.icon-cell b{display:block;font:500 13px var(--font-body)}
+.icon-cell span{font:400 11px var(--font-data);color:var(--text-3)}
+.icon-cell svg{flex:none;color:var(--text-1)}
+
+/* ---------- Space / radius ---------- */
+.space-row{display:flex;align-items:center;gap:var(--s-4);padding:6px 0;font:400 13px var(--font-data);color:var(--text-2)}
+.space-row i{display:block;height:14px;background:var(--volt);border-radius:2px;opacity:.85}
+.space-row b{width:56px;color:var(--text-1);font-weight:500}
+.radius-demo{display:flex;gap:var(--s-4);flex-wrap:wrap}
+.radius-demo div{width:84px;height:84px;background:var(--surface-2);border:1px solid var(--line-strong);display:flex;align-items:flex-end;padding:8px;font:400 11px var(--font-data);color:var(--text-2)}
+
+/* =====================================================================
+   COMPONENTS
+   ===================================================================== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--r-pill);font:600 14px var(--font-body);border:1px solid transparent;cursor:pointer;transition:background var(--dur-fast),border-color var(--dur-fast),box-shadow var(--dur-fast);text-decoration:none}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:var(--text-1);color:var(--bg)}
+.btn-primary:hover{background:color-mix(in srgb,var(--text-1) 85%,var(--bg))}
+.btn-charge{background:var(--charge);color:var(--charge-ink);box-shadow:var(--glow-charge)}
+.btn-charge:hover{background:color-mix(in srgb,var(--charge) 88%,white)}
+.btn-ghost{background:transparent;color:var(--text-1);border-color:var(--line-strong)}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn-danger{background:transparent;color:var(--st-missing);border-color:color-mix(in srgb,var(--st-missing) 50%,transparent)}
+.btn-sm{height:32px;padding:0 12px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+.chip-st{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:var(--r-pill);font:500 12px var(--font-body);border:1px solid;white-space:nowrap}
+.chip-st svg{width:14px;height:14px}
+.chip-st.extracted{color:var(--st-extracted);border-color:color-mix(in srgb,var(--st-extracted) 40%,transparent);background:color-mix(in srgb,var(--st-extracted) 10%,transparent)}
+.chip-st.system{color:var(--st-system);border-color:color-mix(in srgb,var(--st-system) 40%,transparent);background:color-mix(in srgb,var(--st-system) 10%,transparent)}
+.chip-st.review{color:var(--st-review);border-color:color-mix(in srgb,var(--st-review) 40%,transparent);background:color-mix(in srgb,var(--st-review) 10%,transparent)}
+.chip-st.live{color:var(--st-live);border-style:dashed;border-color:var(--st-live)}
+.chip-st.estimate{color:var(--st-estimate);border-color:color-mix(in srgb,var(--st-estimate) 40%,transparent);background:color-mix(in srgb,var(--st-estimate) 10%,transparent)}
+.chip-st.missing{color:var(--st-missing);border-color:color-mix(in srgb,var(--st-missing) 50%,transparent);background:color-mix(in srgb,var(--st-missing) 10%,transparent)}
+.chip-st.conflict{color:var(--st-conflict);border-color:color-mix(in srgb,var(--st-conflict) 45%,transparent);background:color-mix(in srgb,var(--st-conflict) 10%,transparent)}
+.chip-acc{display:inline-flex;align-items:center;gap:5px;font:500 11px var(--font-data);letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)}
+.chip-acc svg{width:13px;height:13px}
+.chip-acc i{width:7px;height:7px;border-radius:50%}
+
+/* field row */
+.field{display:grid;grid-template-columns:1fr auto;gap:var(--s-3) var(--s-4);padding:var(--s-4) var(--s-5);border-bottom:1px solid var(--line);align-items:center;position:relative}
+.field::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--c,transparent)}
+.field:last-child{border-bottom:0}
+.field .name{font:500 14px var(--font-body);display:flex;align-items:center;gap:8px}
+.field .name .id{font:400 11px var(--font-data);color:var(--text-3)}
+.field .val{font:500 22px var(--font-data);font-variant-numeric:tabular-nums;margin-top:2px}
+.field .val small{font-size:13px;color:var(--text-2);margin-left:4px}
+.field .val.empty{color:var(--text-3);font-size:15px;font-family:var(--font-body)}
+.field .src{display:flex;align-items:center;gap:6px;font:400 12px var(--font-data);color:var(--text-3);margin-top:4px}
+.field .src svg{width:13px;height:13px}
+.field .right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.panel{background:var(--surface-1);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:var(--s-4) var(--s-5);border-bottom:1px solid var(--line);background:var(--surface-2)}
+.panel-head h3{margin:0;font-size:15px}
+
+/* detective */
+.conflict-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--s-3);align-items:stretch;padding:var(--s-5)}
+.conflict-side{border:1px solid var(--line-strong);border-radius:var(--r-md);padding:var(--s-4);cursor:pointer;transition:border-color var(--dur-fast),background var(--dur-fast)}
+.conflict-side:hover{border-color:var(--st-conflict)}
+.conflict-side.chosen{border-color:var(--st-conflict);background:color-mix(in srgb,var(--st-conflict) 8%,transparent)}
+.conflict-side .v{font:600 34px var(--font-data);letter-spacing:-.02em}
+.conflict-side .v small{font-size:15px;color:var(--text-2)}
+.conflict-vs{display:flex;align-items:center;font:500 12px var(--font-data);color:var(--text-3)}
+.kpi-inline{display:flex;gap:var(--s-5);padding:0 var(--s-5) var(--s-5);font:400 13px var(--font-data);color:var(--text-2)}
+.kpi-inline b{color:var(--text-1)}
+
+/* QR mobile */
+.phone{width:300px;border-radius:36px;border:1px solid var(--line-strong);background:var(--bg);padding:14px;box-shadow:var(--shadow-1);margin:0 auto}
+.phone-screen{border-radius:26px;background:var(--surface-1);padding:var(--s-5) var(--s-4);min-height:520px;display:flex;flex-direction:column;gap:var(--s-3)}
+.role{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 var(--s-4);border-radius:var(--r-md);border:1px solid var(--line-strong);background:var(--surface-2);font:600 15px var(--font-body);cursor:pointer;color:var(--text-1);text-align:left}
+.role svg{width:22px;height:22px}
+.role.fire{background:#FF5A1F;border-color:#FF5A1F;color:#140500;min-height:72px;font-size:17px}
+.alert-big{border-radius:var(--r-md);background:#FF5A1F;color:#140500;padding:var(--s-4)}
+.alert-big b{display:block;font:700 24px/1.15 var(--font-display);margin:6px 0}
+.bubble{background:var(--surface-3);border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:14px;max-width:90%}
+.bubble.me{background:var(--volt);color:#fff;border-radius:16px 16px 4px 16px;align-self:flex-end}
+.chat-input{margin-top:auto;display:flex;gap:8px;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-pill);padding:6px 6px 6px 14px;font-size:14px;color:var(--text-3)}
+.chat-input .mic{margin-left:auto;width:36px;height:36px;border-radius:50%;background:var(--charge);color:var(--charge-ink);display:grid;place-items:center}
+.chat-input .mic svg{width:18px;height:18px}
+
+/* supplier */
+.sup-row{display:grid;grid-template-columns:1fr auto auto;gap:var(--s-4);align-items:center;padding:var(--s-4) var(--s-5);border-bottom:1px solid var(--line)}
+.sup-row:last-child{border-bottom:0}
+.sup-row .who{display:flex;gap:12px;align-items:center}
+.avatar{width:36px;height:36px;border-radius:10px;background:var(--surface-3);display:grid;place-items:center;font:600 13px var(--font-display)}
+.step-track{display:flex;gap:4px;align-items:center}
+.step-track i{width:22px;height:4px;border-radius:2px;background:var(--surface-3)}
+.step-track i.on{background:var(--charge)}
+.step-track i.bad{background:var(--st-missing)}
+
+/* mentor */
+.mentor{border-left:1px solid var(--line);padding:var(--s-5);background:var(--surface-1);border-radius:var(--r-lg)}
+.mentor dl{margin:var(--s-4) 0 0;display:grid;gap:var(--s-4)}
+.mentor dt{font:500 11px var(--font-data);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);display:flex;gap:6px;align-items:center}
+.mentor dt svg{width:14px;height:14px}
+.mentor dd{margin:4px 0 0;font-size:14.5px}
+.input{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:var(--r-md);border:1px solid var(--line-strong);background:var(--surface-2);color:var(--text-3);font-size:14px;margin-top:var(--s-4)}
+
+/* catalogue card */
+.bcard{background:var(--surface-1);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-5);display:flex;flex-direction:column;gap:var(--s-4);transition:border-color var(--dur-fast);cursor:pointer}
+.bcard:hover{border-color:var(--line-strong)}
+.bcard .top{display:flex;justify-content:space-between;align-items:flex-start}
+.bcard .id{font:500 12px var(--font-data);color:var(--text-3)}
+.bcard h4{margin:2px 0 0;font:600 18px var(--font-display);letter-spacing:-.01em}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-2)}
+.specs div{background:var(--surface-2);border-radius:var(--r-sm);padding:8px 10px}
+.specs span{display:block;font:400 11px var(--font-data);color:var(--text-3);text-transform:uppercase;letter-spacing:.06em}
+.specs b{font:600 15px var(--font-data)}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:var(--r-xs);background:var(--surface-3);font:500 11px var(--font-data);letter-spacing:.06em;color:var(--text-2)}
+
+/* do / don't */
+.dd{border-radius:var(--r-lg);padding:var(--s-5);border:1px solid var(--line)}
+.dd h3{display:flex;gap:8px;align-items:center}
+.dd.do h3{color:var(--st-extracted)} .dd.dont h3{color:var(--st-missing)}
+.dd ul{margin:var(--s-3) 0 0;padding-left:18px;color:var(--text-2)} .dd li{margin:6px 0}
+
+footer{padding:var(--s-7) 0;color:var(--text-3);font-size:13px}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <div class="logo">
+    <svg width="28" height="18" viewBox="0 0 28 18" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="24" y="6" width="3" height="6" rx="1.2" fill="currentColor"/><rect x="4" y="4" width="4" height="10" rx="1.2" fill="var(--charge)"/><rect x="9.5" y="4" width="4" height="10" rx="1.2" fill="var(--charge)"/><rect x="15" y="4" width="4" height="10" rx="1.2" fill="var(--st-missing)" opacity=".9"/></svg>
+    Battery Passport <span class="faint mono" style="font-size:12px;font-weight:400">design sheet v0.1</span>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#battery">Battery</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#icons">Icons</a>
+    <a href="#space">Space</a><a href="#components">Components</a><a href="#rules">Rules</a>
+  </nav>
+  <button class="theme-btn" id="themeBtn" aria-label="Switch light or dark theme"><i data-lucide="sun-moon"></i><span>Light</span></button>
+</div></header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero"><div class="wrap">
+  <p class="eyebrow">Claude Impact Lab · Munich · 10 Dec 2026</p>
+  <h1>Every field is<br>a cell. Fill it to <em>charge</em>.</h1>
+  <p>The visual language for our EU battery passport tool. Calm, dark and precise, like a vehicle display: one energy accent, data set in mono, and a battery that charges as each passport field is filled. A field only counts once someone can see where its value came from.</p>
+  <div class="meta"><span>Mood: automotive HMI · instrument panel · calm confidence</span><span>Theme: dark first, light supported</span><span>Base grid: 4 pt</span></div>
+</div></section>
+
+<!-- ================= SIGNATURE BATTERY ================= -->
+<section id="battery"><div class="wrap">
+  <p class="eyebrow">01 · Signature element</p>
+  <h2>The Charge Battery</h2>
+  <p class="lead">One cell per required passport field. Cells fill left to right in a fixed order of trust: extracted, set by system, needs review, live data, estimate, missing. The big number is the share of required fields that have a value, counting AI drafts still waiting for review. Hover a cell to see its field. The data below comes from our real PoC run (EV battery, fields due Feb 2027, 57 required).</p>
+
+  <div class="card">
+    <div class="battery-stage">
+      <div>
+        <div class="soc" id="soc">0<small>%</small></div>
+        <div class="soc-label">Passport charge · incl. drafts</div>
+        <div class="soc-sub">
+          <div><b id="socAuto">0%</b>auto-filled</div>
+          <div><b id="socGap">0</b>gaps</div>
+        </div>
+      </div>
+      <div>
+        <div class="battery charging" id="battery">
+          <div class="battery-body"><div class="cells" id="cells" role="img" aria-label="Battery with 57 cells, one per required field"></div></div>
+          <div class="battery-cap"></div>
+          <div class="tip" id="tip"></div>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="battery-controls">
+          <button class="btn btn-ghost btn-sm" id="replay"><i data-lucide="rotate-ccw"></i>Replay charge</button>
+          <button class="btn btn-ghost btn-sm" id="resolve"><i data-lucide="check-check"></i>Simulate: approve reviews</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g3" style="margin-top:var(--s-4)">
+    <div class="card">
+      <h3>Mini battery</h3>
+      <p class="muted" style="font-size:14px">For catalogue cards, tables and lists. Same status colours and order, at 64 × 22 px.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px" id="minis"></div>
+    </div>
+    <div class="card" style="display:flex;gap:var(--s-5);align-items:center">
+      <div class="vbat" id="vbat"></div>
+      <div><h3>Vertical battery</h3><p class="muted" style="font-size:14px">For mobile and the QR public page. Cells grouped by wizard step (Identity, Specs, Materials, Documents, Lifecycle).</p></div>
+    </div>
+    <div class="card">
+      <h3>Behaviour</h3>
+      <ul class="muted" style="font-size:14px;padding-left:18px;margin:8px 0 0">
+        <li>Charges once on first view (600 ms, staggered 12 ms per cell).</li>
+        <li>Soft shimmer only on extracted cells, as if the pack is charging.</li>
+        <li>Missing cells are <b style="color:var(--st-missing)">hatched</b> and live-data cells are <b style="color:var(--st-live)">dashed</b>, so status never depends on colour alone.</li>
+        <li>Click a cell to jump to that field in the form.</li>
+        <li>With reduced motion on, no animation: the battery appears already filled.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= COLOUR ================= -->
+<section id="colour"><div class="wrap">
+  <p class="eyebrow">02 · Colour</p>
+  <h2>Graphite + one charge</h2>
+  <p class="lead">Neutral graphite does about 90% of the work. <b style="color:var(--charge)">Charge green</b> is the only brand accent and always means "energy / done". <b style="color:var(--volt)">Volt blue</b> marks things you can interact with. Every other colour is a status, and statuses never decorate.</p>
+
+  <h3>Neutrals</h3>
+  <div class="grid g4" style="margin-bottom:var(--s-6)" id="neutrals"></div>
+  <h3>Brand</h3>
+  <div class="grid g4" style="margin-bottom:var(--s-6)" id="brand"></div>
+  <h3>Field status</h3>
+  <div class="grid g4" style="margin-bottom:var(--s-6)" id="status"></div>
+  <h3>Access levels <span class="faint" style="font-weight:400;font-size:14px">· Art. 77 / Annex XIII</span></h3>
+  <div class="grid g3" id="access"></div>
+</div></section>
+
+<!-- ================= TYPE ================= -->
+<section id="type"><div class="wrap">
+  <p class="eyebrow">03 · Typography</p>
+  <h2>Three families, one job each</h2>
+  <p class="lead">Inter Tight for headlines (tight and technical, like a vehicle display). Inter for everything people read. JetBrains Mono for every number, unit, ID and source reference, so digits line up and values look like measurements. All three are free on Google Fonts.</p>
+
+  <div class="grid g3" style="margin-bottom:var(--s-6)">
+    <div class="card font-card"><span class="eyebrow">Display</span><div class="big" style="font-family:var(--font-display);font-weight:600;letter-spacing:-.03em">Aa 77</div><b>Inter Tight</b><div class="faint mono" style="font-size:12px">500 · 600 · 700 · tracking −2 to −4%</div></div>
+    <div class="card font-card"><span class="eyebrow">Body / UI</span><div class="big" style="font-family:var(--font-body)">Aa 77</div><b>Inter</b><div class="faint mono" style="font-size:12px">400 · 500 · 600 · tracking 0</div></div>
+    <div class="card font-card"><span class="eyebrow">Data</span><div class="big" style="font-family:var(--font-data);font-weight:500">210 Ah</div><b>JetBrains Mono</b><div class="faint mono" style="font-size:12px">400 · 500 · 700 · tabular numbers</div></div>
+  </div>
+
+  <div class="card">
+    <div class="type-row"><div class="spec">Display XL<br>96 px · 72 pt<br>Tight 700 · lh 0.9</div><div style="font:700 96px/.9 var(--font-display);letter-spacing:-.05em">78%</div></div>
+    <div class="type-row"><div class="spec">Display<br>64 px · 48 pt<br>Tight 600 · lh 1.0</div><div style="font:600 64px/1 var(--font-display);letter-spacing:-.035em">Passport ready</div></div>
+    <div class="type-row"><div class="spec">H1<br>40 px · 30 pt<br>Tight 600 · lh 1.1</div><div style="font:600 40px/1.1 var(--font-display);letter-spacing:-.025em">EBW-P77 traction pack</div></div>
+    <div class="type-row"><div class="spec">H2<br>28 px · 21 pt<br>Tight 600 · lh 1.2</div><div style="font:600 28px/1.2 var(--font-display);letter-spacing:-.02em">Electrical and lifetime data</div></div>
+    <div class="type-row"><div class="spec">H3<br>20 px · 15 pt<br>Tight 600 · lh 1.3</div><div style="font:600 20px/1.3 var(--font-display)">Rated capacity</div></div>
+    <div class="type-row"><div class="spec">Body<br>16 px · 12 pt<br>Inter 400 · lh 1.55</div><div style="font:400 16px/1.55 var(--font-body);max-width:60ch">The amount of charge the battery can deliver under reference conditions. Ask product engineering; it is usually on page 2 of the datasheet.</div></div>
+    <div class="type-row"><div class="spec">Small<br>14 px · 10.5 pt<br>Inter 400/500</div><div style="font:400 14px/1.5 var(--font-body)" class="muted">From pack-datasheet-v3.pdf, page 2. Newer than v2.1, which says 205 Ah.</div></div>
+    <div class="type-row"><div class="spec">Data L<br>22 px · 16.5 pt<br>Mono 500</div><div style="font:500 22px var(--font-data)">210 <span class="muted" style="font-size:14px">Ah</span> &nbsp; 370 <span class="muted" style="font-size:14px">V</span> &nbsp; 77.7 <span class="muted" style="font-size:14px">kWh</span></div></div>
+    <div class="type-row"><div class="spec">Label<br>12 px · 9 pt<br>Mono 500 · caps · +10%</div><div style="font:500 12px var(--font-data);letter-spacing:.1em;text-transform:uppercase" class="muted">Rated capacity · #51 · public</div></div>
+  </div>
+  <p class="faint" style="font-size:13px;margin-top:var(--s-3)">pt = px × 0.75 (for Figma/Keynote at 72 dpi, use the px values). Minimum body size on mobile: 16 px. Line length: 60–75 characters.</p>
+</div></section>
+
+<!-- ================= ICONS ================= -->
+<section id="icons"><div class="wrap">
+  <p class="eyebrow">04 · Icons</p>
+  <h2>Lucide, 1.75 stroke</h2>
+  <p class="lead">One set only: <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (open source, ISC licence, also in Figma). 24 px grid, 1.75 px stroke, rounded caps, drawn in the current text colour. Sizes: 16 inside chips, 20 in UI, 24 for feature icons. No emoji, and no filled icons except the safety alert.</p>
+  <div class="icon-grid" id="iconGrid"></div>
+</div></section>
+
+<!-- ================= SPACE ================= -->
+<section id="space"><div class="wrap">
+  <p class="eyebrow">05 · Space, shape, motion</p>
+  <h2>4 pt grid, soft corners</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Spacing</h3><div id="spaceScale" style="margin-top:12px"></div></div>
+    <div class="card"><h3>Radius</h3>
+      <div class="radius-demo" style="margin-top:12px">
+        <div style="border-radius:4px">xs 4<br>cells</div><div style="border-radius:8px">sm 8<br>inputs</div><div style="border-radius:12px">md 12<br>tiles</div><div style="border-radius:20px">lg 20<br>cards</div><div style="border-radius:999px;justify-content:center;align-items:center">pill<br>buttons</div>
+      </div>
+      <p class="muted" style="font-size:13px;margin-top:16px">Buttons and chips are pills, like a vehicle display. Containers are rounded rectangles. Never mix the two on one element.</p>
+    </div>
+    <div class="card"><h3>Motion</h3>
+      <table style="width:100%;font-size:13px;border-collapse:collapse;margin-top:8px" class="mono">
+        <tr><td class="faint" style="padding:6px 0">fast</td><td>150 ms</td><td class="muted">hover, press</td></tr>
+        <tr><td class="faint" style="padding:6px 0">base</td><td>240 ms</td><td class="muted">panels, chips</td></tr>
+        <tr><td class="faint" style="padding:6px 0">slow</td><td>600 ms</td><td class="muted">battery charge</td></tr>
+        <tr><td class="faint" style="padding:6px 0">ease-out</td><td colspan="2">cubic-bezier(.2,.8,.2,1)</td></tr>
+        <tr><td class="faint" style="padding:6px 0">ease-charge</td><td colspan="2">cubic-bezier(.65,0,.35,1)</td></tr>
+      </table>
+      <p class="muted" style="font-size:13px;margin-top:12px">Animate only transform and opacity. Nothing bounces: this is a compliance tool, not a game.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= COMPONENTS ================= -->
+<section id="components"><div class="wrap">
+  <p class="eyebrow">06 · Components</p>
+  <h2>Building blocks</h2>
+  <p class="lead">Each block maps to a feature from the pitch. Values come from the fictional EBW-P77 demo pack.</p>
+
+  <!-- buttons + chips -->
+  <div class="grid g2" style="margin-bottom:var(--s-4)">
+    <div class="card">
+      <h3>Buttons</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px">
+        <button class="btn btn-charge"><i data-lucide="zap"></i>Publish passport</button>
+        <button class="btn btn-primary"><i data-lucide="upload"></i>Upload documents</button>
+        <button class="btn btn-ghost"><i data-lucide="mail"></i>Draft email</button>
+        <button class="btn btn-danger"><i data-lucide="flag"></i>Needs expert</button>
+        <button class="btn btn-ghost" disabled>Disabled</button>
+      </div>
+      <p class="muted" style="font-size:13px;margin-top:16px"><b>Charge</b>: one per screen, for the moment that charges the passport (publish, approve). <b>Primary</b>: the main action. <b>Ghost</b>: everything else. Height 44 px (touch target), 32 px for compact.</p>
+    </div>
+    <div class="card">
+      <h3>Status chips &amp; access</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+        <span class="chip-st extracted"><i data-lucide="check"></i>Extracted</span>
+        <span class="chip-st system"><i data-lucide="cpu"></i>Set by system</span>
+        <span class="chip-st review"><i data-lucide="eye"></i>Needs review</span>
+        <span class="chip-st live"><i data-lucide="activity"></i>Live BMS</span>
+        <span class="chip-st estimate"><i data-lucide="calculator"></i>Estimate</span>
+        <span class="chip-st missing"><i data-lucide="circle-dashed"></i>Missing</span>
+        <span class="chip-st conflict"><i data-lucide="git-compare"></i>Conflict</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:20px">
+        <span class="chip-acc"><i style="background:var(--acc-public)"></i>Public</span>
+        <span class="chip-acc"><i style="background:var(--acc-legit)"></i><i data-lucide="lock"></i>Legitimate interest</span>
+        <span class="chip-acc"><i style="background:var(--acc-authority)"></i><i data-lucide="landmark"></i>Authorities only</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- field rows + mentor -->
+  <div class="grid g2" style="margin-bottom:var(--s-4);align-items:start">
+    <div class="panel">
+      <div class="panel-head"><h3>Form filling · field rows</h3><span class="mini" id="panelMini"></span></div>
+      <div class="field" style="--c:var(--st-extracted)">
+        <div><div class="name">Nominal voltage <span class="id">#60</span></div><div class="val">370<small>V</small></div><div class="src"><i data-lucide="file-text"></i>pack-datasheet-v3.pdf · p.2 · "Nominal voltage 370 V"</div></div>
+        <div class="right"><span class="chip-st extracted"><i data-lucide="check"></i>Extracted</span><span class="chip-acc"><i style="background:var(--acc-public)"></i>Public</span></div>
+      </div>
+      <div class="field" style="--c:var(--st-conflict)">
+        <div><div class="name">Rated capacity <span class="id">#51</span></div><div class="val">210<small>Ah</small></div><div class="src"><i data-lucide="git-compare"></i>v3.0 says 210 · v2.1 says 205</div></div>
+        <div class="right"><span class="chip-st conflict"><i data-lucide="git-compare"></i>Conflict</span><button class="btn btn-ghost btn-sm">Resolve</button></div>
+      </div>
+      <div class="field" style="--c:var(--st-review)">
+        <div><div class="name">Extinguishing agent <span class="id">#22</span></div><div class="val" style="font:500 15px var(--font-body)">Large amounts of water for cooling; CO₂ or ABC powder for small fires.</div><div class="src"><i data-lucide="file-text"></i>safety-data-sheet.pdf · p.1 · AI draft</div></div>
+        <div class="right"><span class="chip-st review"><i data-lucide="eye"></i>Needs review</span><button class="btn btn-ghost btn-sm"><i data-lucide="check"></i>Approve</button></div>
+      </div>
+      <div class="field" style="--c:var(--st-missing)">
+        <div><div class="name">Capacity fade <span class="id">#53</span></div><div class="val empty">Not in any document</div><div class="src"><i data-lucide="user-round"></i>Owner: test lab (type test report)</div></div>
+        <div class="right"><span class="chip-st missing"><i data-lucide="circle-dashed"></i>Missing</span><button class="btn btn-ghost btn-sm"><i data-lucide="mail"></i>Request</button></div>
+      </div>
+    </div>
+
+    <div class="mentor">
+      <span class="eyebrow" style="display:flex;gap:6px;align-items:center"><i data-lucide="graduation-cap"></i>Junior mentor</span>
+      <h3 style="font-size:24px">Capacity fade</h3>
+      <span class="chip-acc"><i style="background:var(--acc-legit)"></i><i data-lucide="lock"></i>Legitimate interest · #53</span>
+      <dl>
+        <div><dt><i data-lucide="book-open"></i>What it means</dt><dd>How much of its original capacity the battery loses over time, in percent.</dd></div>
+        <div><dt><i data-lucide="target"></i>Why it matters</dt><dd>Second-life buyers and recyclers use it to judge how much life is left in the battery.</dd></div>
+        <div><dt><i data-lucide="user-round-search"></i>Who to ask</dt><dd>The test lab. It is in the type test report, not in the datasheet.</dd></div>
+      </dl>
+      <div class="input"><i data-lucide="message-circle"></i>Ask about this field…</div>
+      <p class="faint" style="font-size:12px;margin-top:10px">Source: Reg. (EU) 2023/1542 Annex XIII · BatteryPass Longlist v3.0</p>
+    </div>
+  </div>
+
+  <!-- detective -->
+  <div class="panel" style="margin-bottom:var(--s-4)">
+    <div class="panel-head"><h3 style="display:flex;gap:8px;align-items:center"><i data-lucide="scan-search"></i>The Detective · conflict card</h3><span class="chip-st conflict"><i data-lucide="git-compare"></i>2 conflicts</span></div>
+    <div class="conflict-grid">
+      <div class="conflict-side chosen" tabindex="0">
+        <div class="eyebrow" style="margin:0 0 6px">Newest · chosen</div>
+        <div class="v">210<small> Ah</small></div>
+        <div class="src mono faint" style="font-size:12px;margin-top:8px">pack-datasheet-v3.pdf · v3.0 · 2026-10-01 · p.2</div>
+      </div>
+      <div class="conflict-vs">vs</div>
+      <div class="conflict-side" tabindex="0">
+        <div class="eyebrow" style="margin:0 0 6px">Older</div>
+        <div class="v">205<small> Ah</small></div>
+        <div class="src mono faint" style="font-size:12px;margin-top:8px">pack-datasheet-v2.pdf · v2.1 · 2025-06-15 · p.2</div>
+      </div>
+    </div>
+    <div class="kpi-inline"><span><b>2</b> conflicts</span><span><b>7</b> documents compared</span><span><b>8.4 s</b> taken</span><span style="margin-left:auto"><button class="btn btn-ghost btn-sm"><i data-lucide="flag"></i>Needs expert review</button></span></div>
+  </div>
+
+  <!-- QR + supplier + catalogue -->
+  <div class="grid g3" style="align-items:start">
+    <div>
+      <div class="phone"><div class="phone-screen">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="mono faint" style="font-size:12px">EBW-P77 · public</span><span class="mini" id="phoneMini"></span></div>
+        <div class="alert-big"><span class="mono" style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700">Firefighter</span><b>Use large amounts of water</b><span style="font-size:13px">Damaged cells may release hydrogen fluoride. Wear breathing apparatus.</span></div>
+        <div class="bubble me">It's burning, what do I use?</div>
+        <div class="bubble">Cool with large amounts of water. For a small fire, CO₂ or ABC powder works. Stay upwind: the smoke can contain hydrogen fluoride.</div>
+        <div class="chat-input">Ask the battery…<span class="mic"><i data-lucide="mic"></i></span></div>
+      </div></div>
+      <p class="muted" style="font-size:13px;text-align:center;margin-top:12px">Talking QR · answer view</p>
+    </div>
+    <div>
+      <div class="phone"><div class="phone-screen">
+        <span class="mono faint" style="font-size:12px">Scanned EBW-P77</span>
+        <div style="font:600 24px/1.15 var(--font-display);letter-spacing:-.02em;margin:4px 0 8px">Who are you?</div>
+        <button class="role fire"><i data-lucide="flame"></i>Firefighter / emergency</button>
+        <button class="role"><i data-lucide="recycle"></i>Recycler</button>
+        <button class="role"><i data-lucide="user"></i>Owner</button>
+        <button class="role"><i data-lucide="wrench"></i>Repair / second life</button>
+        <p class="faint" style="font-size:12px;margin-top:auto">Each role only sees data its access level allows. If the passport doesn't hold the answer, it says "Not in the passport, contact the manufacturer."</p>
+      </div></div>
+      <p class="muted" style="font-size:13px;text-align:center;margin-top:12px">Talking QR · role picker. Emergency orange is reserved for this one role.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:var(--s-4)">
+      <div class="panel">
+        <div class="panel-head"><h3 style="display:flex;gap:8px;align-items:center"><i data-lucide="send"></i>Supplier chaser</h3></div>
+        <div class="sup-row"><div class="who"><div class="avatar">TL</div><div><b style="font-size:14px">Test lab</b><div class="faint mono" style="font-size:12px">5 fields</div></div></div><div class="step-track"><i class="on"></i><i class="on"></i><i class="bad"></i></div><span class="chip-st missing">Not enough</span></div>
+        <div class="sup-row"><div class="who"><div class="avatar">CS</div><div><b style="font-size:14px">Cell supplier</b><div class="faint mono" style="font-size:12px">1 field</div></div></div><div class="step-track"><i class="on"></i><i class="on"></i><i></i></div><span class="chip-st live">Sent</span></div>
+        <div class="sup-row"><div class="who"><div class="avatar">CO</div><div><b style="font-size:14px">Compliance</b><div class="faint mono" style="font-size:12px">1 field</div></div></div><div class="step-track"><i class="on"></i><i class="on"></i><i class="on"></i></div><span class="chip-st extracted">Answered</span></div>
+      </div>
+      <div class="bcard">
+        <div class="top"><div><span class="id">B05 · LMT</span><h4>E-bike battery</h4></div><span class="mini" id="cardMini"></span></div>
+        <div class="specs"><div><span>Chem</span><b>NMC</b></div><div><span>Energy</span><b>0.5 kWh</b></div><div><span>Mass</span><b>2.7 kg</b></div></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">36 V</span><span class="tag">E-BIKES</span><span class="tag">3 GAPS</span></div>
+      </div>
+      <p class="muted" style="font-size:13px;margin:0">Catalogue card: the mini battery replaces the readiness percentage.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= RULES ================= -->
+<section id="rules"><div class="wrap">
+  <p class="eyebrow">07 · Rules</p>
+  <h2>Do &amp; don't</h2>
+  <div class="grid g2">
+    <div class="dd do"><h3><i data-lucide="check"></i>Do</h3><ul>
+      <li>Show the source (file · page · quote) under every AI value.</li>
+      <li>Label every AI value as a <b>draft</b> until a person approves it.</li>
+      <li>Set numbers in mono with the unit in a smaller, muted size: <span class="mono">210 <span class="muted">Ah</span></span>.</li>
+      <li>Pair every status colour with an icon or pattern.</li>
+      <li>Use one charge-green button per screen.</li>
+      <li>Keep body text at 16 px or larger and contrast at 4.5:1 or higher in both themes.</li>
+      <li>Show the access level next to any value a buyer or the public might see.</li>
+    </ul></div>
+    <div class="dd dont"><h3><i data-lucide="x"></i>Don't</h3><ul>
+      <li>Use green for anything that isn't "filled / done / energy".</li>
+      <li>Count "needs review" as compliant: it charges the battery but stays amber.</li>
+      <li>Use emoji as icons, gradients on surfaces or pure #000 backgrounds.</li>
+      <li>Use bounce, confetti or a progress bar instead of the battery.</li>
+      <li>Hide gaps. A missing field must stay visible as a hatched cell.</li>
+      <li>Use emergency orange anywhere except the firefighter role.</li>
+      <li>Imitate a real brand's logo or wordmark. We take inspiration from the mood, not the brand.</li>
+    </ul></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Battery Passport design sheet v0.1 · fictional demo data (Example Battery Works GmbH) · fonts: Inter Tight, Inter, JetBrains Mono (OFL) · icons: Lucide (ISC). Tokens live in the <code>:root</code> block at the top of this file.</div></footer>
+
+<script>
+// ---------- Data from out/readiness.json (EV, feb2027) ----------
+const STATUS = {
+  extracted:{label:"Extracted",      color:"--st-extracted", icon:"check"},
+  system:   {label:"Set by system",  color:"--st-system",    icon:"cpu"},
+  review:   {label:"Needs review",   color:"--st-review",    icon:"eye"},
+  live:     {label:"Live BMS data",  color:"--st-live",      icon:"activity"},
+  estimate: {label:"Estimate only",  color:"--st-estimate",  icon:"calculator"},
+  missing:  {label:"Missing",        color:"--st-missing",   icon:"circle-dashed"},
+  conflict: {label:"Conflict",       color:"--st-conflict",  icon:"git-compare"},
+};
+const ORDER = ["extracted","system","review","live","estimate","missing"];
+const BASE = {extracted:21, system:6, review:18, live:5, estimate:0, missing:7};
+const SAMPLE_NAMES = {
+  extracted:["Rated capacity","Nominal voltage","Minimum voltage","Maximum voltage","Battery mass","Manufacturing place","Manufacturing date","Battery chemistry","Model ID","Serial number","Certified usable energy","Original power capability","Power limit","Initial round-trip efficiency","Efficiency at 50 % life","Pack resistance","Expected lifetime (years)","Expected lifetime (cycles)","Cycle-life test","C-rate","Idle temperature range"],
+  system:["Passport ID","Battery ID","Passport status","Last update","Granularity","Battery status"],
+  review:["Extinguishing agent","Hazardous substances","Label meaning","Pb/Cd symbols","Declaration of conformity","Dismantling manual","Spare parts","Safety measures","Waste safety","End-user role: prevention","End-user role: collection","Collection & treatment","Battery composition","Critical raw materials","Manufacturer","Collection symbol","Battery category","Capacity threshold"],
+  live:["State of health","Remaining capacity","Cycle count","Temperature histogram","Negative events"],
+  missing:["Economic operator","Test reports","Renewable content","Capacity fade","Power fade","Efficiency fade","Resistance increase"],
+};
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+let counts = {...BASE};
+function build(){
+  const cellsEl = document.getElementById("cells");
+  cellsEl.innerHTML = "";
+  let i = 0;
+  ORDER.forEach(s => {
+    for(let k=0;k<counts[s];k++){
+      const c = document.createElement("div");
+      c.className = "cell"; c.dataset.s = s; c.style.setProperty("--i", i);
+      const names = SAMPLE_NAMES[s] || [];
+      c.dataset.name = names[k % Math.max(names.length,1)] || STATUS[s].label;
+      cellsEl.appendChild(c); i++;
+    }
+  });
+  const total = Object.values(counts).reduce((a,b)=>a+b,0);
+  const filled = counts.extracted + counts.system + counts.review;
+  const auto = counts.extracted + counts.system;
+  animateNumber(document.getElementById("soc"), Math.round(100*filled/total), "<small>%</small>");
+  document.getElementById("socAuto").textContent = (100*auto/total).toFixed(1)+"%";
+  document.getElementById("socGap").textContent = counts.missing;
+  document.getElementById("legend").innerHTML = ORDER.filter(s=>counts[s]>0).map(s=>{
+    const st = s==="live" ? `border:1.5px dashed var(${STATUS[s].color})` : s==="missing" ? `border:1.5px solid var(${STATUS[s].color});background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--st-missing) 35%,transparent) 0 3px,transparent 3px 6px)` : `background:var(${STATUS[s].color})`;
+    return `<span><i style="${st}"></i>${STATUS[s].label} <b class="mono" style="color:var(--text-1)">${counts[s]}</b></span>`;
+  }).join("");
+}
+function animateNumber(el, to, suffix){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches){ el.innerHTML = to+suffix; return; }
+  const start = performance.now(), dur = 900;
+  const step = t => { const p = Math.min(1,(t-start)/dur); const e = 1-Math.pow(1-p,3);
+    el.innerHTML = Math.round(to*e)+suffix; if(p<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+// tooltip
+const tip = document.getElementById("tip");
+document.getElementById("cells").addEventListener("mousemove", e=>{
+  const c = e.target.closest(".cell"); if(!c){tip.style.opacity=0;return;}
+  tip.innerHTML = `<b>${c.dataset.name}</b> <span style="color:var(${STATUS[c.dataset.s].color})">· ${STATUS[c.dataset.s].label}</span>`;
+  const r = document.getElementById("battery").getBoundingClientRect(), cr = c.getBoundingClientRect();
+  tip.style.left = Math.min(cr.left - r.left, r.width-220)+"px"; tip.style.top = (cr.top - r.top - 40)+"px"; tip.style.opacity = 1;
+});
+document.getElementById("cells").addEventListener("mouseleave", ()=>tip.style.opacity=0);
+document.getElementById("replay").onclick = ()=>{ counts={...BASE}; build(); };
+document.getElementById("resolve").onclick = ()=>{ counts.extracted += counts.review; counts.review = 0; build(); };
+
+// mini batteries
+function mini(c){
+  const total = Object.values(c).reduce((a,b)=>a+b,0);
+  const filled = (c.extracted||0)+(c.system||0)+(c.review||0);
+  const segs = ORDER.filter(s=>c[s]).map(s=>{
+    const w = (100*c[s]/total).toFixed(2);
+    const bg = s==="missing" ? "transparent" : s==="live" ? "transparent" : `var(${STATUS[s].color})`;
+    return `<b style="width:${w}%;background:${bg}"></b>`;
+  }).join("");
+  return `<span class="mini"><span class="mini-body">${segs}</span><span class="mini-cap"></span><span class="mini-pct">${Math.round(100*filled/total)}%</span></span>`;
+}
+const MINIS = [
+  ["EBW-P77 · EV", BASE],
+  ["B05 · E-bike", {extracted:30,system:6,review:12,live:4,missing:3}],
+  ["B11 · Forklift", {extracted:9,system:6,review:6,live:0,missing:20}],
+  ["B10 · Grid storage", {extracted:2,system:6,review:2,live:10,missing:21}],
+];
+document.getElementById("minis").innerHTML = MINIS.map(([n,c])=>`<div style="display:flex;justify-content:space-between;align-items:center;font-size:14px"><span>${n}</span>${mini(c)}</div>`).join("");
+["panelMini","cardMini","phoneMini"].forEach((id,i)=>document.getElementById(id).outerHTML = mini(i===1?MINIS[1][1]:BASE));
+
+// vertical battery grouped by wizard step
+const GROUPS = [["Identity",{extracted:6,system:6}],["Specs",{extracted:15,review:1}],["Materials",{review:5,missing:1}],["Documents",{review:12,missing:2}],["Lifecycle",{live:5,missing:4}]];
+document.getElementById("vbat").innerHTML = GROUPS.map(([g,c])=>{
+  const n = Object.values(c).reduce((a,b)=>a+b,0);
+  const main = Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0];
+  const s = main==="live" ? `border:1.5px dashed var(--st-live)` : main==="missing" ? `border:1.5px solid var(--st-missing)` : `background:var(${STATUS[main].color})`;
+  return `<b title="${g}: mostly ${STATUS[main].label}" style="height:${n*2.6}px;${s}"></b>`;
+}).join("");
+
+// colour swatches
+const sw = (name, v, desc, icon, extra="") => `<div class="sw"><div class="chip ${extra}" style="background:var(${v})">${icon?`<i data-lucide="${icon}"></i>`:""}</div><div class="info"><b>${name}</b><span>${v} · <span data-hex="${v}"></span></span>${desc?`<p>${desc}</p>`:""}</div></div>`;
+document.getElementById("neutrals").innerHTML = [
+  ["Background","--bg","App canvas. Graphite, not black."],["Surface 1","--surface-1","Cards, panels."],["Surface 2","--surface-2","Panel heads, inputs."],["Surface 3","--surface-3","Empty cells, avatars."],
+  ["Line","--line","Dividers."],["Text 1","--text-1","Headlines, values."],["Text 2","--text-2","Body, secondary."],["Text 3","--text-3","Labels, sources."],
+].map(a=>sw(...a)).join("");
+document.getElementById("brand").innerHTML = [
+  ["Charge","--charge","The only accent. Energy, filled, publish.","zap"],["Volt","--volt","Links, focus rings, selected state.","mouse-pointer-click"],
+].map(a=>sw(...a)).join("") + `<div class="sw"><div class="chip" style="background:#FF5A1F"><i data-lucide="flame"></i></div><div class="info"><b>Emergency</b><span>#FF5A1F</span><p>Only for the firefighter role and the safety alert.</p></div></div>`;
+document.getElementById("status").innerHTML = [
+  ["Extracted","--st-extracted","Found in a document with source. Counts as filled.","check"],
+  ["Set by system","--st-system","IDs, dates, status: our software sets them.","cpu"],
+  ["Needs review","--st-review","AI draft or text. Charges the battery but needs a person to approve it.","eye"],
+  ["Live BMS data","--st-live","Dynamic field, comes from the battery later. Dashed.","activity","dashed"],
+  ["Estimate only","--st-estimate","Calculated (e.g. carbon), not declared.","calculator"],
+  ["Missing","--st-missing","Gap with an owner. Hatched, always visible.","circle-dashed","hatch"],
+  ["Conflict","--st-conflict","Documents disagree. The Detective's colour.","git-compare"],
+].map(a=>sw(...a)).join("");
+document.getElementById("access").innerHTML = [
+  ["1 · Public","--acc-public","Anyone scanning the QR. Most mandatory fields.","globe"],
+  ["2 · Legitimate interest","--acc-legit","Repairers, recyclers, second life. Login + purpose.","lock"],
+  ["3 · Authorities only","--acc-authority","Test reports. Never in buyer or public views.","landmark"],
+].map(a=>sw(...a)).join("");
+
+// icons
+const ICONS = [
+  ["battery-charging","Passport / charge"],["zap","Publish, energy"],["file-text","Document source"],["upload","Upload docs"],
+  ["scan-search","Detective"],["git-compare","Conflict"],["qr-code","QR code"],["message-circle","Talking QR chat"],
+  ["flame","Firefighter"],["recycle","Recycler"],["user","Owner"],["wrench","Repair / second life"],
+  ["send","Supplier chaser"],["mail","Email draft"],["graduation-cap","Junior mentor"],["book-open","Explanation"],
+  ["check","Extracted"],["eye","Needs review"],["circle-dashed","Missing"],["activity","Live BMS"],
+  ["cpu","System / BMS"],["calculator","Estimate"],["leaf","Carbon footprint"],["flask-conical","Substances"],
+  ["globe","Public"],["lock","Restricted"],["landmark","Authorities"],["shield-check","Compliant"],
+  ["triangle-alert","Safety warning"],["factory","Manufacturer"],["truck","Importer"],["layers","Batch / granularity"],
+];
+document.getElementById("iconGrid").innerHTML = ICONS.map(([n,l])=>`<div class="icon-cell"><i data-lucide="${n}"></i><div><b>${l}</b><span>${n}</span></div></div>`).join("");
+
+// spacing scale
+document.getElementById("spaceScale").innerHTML = [["s-1",4],["s-2",8],["s-3",12],["s-4",16],["s-5",24],["s-6",32],["s-7",48],["s-8",64],["s-9",96]]
+  .map(([n,v])=>`<div class="space-row"><b>${n}</b><span style="width:36px">${v}</span><i style="width:${v*1.6}px"></i></div>`).join("");
+
+// hex readouts follow the theme
+function hexes(){ document.querySelectorAll("[data-hex]").forEach(el=>el.textContent = css(el.dataset.hex).toUpperCase()); }
+
+// theme toggle
+const themeBtn = document.getElementById("themeBtn");
+themeBtn.onclick = ()=>{
+  const root = document.documentElement, next = root.dataset.theme === "dark" ? "light" : "dark";
+  root.dataset.theme = next; themeBtn.querySelector("span").textContent = next==="dark" ? "Light" : "Dark"; hexes();
+};
+
+// conflict picker
+document.querySelectorAll(".conflict-side").forEach(el=>el.addEventListener("click",()=>{
+  document.querySelectorAll(".conflict-side").forEach(x=>x.classList.remove("chosen")); el.classList.add("chosen");
+}));
+
+build(); hexes();
+if (window.lucide) lucide.createIcons();
+</script>
+</body>
+</html>
