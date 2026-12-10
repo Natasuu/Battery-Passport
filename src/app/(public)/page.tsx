@@ -4,42 +4,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ArrowRight, Camera, Factory, Mic, ScanLine, Scale, Recycle, ShoppingCart } from "lucide-react";
-import { Card, cx } from "@/components/ui";
+import { Card } from "@/components/ui";
 
 const PROFILES = [
-  {
-    href: "/seller",
-    icon: Factory,
-    title: "I sell batteries",
-    who: "EU importer, OEM or the supplier you authorise",
-    text: "Create passports, close data gaps and publish. You see and edit everything.",
-    cta: "Open seller workspace",
-    primary: true,
-  },
-  {
-    href: "/find",
-    icon: ShoppingCart,
-    title: "I buy batteries",
-    who: "OEM, installer, distributor or fleet",
-    text: "Find batteries that already have a passport. You see the public data before you buy.",
-    cta: "Find batteries",
-  },
-  {
-    href: "/scan?as=legitimate",
-    icon: Recycle,
-    title: "I repair or recycle",
-    who: "Legitimate interest: repairer, remanufacturer, second-life or recycler",
-    text: "Scan a battery to get composition, dismantling and safety data for your job.",
-    cta: "Scan as operator",
-  },
-  {
-    href: "/scan?as=authority",
-    icon: Scale,
-    title: "I am a regulator",
-    who: "Market surveillance, notified body or the Commission",
-    text: "Scan a battery to check the full passport, including test reports.",
-    cta: "Scan as authority",
-  },
+  { href: "/seller", icon: Factory, title: "I sell batteries", who: "Importer, OEM or supplier" },
+  { href: "/find", icon: ShoppingCart, title: "I buy batteries", who: "OEM, installer, fleet" },
+  { href: "/scan?as=legitimate", icon: Recycle, title: "I repair or recycle", who: "Repairer, second-life, recycler" },
+  { href: "/scan?as=authority", icon: Scale, title: "I am a regulator", who: "Authority or notified body" },
 ];
 
 export default function LandingPage() {
@@ -60,10 +31,10 @@ export default function LandingPage() {
         </p>
       </section>
 
-      <Card className="p-4 sm:p-5">
-        <div className="flex items-center gap-2">
+      <Card className="p-5 sm:p-6">
+        <div className="flex flex-wrap items-center gap-x-2">
           <ScanLine className="size-4 text-am-500" strokeWidth={1.75} />
-          <h2 className="text-[15px] font-semibold text-am-950">Quick scan</h2>
+          <h2 className="text-[17px] font-semibold text-am-950">Quick scan</h2>
           <span className="text-[12.5px] text-am-500">No login. Public information only.</span>
         </div>
         <form onSubmit={go} className="mt-3 flex flex-col gap-2 sm:flex-row">
@@ -72,14 +43,14 @@ export default function LandingPage() {
             onChange={(e) => setQ(e.target.value)}
             aria-label="Passport ID, model or battery name"
             placeholder="Type a passport ID, model or battery name"
-            className="h-10 min-w-0 flex-1 rounded-lg border border-am-200 bg-white px-3 text-[14px] outline-none placeholder:text-am-400 focus:border-am-400 focus:ring-2 focus:ring-am-200"
+            className="h-11 min-w-0 flex-1 rounded-lg border border-am-200 bg-white px-3 text-[14px] outline-none placeholder:text-am-400 focus:border-am-400 focus:ring-2 focus:ring-am-200"
           />
           <div className="flex gap-2">
-            <button className="h-10 flex-1 rounded-lg bg-am-900 px-4 text-[13px] font-medium text-white transition-colors hover:bg-am-700 sm:flex-none">Look up</button>
-            <Link href="/scan#speak" className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-am-200 bg-white px-3 text-[13px] text-am-800 hover:border-am-300 hover:bg-am-50">
+            <button className="h-11 flex-1 rounded-lg bg-am-900 px-5 text-[13px] font-medium text-white transition-colors hover:bg-am-700 sm:flex-none">Look up</button>
+            <Link href="/scan#speak" className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-am-200 bg-white px-3 text-[13px] text-am-800 hover:border-am-300 hover:bg-am-50">
               <Mic className="size-4" strokeWidth={1.75} /> Speak
             </Link>
-            <Link href="/scan#camera" className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-am-200 bg-white px-3 text-[13px] text-am-800 hover:border-am-300 hover:bg-am-50">
+            <Link href="/scan#camera" className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-am-200 bg-white px-3 text-[13px] text-am-800 hover:border-am-300 hover:bg-am-50">
               <Camera className="size-4" strokeWidth={1.75} /> Camera
             </Link>
           </div>
@@ -87,25 +58,23 @@ export default function LandingPage() {
       </Card>
 
       <section>
-        <h2 className="mb-3 text-[15px] font-semibold text-am-950">Or continue as</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <h2 className="mb-3 text-[13px] font-medium text-am-500">Or continue as</h2>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {PROFILES.map((p) => (
             <Link
               key={p.title}
               href={p.href}
-              className={cx(
-                "group flex flex-col rounded-xl border p-5 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-500",
-                p.primary ? "border-am-800 bg-am-900 text-white hover:bg-am-800" : "border-am-200 bg-white hover:border-am-300 hover:shadow-[0_4px_16px_-6px_rgba(10,8,12,0.12)]"
-              )}
+              className="group flex flex-col gap-3 rounded-xl border border-am-200 bg-white p-4 transition-colors hover:border-am-300 hover:bg-am-100/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-am-500"
             >
-              <span className={cx("grid size-9 place-items-center rounded-lg", p.primary ? "bg-white/10 text-am-200" : "bg-am-100 text-am-600")}>
-                <p.icon className="size-[18px]" strokeWidth={1.75} />
+              <span className="grid size-8 place-items-center rounded-lg bg-am-100 text-am-600">
+                <p.icon className="size-4" strokeWidth={1.75} />
               </span>
-              <h3 className={cx("mt-4 text-[16px] font-semibold", p.primary ? "text-white" : "text-am-950")}>{p.title}</h3>
-              <p className={cx("mt-0.5 text-[12.5px]", p.primary ? "text-am-400" : "text-am-500")}>{p.who}</p>
-              <p className={cx("mt-3 text-[13.5px] leading-relaxed", p.primary ? "text-am-300" : "text-am-600")}>{p.text}</p>
-              <span className={cx("mt-auto flex items-center gap-1.5 pt-5 text-[13px] font-medium", p.primary ? "text-white" : "text-am-900")}>
-                {p.cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+              <span className="flex items-end justify-between gap-2">
+                <span>
+                  <span className="block text-[14.5px] font-semibold leading-snug text-am-950">{p.title}</span>
+                  <span className="mt-0.5 block text-[12.5px] leading-snug text-am-500">{p.who}</span>
+                </span>
+                <ArrowRight className="size-4 shrink-0 text-am-300 transition-colors group-hover:text-am-500" />
               </span>
             </Link>
           ))}
