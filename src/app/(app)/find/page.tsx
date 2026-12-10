@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { loadPassports, type ServerPassport } from "@/lib/api";
 import { Star, MessageSquarePlus } from "lucide-react";
 import { SAMPLE_BATTERIES } from "@/lib/samples";
 import { CATEGORY_INFO } from "@/lib/scope";
@@ -12,6 +14,12 @@ const FILTERS: (Category | "All")[] = ["All", "EV", "LMT", "Industrial"];
 export default function FindPage() {
   const [f, setF] = useState<Category | "All">("All");
   const rows = SAMPLE_BATTERIES.filter((b) => b.needsPassport && (f === "All" || b.category === f));
+  // Published passports from the passport server, as the public sees them.
+  const [live, setLive] = useState<ServerPassport[]>([]);
+  useEffect(() => {
+    loadPassports("public").then(setLive, () => setLive([]));
+  }, []);
+  const liveRows = live.filter((p) => f === "All" || p.scope.category === f);
   return (
     <>
       <PageHeader eyebrow="Buyer preview" title="Find passport-ready batteries">
@@ -28,7 +36,7 @@ export default function FindPage() {
             {x === "All" ? "All" : CATEGORY_INFO[x].short}
           </button>
         ))}
-        <span className="ml-auto text-[12.5px] text-am-500">{rows.length} batteries</span>
+        <span className="ml-auto text-[12.5px] text-am-500">{rows.length + liveRows.length} batteries</span>
       </div>
 
       <Card className="overflow-hidden">
@@ -44,6 +52,28 @@ export default function FindPage() {
             </tr>
           </thead>
           <tbody>
+            {liveRows.map((p) => (
+              <tr key={p.id} className="border-b border-am-100 hover:bg-am-50">
+                <td className="px-4 py-3">
+                  <Link href={`/passport/${p.id}`} className="font-medium text-am-950 hover:underline">
+                    {p.name}
+                  </Link>
+                  <div className="text-[11.5px] text-am-400">
+                    {String(p.values.modelIdentifier ?? p.id)} · Published passport
+                  </div>
+                </td>
+                <td className="px-4 py-3 text-am-700">{String(p.values.manufacturerName ?? "—")}</td>
+                <td className="px-4 py-3">{p.values.batteryChemistry ? <Badge>{String(p.values.batteryChemistry)}</Badge> : "—"}</td>
+                <td className="px-4 py-3 tabular-nums text-am-700">{p.scope.energyKwh ?? "—"} kWh</td>
+                <td className="px-4 py-3">
+                  <div className="flex items-center gap-2">
+                    <Progress pct={100} className="flex-1" />
+                    <span className="w-9 text-right tabular-nums text-am-600">100%</span>
+                  </div>
+                </td>
+                <td className="px-4 py-3" />
+              </tr>
+            ))}
             {rows.map((b) => (
               <tr key={b.id} className="border-b border-am-100 last:border-0 hover:bg-am-50">
                 <td className="px-4 py-3">

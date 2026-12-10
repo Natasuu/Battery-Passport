@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import type { Scope, Value } from "./fields";
+import { clearPassports, loadPassports, savePassport } from "./api";
 
 export type PassportStatus = "draft" | "published";
 
@@ -103,7 +104,8 @@ function read(): Passport[] {
   return cache;
 }
 
-function write(next: Passport[]) {
+function write(next: Passport[], sync = true) {
+  const before = cache;
   cache = next;
   try {
     window.localStorage.setItem(KEY, JSON.stringify(next));
@@ -111,11 +113,84 @@ function write(next: Passport[]) {
     /* storage unavailable: keep in memory */
   }
   listeners.forEach((l) => l());
+  if (sync) for (const p of next) if (!before?.includes(p)) push(p.id);
 }
 
 function subscribe(l: () => void) {
   listeners.add(l);
+  pull();
   return () => listeners.delete(l);
+}
+
+// ---------- server sync ----------
+// The local copy keeps the editor instant and working offline. Every change is pushed to the
+// passport API (debounced), and on first use the two are merged: the newer updatedAt wins.
+
+export type SyncState = "idle" | "syncing" | "saved" | "offline";
+let syncState: SyncState = "idle";
+const syncListeners = new Set<() => void>();
+function setSync(s: SyncState) {
+  syncState = s;
+  syncListeners.forEach((l) => l());
+}
+
+let pulled = false;
+async function pull() {
+  if (pulled || typeof window === "undefined") return;
+  pulled = true;
+  setSync("syncing");
+  try {
+    const remote = new Map<string, Passport>();
+    for (const r of await loadPassports("owner")) {
+      const p: Partial<typeof r> = { ...r };
+      delete p.withheld;
+      delete p.role;
+      remote.set(r.id, p as Passport);
+    }
+    const local = read();
+    const merged = local.map((p) => {
+      const r = remote.get(p.id);
+      return r && r.updatedAt > p.updatedAt ? r : p;
+    });
+    for (const r of remote.values()) if (!local.some((p) => p.id === r.id)) merged.push(r);
+    merged.sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1));
+    const toPush = merged.filter((p) => !remote.has(p.id) || p.updatedAt > (remote.get(p.id) as Passport).updatedAt);
+    write(merged, false);
+    await Promise.all(toPush.map((p) => savePassport(p)));
+    setSync("saved");
+  } catch {
+    setSync("offline");
+  }
+}
+
+const timers = new Map<string, ReturnType<typeof setTimeout>>();
+function push(id: string) {
+  clearTimeout(timers.get(id));
+  setSync("syncing");
+  timers.set(
+    id,
+    setTimeout(() => {
+      timers.delete(id);
+      const p = read().find((x) => x.id === id);
+      if (!p) return;
+      savePassport(p).then(
+        () => setSync(timers.size ? "syncing" : "saved"),
+        () => setSync("offline"),
+      );
+    }, 500),
+  );
+}
+
+/** "saved" when the server has the latest changes, "offline" when the passport API can't be reached. */
+export function useSyncState(): SyncState {
+  return useSyncExternalStore(
+    (l) => {
+      syncListeners.add(l);
+      return () => syncListeners.delete(l);
+    },
+    () => syncState,
+    () => "idle",
+  );
 }
 
 export function usePassports(): Passport[] {
@@ -154,5 +229,8 @@ export function resetDemo() {
     /* ignore */
   }
   cache = null;
-  write(SEED);
+  // Clear the server first, so the reseeded passports are not older than what it holds.
+  clearPassports()
+    .catch(() => setSync("offline"))
+    .finally(() => write(SEED.map((p) => ({ ...p }))));
 }
