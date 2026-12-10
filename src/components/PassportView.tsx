@@ -6,13 +6,14 @@ import { useEffect, useState } from "react";
 import { useClientValue } from "@/lib/useClient";
 import { QRCodeSVG } from "qrcode.react";
 import { ArrowLeft, Lock, ShieldCheck, Pencil, FileText, CheckCircle2, Server, HardDrive } from "lucide-react";
-import { STEPS, isFilled, isRequired, VISIBILITY_HELP, type Field, type Value, type Visibility } from "@/lib/fields";
+import { STEPS, isFilled, isRequired, VISIBILITY_HELP, VISIBILITY_LABEL, type Field, type Value, type Visibility } from "@/lib/fields";
 import { CATEGORY_INFO } from "@/lib/scope";
 import { usePassport, useSyncState } from "@/lib/store";
 import { loadPassport, type Viewer } from "@/lib/passportDb";
 import type { Passport } from "@/lib/store";
 import { Badge, Card, Soon, StatusPill, cx } from "./ui";
 import { Logo } from "./AppShell";
+import { AskBattery } from "./AskBattery";
 
 
 const VIEWERS: { id: Viewer; label: string }[] = [
@@ -33,6 +34,25 @@ function show(f: Field, v: Value) {
   if (typeof v === "boolean") return v ? "Yes" : "No";
   if (!isFilled(v)) return "—";
   return f.unit ? `${v} ${f.unit}` : String(v);
+}
+
+/** What the assistant may read: only the fields this viewer can see, plus the gaps. */
+function buildContext(p: { name: string; status: string; scope: Parameters<typeof isRequired>[1]; values: Record<string, Value>; sources: Record<string, string>; id: string }, viewer: Viewer) {
+  const lines = [`Battery: ${p.name} (passport ${p.id}, ${p.status})`, `Viewer: ${viewer}`];
+  for (const s of STEPS) {
+    lines.push(`\n## ${s.title}`);
+    for (const f of s.fields) {
+      if (f.requirement === "later") continue;
+      if (f.requirement === "conditional" && !isRequired(f, p.scope, p.values)) continue;
+      if (!canSee(viewer, f.visibility)) {
+        lines.push(`- ${f.label}: Restricted (${VISIBILITY_LABEL[f.visibility]})`);
+        continue;
+      }
+      const v = p.values[f.key];
+      lines.push(isFilled(v) ? `- ${f.label}: ${show(f, v)}${p.sources[f.key] ? ` [source: ${p.sources[f.key]}]` : ""}` : `- ${f.label}: Not provided`);
+    }
+  }
+  return lines.join("\n");
 }
 
 export function PassportView({ id }: { id: string }) {
@@ -148,6 +168,9 @@ export function PassportView({ id }: { id: string }) {
               <Kpi k="Nominal voltage" v={p.values.nominalVoltage ? `${p.values.nominalVoltage} V` : "—"} />
               <Kpi k="Made in" v={String(p.values.manufacturingPlace ?? "—")} />
             </dl>
+            <div className="mt-5">
+              <AskBattery name={p.name} viewerLabel={VIEWERS.find((v) => v.id === viewer)?.label ?? "Public"} context={buildContext(p, viewer)} />
+            </div>
             <p className="mt-4 text-[12px] text-am-500">
               Passport ID <span className="font-mono text-am-600">{p.id}</span> · Placed on the EU market by {String(p.values.operatorName ?? "—")}
             </p>

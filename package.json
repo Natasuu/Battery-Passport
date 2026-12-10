@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
     "@fontsource-variable/geologica": "^5.3.1",
     "@fontsource/inclusive-sans": "^5.3.1",
     "jsqr": "^1.4.0",
